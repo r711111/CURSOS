@@ -1,0 +1,1422 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Curso de Redacción de Demandas Civiles y Familiares conforme al CNPCF">
+<title>Curso de Redacción de Demandas | CNPCF</title>
+
+<style>
+:root {
+    --primary: #142b4a;
+    --secondary: #1e4978;
+    --accent: #c9a45c;
+    --bg: #f3f5f8;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #718096;
+    --border: #dfe5ec;
+    --success: #18865b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+header {
+    background: linear-gradient(120deg, #10233d, #24517d);
+    color: white;
+    padding: 24px 5%;
+    border-bottom: 4px solid var(--accent);
+}
+
+.header-content {
+    max-width: 1450px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.brand h1 {
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #d6e1ed;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    opacity: .92;
+}
+
+.btn-light {
+    background: white;
+    color: var(--primary);
+}
+
+.btn-gold {
+    background: var(--accent);
+    color: #172b43;
+}
+
+.layout {
+    max-width: 1450px;
+    margin: 25px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 22px;
+}
+
+.sidebar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 15px;
+    max-height: calc(100vh - 30px);
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin: 15px 0 8px;
+}
+
+.search {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 15px;
+    outline-color: var(--secondary);
+}
+
+.nav-link {
+    width: 100%;
+    text-align: left;
+    display: block;
+    background: transparent;
+    color: #42536a;
+    padding: 9px 10px;
+    margin: 3px 0;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #eaf0f7;
+    color: var(--secondary);
+}
+
+.nav-link.done::after {
+    content: " ✓";
+    color: var(--success);
+    font-weight: bold;
+}
+
+.progress-card {
+    background: #f4f7fa;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 20px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #dce3eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: .3s;
+}
+
+main {
+    min-width: 0;
+}
+
+.hero {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    background-image: linear-gradient(120deg, #fff, #edf3f9);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.hero h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    color: var(--primary);
+    margin: 10px 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: #5b6b7d;
+    max-width: 850px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--secondary);
+    font-size: 21px;
+}
+
+.content-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(20px, 4vw, 35px);
+    margin-bottom: 20px;
+}
+
+.content-card h2 {
+    color: var(--primary);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.content-card h3 {
+    color: var(--secondary);
+    margin: 24px 0 10px;
+}
+
+.content-card p {
+    margin: 10px 0;
+}
+
+.content-card ul,
+.content-card ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.content-card li {
+    margin-bottom: 7px;
+}
+
+.module-label {
+    color: var(--accent);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.3px;
+}
+
+.info-box {
+    background: #edf4fb;
+    border-left: 4px solid var(--secondary);
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.warning-box {
+    background: #fff7e9;
+    border-left: 4px solid #c58c2c;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.concept {
+    border: 1px solid var(--border);
+    background: #f7f9fc;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 8px auto;
+    max-width: 520px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.arrow {
+    text-align: center;
+    color: var(--accent);
+    font-size: 22px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f4f6f9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #edf2f8;
+    color: var(--primary);
+}
+
+.quiz-question {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.result {
+    padding: 15px;
+    background: #eaf7f0;
+    border-radius: 8px;
+    margin-top: 20px;
+    display: none;
+}
+
+.check-item {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.check-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--success);
+    margin-top: 4px;
+}
+
+.glossary-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.glossary-item strong {
+    color: var(--secondary);
+}
+
+.footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        max-height: none;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 23px;
+    }
+}
+
+@media print {
+    header, .sidebar, .header-actions, .footer, .no-print {
+        display: none !important;
+    }
+
+    .layout {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content-card, .hero {
+        border: none;
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+
+    body {
+        background: white;
+    }
+}
+
+.chapter-art {
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    min-height:185px; padding:24px clamp(18px,4vw,34px); margin:18px 0 25px;
+    overflow:hidden; border-radius:12px; color:#fff;
+    background:linear-gradient(125deg,#142b4a,#32638d);
+}
+.chapter-art-copy { position:relative; z-index:1; max-width:620px; }
+.chapter-art-copy span {
+    display:inline-block; color:#f1d79e; font-size:12px; font-weight:700;
+    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:7px;
+}
+.chapter-art-copy h3 { color:#fff; font-size:clamp(20px,3vw,28px); margin:0 0 6px; }
+.chapter-art-copy p { color:#e1eaf3; margin:0; }
+.chapter-art-symbol {
+    display:grid; place-items:center; flex:0 0 118px; width:118px; height:118px;
+    border:1px solid rgba(255,255,255,.35); border-radius:28px;
+    background:rgba(255,255,255,.12); font-size:62px;
+    box-shadow:0 12px 30px rgba(0,0,0,.16);
+}
+@media(max-width:560px) {
+    .chapter-art { min-height:150px; padding:18px; }
+    .chapter-art-symbol { flex-basis:78px; width:78px; height:78px; font-size:42px; border-radius:20px; }
+}
+@media print { .chapter-art { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-content">
+        <div class="brand">
+            <div class="logo">D</div>
+            <div>
+                <h1>ACADEMIA JURÍDICA</h1>
+                <p>Formación y práctica profesional del Derecho</p>
+            </div>
+        </div>
+
+        
+
+
+<div class="header-actions">
+    <a href="salir_curso.php?curso=demandas"
+       style="display:inline-block; background:#c49a45; color:#142b4a; padding:12px 20px; border:2px solid #e6c77d; border-radius:8px; text-decoration:none; font-weight:bold; margin:5px;">
+       ← Regresar al Dashboard
+    </a>
+
+    <button type="button" class="btn-light" onclick="window.print()">
+        Imprimir / PDF
+    </button>
+
+    <button type="button" class="btn-gold" onclick="showHome()">
+        Inicio del curso
+    </button>
+</div>
+
+
+
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <input type="search" id="searchInput" class="search"
+           placeholder="Buscar un tema..." oninput="filterMenu()">
+
+    <h3>INICIO</h3>
+    <button class="nav-link active" onclick="showHome()">Presentación del curso</button>
+
+    <h3>PARTE I. FUNDAMENTOS</h3>
+    <div id="chapterMenu"></div>
+
+    <h3>PARTE II. REDACCIÓN JURÍDICA</h3>
+    <div id="chapterMenu2"></div>
+
+    <h3>PARTE III. MODELOS</h3>
+    <div id="chapterMenu3"></div>
+
+    <h3>PARTE IV. PRÁCTICA</h3>
+    <div id="chapterMenu4"></div>
+
+    <h3>HERRAMIENTAS</h3>
+    <button class="nav-link" onclick="showSection('checklist')">Listas de control</button>
+    <button class="nav-link" onclick="showSection('glossary')">Glosario jurídico</button>
+    <button class="nav-link" onclick="showSection('exam')">Examen final</button>
+
+    <div class="progress-card">
+        <strong>Mi avance del curso</strong>
+        <p><span id="progressText">0 de 20 capítulos</span></p>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+</aside>
+
+<main id="mainContent">
+
+<section class="hero">
+    <div class="eyebrow">Curso de formación jurídica</div>
+    <h2>Redacción de Demandas Civiles y Familiares</h2>
+    <p>
+        Conforme al Código Nacional de Procedimientos Civiles y Familiares.
+        Aprende a preparar demandas, organizar pruebas, fundamentar
+        pretensiones y elaborar escritos procesales.
+    </p>
+
+    <div class="hero-stats">
+        <div class="stat"><strong>20</strong>Capítulos</div>
+        <div class="stat"><strong>4</strong>Módulos</div>
+        <div class="stat"><strong>10</strong>Preguntas de examen</div>
+        <div class="stat"><strong>100%</strong>Interactivo</div>
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="module-label">Bienvenida</div>
+    <h2>Presentación del curso</h2>
+
+    <p>
+        Este curso tiene como objetivo proporcionar los conocimientos
+        teóricos y prácticos necesarios para elaborar demandas civiles
+        y familiares conforme al Código Nacional de Procedimientos
+        Civiles y Familiares.
+    </p>
+
+    <h3>Objetivo general</h3>
+    <p>
+        Desarrollar habilidades para identificar acciones, determinar
+        competencia, seleccionar vías procesales, redactar hechos,
+        formular prestaciones, ofrecer pruebas y preparar escritos
+        judiciales.
+    </p>
+
+    <h3>Contenido del programa</h3>
+    <ul>
+        <li>Fundamentos del procedimiento civil y familiar.</li>
+        <li>Técnica de redacción jurídica.</li>
+        <li>Modelos de demandas civiles y familiares.</li>
+        <li>Contestación de demanda y desahogo de prevención.</li>
+        <li>Casos prácticos y evaluación.</li>
+    </ul>
+
+    <div class="warning-box">
+        <strong>Importante:</strong> La entrada en vigor del CNPCF es
+        gradual. Antes de utilizar los modelos en un asunto real,
+        verifica la declaratoria aplicable, la materia, la entidad
+        federativa y el régimen transitorio.
+    </div>
+
+    <h3>¿Cómo estudiar?</h3>
+    <ol>
+        <li>Selecciona un capítulo en el menú.</li>
+        <li>Lee las explicaciones y ejemplos.</li>
+        <li>Revisa los modelos de escritos.</li>
+        <li>Marca los capítulos que hayas terminado.</li>
+        <li>Resuelve el examen final.</li>
+    </ol>
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+    <p>CURSO DE REDACCIÓN DE DEMANDAS CIVILES Y FAMILIARES</p>
+    <p>Material académico de apoyo | CNPCF | México</p>
+</footer>
+
+<script>
+const chapters = [
+{
+id:1, module:1, title:"Introducción al CNPCF", image:'⚖️', artTitle:'Fundamentos del proceso', artCaption:'Del conflicto jurídico a la resolución judicial',
+content:`
+<h3>1.1 ¿Qué es el procedimiento civil y familiar?</h3>
+<p>Es el conjunto de normas que regulan la manera en que los órganos jurisdiccionales conocen, tramitan y resuelven controversias civiles y familiares.</p>
+<h3>1.2 ¿Qué es el CNPCF?</h3>
+<p>Es el ordenamiento nacional que establece reglas procesales para la tramitación de controversias civiles y familiares.</p>
+<h3>1.3 Importancia para el abogado</h3>
+<ul>
+<li>Identificar el conflicto jurídico.</li>
+<li>Determinar la acción procedente.</li>
+<li>Seleccionar la vía procesal.</li>
+<li>Redactar hechos y prestaciones.</li>
+<li>Ofrecer pruebas pertinentes.</li>
+</ul>
+<h3>Mapa conceptual</h3>
+<div class="concept">Controversia jurídica</div><div class="arrow">↓</div>
+<div class="concept">Presentación de demanda</div><div class="arrow">↓</div>
+<div class="concept">Admisión y emplazamiento</div><div class="arrow">↓</div>
+<div class="concept">Contestación y pruebas</div><div class="arrow">↓</div>
+<div class="concept">Audiencias y resolución</div>
+`
+},
+{
+id:2,module:1,title:"Vigencia y ámbito de aplicación", image:'📚', artTitle:'Vigencia normativa', artCaption:'Revisión de declaratorias y régimen transitorio',
+content:`
+<h3>2.1 Implementación gradual</h3>
+<p>El CNPCF tiene una entrada en vigor gradual. Su aplicación debe revisarse según las declaratorias correspondientes.</p>
+<h3>2.2 Verificaciones necesarias</h3>
+<ul><li>Entidad federativa.</li><li>Materia civil o familiar.</li><li>Fuero local o federal.</li><li>Fecha de inicio del procedimiento.</li><li>Declaratoria de vigencia.</li><li>Régimen transitorio.</li></ul>
+<div class="warning-box">No debe suponerse que todos los procedimientos del país se tramitan automáticamente bajo el CNPCF.</div>
+`
+},
+{
+id:3,module:1,title:"Principios procesales", image:'🏛️', artTitle:'Principios procesales', artCaption:'Garantías que orientan el procedimiento',
+content:`
+<h3>3.1 Debido proceso</h3>
+<p>Comprende el derecho de audiencia, defensa, ofrecimiento de pruebas y obtención de una resolución fundada y motivada.</p>
+<h3>3.2 Principios relevantes</h3>
+<ul><li>Oralidad.</li><li>Inmediación.</li><li>Contradicción.</li><li>Igualdad procesal.</li><li>Concentración.</li><li>Continuidad.</li><li>Acceso a la justicia.</li></ul>
+<h3>3.3 Interés superior de la niñez</h3>
+<p>En asuntos que involucren personas menores de edad, deben protegerse primordialmente sus derechos.</p>
+`
+},
+{
+id:4,module:1,title:"Acción, pretensión y defensas", image:'🤝', artTitle:'Acción y pretensión', artCaption:'Lo que se solicita y cómo se defiende',
+content:`
+<h3>4.1 Acción</h3><p>Facultad de acudir ante la autoridad jurisdiccional para solicitar tutela jurídica.</p>
+<h3>4.2 Pretensión</h3><p>Petición concreta formulada ante el órgano jurisdiccional.</p>
+<h3>4.3 Excepciones y defensas</h3><p>Argumentos utilizados por la parte demandada para oponerse a las pretensiones.</p>
+<ul><li>Pago.</li><li>Prescripción.</li><li>Falta de legitimación.</li><li>Incompetencia.</li><li>Incumplimiento de la contraparte.</li></ul>
+`
+},
+{
+id:5,module:1,title:"Jurisdicción, competencia y vías", image:'🧭', artTitle:'Competencia judicial', artCaption:'Identificación del órgano y la vía procedente',
+content:`
+<h3>5.1 Jurisdicción</h3><p>Potestad del Estado para resolver controversias mediante órganos jurisdiccionales.</p>
+<h3>5.2 Competencia</h3><p>Distribución legal de los asuntos entre los órganos jurisdiccionales.</p>
+<h3>5.3 Factores</h3><ul><li>Materia.</li><li>Territorio.</li><li>Grado.</li><li>Cuantía, cuando corresponda.</li></ul>
+<h3>5.4 Vía procesal</h3><p>Procedimiento legal mediante el cual se tramita una pretensión.</p>
+`
+},
+{
+id:6,module:1,title:"Personalidad y legitimación", image:'🪪', artTitle:'Personalidad y legitimación', artCaption:'Quién comparece y con qué carácter',
+content:`
+<h3>6.1 Personalidad</h3><p>Aptitud para comparecer en juicio por propio derecho o mediante representante autorizado.</p>
+<h3>6.2 Legitimación activa</h3><p>Relación jurídica entre quien demanda y el derecho cuya protección solicita.</p>
+<h3>6.3 Legitimación pasiva</h3><p>Relación de la persona demandada con la obligación o situación jurídica controvertida.</p>
+<h3>6.4 Representación</h3><p>Debe acreditarse mediante el documento o instrumento legal correspondiente.</p>
+`
+},
+{
+id:7,module:1,title:"Planeación y teoría del caso", image:'🗂️', artTitle:'Teoría del caso', artCaption:'Hechos, documentos y estrategia jurídica',
+content:`
+<h3>7.1 Teoría del caso</h3><p>Explicación organizada de los hechos, normas y pruebas que sustentan la petición.</p>
+<h3>7.2 Entrevista inicial</h3><ul><li>Identidad del cliente.</li><li>Antecedentes.</li><li>Fechas.</li><li>Documentos.</li><li>Testigos.</li><li>Objetivo jurídico.</li><li>Riesgos.</li></ul>
+<h3>7.3 Cronología</h3><p>Ordenar los acontecimientos por fecha permite construir una narración coherente.</p>
+`
+},
+{
+id:8,module:2,title:"Estructura de la demanda", image:'📄', artTitle:'Estructura de la demanda', artCaption:'Partes esenciales del escrito inicial',
+content:`
+<h3>Elementos principales</h3>
+<ol><li>Encabezado.</li><li>Comparecencia.</li><li>Identificación de las partes.</li><li>Prestaciones.</li><li>Hechos.</li><li>Derecho.</li><li>Pruebas.</li><li>Puntos petitorios.</li><li>Firma y anexos.</li></ol>
+<h3>Comparecencia de ejemplo</h3>
+<pre>MARÍA LÓPEZ HERNÁNDEZ, por mi propio derecho, señalando como domicilio para oír y recibir notificaciones el ubicado en __________, comparezco respetuosamente para exponer:</pre>
+`
+},
+{
+id:9,module:2,title:"Redacción de hechos y prestaciones", image:'✍️', artTitle:'Hechos y prestaciones', artCaption:'Narración clara, precisa y cronológica',
+content:`
+<h3>9.1 Redacción de hechos</h3><p>Deben ser claros, concretos, cronológicos y relacionados con las prestaciones.</p>
+<h3>9.2 Preguntas orientadoras</h3><ul><li>¿Quién intervino?</li><li>¿Qué ocurrió?</li><li>¿Cuándo?</li><li>¿Dónde?</li><li>¿Cómo?</li></ul>
+<h3>Ejemplo</h3>
+<pre>En fecha 10 de febrero de 2025, celebré un contrato con la parte demandada por la cantidad de $50,000.00, obligándose esta a devolver dicha cantidad el 10 de marzo de 2025. Llegada la fecha, no se realizó el pago.</pre>
+`
+},
+{
+id:10,module:2,title:"Fundamentación y argumentación", image:'📖', artTitle:'Argumentación jurídica', artCaption:'Normas, hechos y conclusión',
+content:`
+<h3>10.1 Fundamentación</h3><p>Consiste en identificar las disposiciones jurídicas que respaldan la pretensión.</p>
+<h3>10.2 Motivación</h3><p>Explica por qué los hechos se relacionan con las normas invocadas.</p>
+<h3>10.3 Silogismo jurídico</h3><p><strong>Premisa mayor:</strong> La norma aplicable.</p><p><strong>Premisa menor:</strong> Los hechos acreditables.</p><p><strong>Conclusión:</strong> La consecuencia jurídica solicitada.</p>
+`
+},
+{
+id:11,module:2,title:"Ofrecimiento de pruebas", image:'🔎', artTitle:'Ofrecimiento de pruebas', artCaption:'Medios para acreditar los hechos',
+content:`
+<h3>Tipos de prueba</h3>
+<ul><li>Documental pública.</li><li>Documental privada.</li><li>Testimonial.</li><li>Pericial.</li><li>Inspección judicial.</li><li>Declaración de parte.</li><li>Medios electrónicos.</li></ul>
+<h3>Relación prueba-hecho</h3>
+<p>Cada prueba debe vincularse con los hechos que pretende demostrar y cumplir las reglas de admisibilidad aplicables.</p>
+`
+},
+{
+id:12,module:2,title:"Pruebas electrónicas", image:'💻', artTitle:'Evidencia digital', artCaption:'Conservación y autenticidad de archivos',
+content:`
+<h3>12.1 Evidencia digital</h3><p>Mensajes, correos electrónicos, fotografías, videos, archivos y registros de plataformas pueden resultar relevantes.</p>
+<h3>12.2 Conservación</h3><ul><li>Guardar archivos originales.</li><li>Conservar contexto y fechas.</li><li>Evitar modificaciones.</li><li>Documentar su origen.</li><li>Respetar la obtención lícita.</li></ul>
+`
+},
+{
+id:13,module:2,title:"Medidas cautelares y provisionales", image:'🛡️', artTitle:'Medidas cautelares', artCaption:'Protección provisional de derechos',
+content:`
+<h3>13.1 Finalidad</h3><p>Proteger provisionalmente derechos o evitar que el procedimiento pierda eficacia.</p>
+<h3>13.2 Ámbito civil</h3><p>Conservación de bienes y protección del resultado del proceso, conforme a los requisitos legales.</p>
+<h3>13.3 Ámbito familiar</h3><p>Alimentos provisionales, protección de menores, medidas frente a violencia y otras medidas procedentes.</p>
+`
+},
+{
+id:14,module:2,title:"Emplazamiento y audiencias", image:'⚖️', artTitle:'Emplazamiento y audiencias', artCaption:'Comunicación procesal y preparación',
+content:`
+<h3>14.1 Emplazamiento</h3><p>Comunicación formal a la parte demandada sobre la existencia del procedimiento.</p>
+<h3>14.2 Notificaciones</h3><p>Permiten comunicar las determinaciones judiciales en la forma legalmente establecida.</p>
+<h3>14.3 Audiencias</h3><ul><li>Estudiar el expediente.</li><li>Identificar hechos controvertidos.</li><li>Preparar pruebas.</li><li>Organizar argumentos.</li><li>Revisar posibles acuerdos.</li></ul>
+`
+},
+{
+id:15,module:3,title:"Demanda de cumplimiento de contrato", image:'📝', artTitle:'Cumplimiento de contrato', artCaption:'Modelo didáctico de demanda civil',
+content:`
+<h3>Modelo de demanda</h3>
+<pre>C. JUEZ CIVIL COMPETENTE EN TURNO.
+
+MARÍA EJEMPLO LÓPEZ, por mi propio derecho, comparezco para exponer:
+
+PRESTACIONES
+
+A) El cumplimiento del contrato celebrado el 10 de febrero de 2025.
+B) La entrega de los bienes objeto del contrato.
+C) El pago de los accesorios legalmente procedentes.
+
+HECHOS
+
+PRIMERO. Celebré contrato de compraventa con la demandada.
+
+SEGUNDO. El precio pactado fue de $80,000.00.
+
+TERCERO. Realicé el pago mediante transferencia bancaria.
+
+CUARTO. La fecha de entrega fue el 15 de marzo de 2025.
+
+QUINTO. La demandada no realizó la entrega.
+
+PRUEBAS
+
+1. Contrato.
+2. Comprobante bancario.
+3. Comunicaciones.
+4. Demás pruebas admisibles.
+
+PUNTOS PETITORIOS
+
+PRIMERO. Tenerme por presentada.
+SEGUNDO. Admitir la demanda en la vía procedente.
+TERCERO. Ordenar el emplazamiento.
+CUARTO. Resolver conforme a derecho.
+
+PROTESTO LO NECESARIO.</pre>
+<div class="warning-box">Modelo didáctico. Debe completarse con hechos reales y fundamentos aplicables.</div>
+`
+},
+{
+id:16,module:3,title:"Reivindicación y usucapión", image:'🏠', artTitle:'Propiedad y posesión', artCaption:'Reivindicación y usucapión',
+content:`
+<h3>16.1 Reivindicación</h3><p>Acción mediante la cual quien acredita la propiedad busca recuperar un bien que posee otra persona sin derecho.</p>
+<h3>16.2 Elementos a estudiar</h3><ul><li>Propiedad.</li><li>Identidad del bien.</li><li>Posesión de la parte demandada.</li><li>Procedencia legal.</li></ul>
+<h3>16.3 Usucapión</h3><p>Adquisición de la propiedad por posesión durante el tiempo y bajo las condiciones previstas por la legislación aplicable.</p>
+`
+},
+{
+id:17,module:3,title:"Alimentos, custodia y convivencia", image:'👨\u200d👩\u200d👧', artTitle:'Derecho familiar', artCaption:'Alimentos, custodia y convivencia',
+content:`
+<h3>17.1 Alimentos</h3><p>Se deben analizar el vínculo jurídico, las necesidades de la persona acreedora y la capacidad económica de la persona deudora.</p>
+<h3>17.2 Guarda y custodia</h3><p>Debe atenderse primordialmente el interés superior de niñas, niños y adolescentes.</p>
+<h3>17.3 Convivencia</h3><p>Puede regular días, horarios, lugares de entrega, vacaciones y comunicación familiar.</p>
+`
+},
+{
+id:18,module:3,title:"Divorcio y contestación", image:'💬', artTitle:'Divorcio y contestación', artCaption:'Pretensiones y defensas familiares',
+content:`
+<h3>18.1 Divorcio</h3><p>Disolución del vínculo matrimonial conforme a la legislación aplicable.</p>
+<h3>18.2 Cuestiones familiares</h3><ul><li>Alimentos.</li><li>Guarda y custodia.</li><li>Convivencia.</li><li>Bienes.</li><li>Domicilio familiar.</li></ul>
+<h3>18.3 Contestación</h3><p>La parte demandada debe responder las prestaciones y los hechos, además de formular las excepciones y defensas procedentes.</p>
+`
+},
+{
+id:19,module:4,title:"Prevención y taller integrador", image:'📋', artTitle:'Prevención judicial', artCaption:'Atención puntual de requerimientos',
+content:`
+<h3>19.1 Prevención</h3><p>Requerimiento de la autoridad para aclarar o completar aspectos del escrito inicial cuando la legislación lo permita.</p>
+<h3>19.2 Pasos para atenderla</h3><ol><li>Leer el acuerdo.</li><li>Identificar cada requerimiento.</li><li>Verificar el plazo.</li><li>Preparar la aclaración.</li><li>Adjuntar documentos.</li><li>Presentar y conservar acuse.</li></ol>
+<h3>19.3 Taller</h3><p>Elabora una demanda de cumplimiento de contrato, contestación y desahogo de prevención a partir de un caso hipotético.</p>
+`
+},
+{
+id:20,module:4,title:"Ética, glosario y evaluación", image:'🎓', artTitle:'Ética y evaluación', artCaption:'Responsabilidad en el ejercicio profesional',
+content:`
+<h3>20.1 Ética profesional</h3><ul><li>Honestidad.</li><li>Confidencialidad.</li><li>Diligencia.</li><li>Preparación técnica.</li><li>Respeto a los derechos humanos.</li></ul>
+<h3>20.2 Responsabilidad</h3><p>El abogado debe evitar inventar hechos, alterar documentos, citar normas inexistentes o prometer resultados garantizados.</p>
+<h3>20.3 Evaluación</h3><p>Resuelve el examen final disponible en el menú lateral.</p>
+`
+}
+];
+
+function renderMenus() {
+    const containers = [
+        document.getElementById("chapterMenu"),
+        document.getElementById("chapterMenu2"),
+        document.getElementById("chapterMenu3"),
+        document.getElementById("chapterMenu4")
+    ];
+
+    chapters.forEach(ch => {
+        const button = document.createElement("button");
+        button.className = "nav-link";
+        button.dataset.title = ch.title.toLowerCase();
+        button.dataset.id = ch.id;
+        button.textContent = ch.id + ". " + ch.title;
+        button.onclick = () => showChapter(ch.id);
+        containers[ch.module - 1].appendChild(button);
+    });
+}
+
+function getProgress() {
+    try {
+        return JSON.parse(localStorage.getItem("courseProgress") || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function saveProgress(id) {
+    let progress = getProgress();
+    if (!progress.includes(id)) progress.push(id);
+    localStorage.setItem("courseProgress", JSON.stringify(progress));
+    updateProgress();
+}
+
+function updateProgress() {
+    const progress = getProgress();
+    const percent = Math.round(progress.length / 20 * 100);
+    document.getElementById("progressText").textContent =
+        progress.length + " de 20 capítulos";
+    document.getElementById("progressFill").style.width = percent + "%";
+
+    document.querySelectorAll(".nav-link[data-id]").forEach(button => {
+        if (progress.includes(Number(button.dataset.id))) {
+            button.classList.add("done");
+        }
+    });
+}
+
+function clearActive() {
+    document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
+}
+
+function showChapter(id) {
+    const ch = chapters.find(c => c.id === id);
+    if (!ch) return;
+
+    clearActive();
+    const button = document.querySelector('.nav-link[data-id="' + id + '"]');
+    if (button) button.classList.add("active");
+
+    const moduleNames = {
+        1:"PARTE I. FUNDAMENTOS",
+        2:"PARTE II. TÉCNICA DE REDACCIÓN",
+        3:"PARTE III. MODELOS",
+        4:"PARTE IV. PRÁCTICA"
+    };
+
+    document.getElementById("mainContent").innerHTML = `
+    <section class="content-card">
+        <div class="module-label">${moduleNames[ch.module]}</div>
+        <h2>CAPÍTULO ${ch.id}. ${ch.title}</h2>
+        <div class="chapter-art" role="img" aria-label="Ilustración del tema: ${ch.title}">
+            <div class="chapter-art-copy">
+                <span>Ilustración del capítulo ${ch.id}</span>
+                <h3>${ch.artTitle}</h3>
+                <p>${ch.artCaption}</p>
+            </div>
+            
+<img
+    class="chapter-photo"
+    src="${chapterPhotos[ch.id - 1]}"
+    alt="Fotografía jurídica del capítulo ${ch.id}: ${ch.title}"
+    loading="lazy"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900';"
+>
+
+        </div>
+        ${ch.content}
+        <div class="info-box">
+            <strong>Actividad de estudio:</strong>
+            Elabora un resumen de este capítulo e identifica
+            cómo aplicarías sus conceptos a un caso práctico.
+        </div>
+        <button class="btn-gold" onclick="saveProgress(${ch.id})">
+            Marcar capítulo como terminado ✓
+        </button>
+    </section>`;
+}
+
+function showHome() {
+    clearActive();
+    document.getElementById("mainContent").innerHTML = `
+    <section class="hero">
+        <div class="eyebrow">Curso de formación jurídica</div>
+        <h2>Redacción de Demandas Civiles y Familiares</h2>
+        <p>Conforme al Código Nacional de Procedimientos Civiles y Familiares.</p>
+        <div class="chapter-art" role="img" aria-label="Ilustración de formación jurídica">
+            <div class="chapter-art-copy">
+                <span>Formación jurídica práctica</span>
+                <h3>Aprende a construir escritos judiciales</h3>
+                <p>De la identificación del conflicto a la presentación de la demanda.</p>
+            </div>
+            <div class="chapter-art-symbol" aria-hidden="true">⚖️</div>
+        </div>
+    </section>
+    <section class="content-card">
+        <h2>Bienvenido al curso</h2>
+        <p>Selecciona cualquiera de los 20 capítulos en el menú lateral para comenzar.</p>
+        <h3>Objetivo</h3>
+        <p>Aprender a elaborar demandas, contestaciones, pruebas y escritos procesales.</p>
+        <div class="info-box">Recuerda marcar cada capítulo como terminado para registrar tu avance.</div>
+    </section>`;
+}
+
+function showSection(section) {
+    clearActive();
+
+    if (section === "checklist") {
+        document.getElementById("mainContent").innerHTML = `
+        <section class="content-card">
+            <h2>Listas de control para preparar demandas</h2>
+            <h3>Antes de aceptar el asunto</h3>
+            ${checklist(["Identificar al cliente","Verificar su identidad","Conocer el objetivo","Elaborar cronología","Revisar documentos","Identificar testigos","Evaluar riesgos"])}
+            <h3>Antes de redactar</h3>
+            ${checklist(["Determinar la materia","Verificar vigencia del CNPCF","Determinar competencia","Seleccionar vía procesal","Identificar acción","Definir prestaciones","Verificar legitimación"])}
+            <h3>Antes de presentar</h3>
+            ${checklist(["Revisar encabezado","Identificar las partes","Narrar hechos cronológicamente","Fundamentar jurídicamente","Relacionar pruebas","Redactar puntos petitorios","Firmar","Integrar anexos","Revisar plazos"])}
+        </section>`;
+    }
+
+    if (section === "glossary") {
+        const terms = [
+        ["Acción","Facultad de acudir ante la autoridad jurisdiccional."],
+        ["Pretensión","Petición concreta formulada ante el juez."],
+        ["Demanda","Escrito inicial de un procedimiento."],
+        ["Actor","Persona que promueve la demanda."],
+        ["Demandado","Persona contra quien se dirige la demanda."],
+        ["Competencia","Atribución legal de un órgano jurisdiccional."],
+        ["Jurisdicción","Potestad del Estado para resolver controversias."],
+        ["Legitimación","Relación jurídica de una persona con la controversia."],
+        ["Personalidad","Aptitud para comparecer en juicio."],
+        ["Emplazamiento","Comunicación formal de la demanda."],
+        ["Prevención","Requerimiento para aclarar o completar un escrito."],
+        ["Prueba","Medio para acreditar hechos."],
+        ["Pericial","Prueba que requiere conocimientos especializados."],
+        ["Testimonial","Declaración de personas que conocen hechos."],
+        ["Sentencia","Resolución judicial que decide el asunto."],
+        ["Usucapión","Adquisición de propiedad por posesión bajo condiciones legales."],
+        ["Reivindicación","Acción para recuperar un bien con base en la propiedad."],
+        ["Medida cautelar","Protección provisional de derechos o del resultado del proceso."]
+        ];
+
+        document.getElementById("mainContent").innerHTML = `
+        <section class="content-card">
+            <h2>Glosario jurídico</h2>
+            <input class="search" id="glossSearch" placeholder="Buscar concepto..." oninput="filterGlossary()">
+            <div id="glossaryList">
+            ${terms.map(t=>`<div class="glossary-item"><strong>${t[0]}</strong><p>${t[1]}</p></div>`).join("")}
+            </div>
+        </section>`;
+    }
+
+    if (section === "exam") showExam();
+}
+
+function checklist(items) {
+    return items.map((item,i)=>`
+    <label class="check-item">
+        <input type="checkbox">
+        <span>${item}</span>
+    </label>`).join("");
+}
+
+function filterGlossary() {
+    const q = document.getElementById("glossSearch").value.toLowerCase();
+    document.querySelectorAll(".glossary-item").forEach(item => {
+        item.classList.toggle("hidden", !item.textContent.toLowerCase().includes(q));
+    });
+}
+
+
+function showExam() {
+
+    const questions = [
+        ["¿Qué es la pretensión?",["La facultad de acudir al juez","La petición concreta ante el órgano jurisdiccional","Una prueba"],1],
+        ["¿Qué debe revisarse antes de aplicar el CNPCF?",["La declaratoria de vigencia y régimen transitorio","Sólo el domicilio","El nombre del abogado"],0],
+        ["¿Qué es la competencia?",["La atribución legal del órgano jurisdiccional","La firma del actor","Una prueba"],0],
+        ["¿Cómo deben redactarse los hechos?",["Como opiniones","De forma clara y ordenada","Sólo con artículos"],1],
+        ["¿Qué prueba requiere conocimientos especializados?",["Pericial","Testimonial","Documental"],0],
+        ["¿Cuál es la finalidad del emplazamiento?",["Condenar automáticamente","Comunicar formalmente la demanda y permitir defensa","Cerrar el expediente"],1],
+        ["¿Qué se analiza en alimentos?",["Necesidades y capacidad económica","Sólo el domicilio","Únicamente el estado civil"],0],
+        ["¿Qué busca la acción reivindicatoria?",["Recuperar un bien con base en la propiedad","Disolver un matrimonio","Cobrar alimentos"],0],
+        ["¿Cómo se desahoga una prevención?",["Ignorando el acuerdo","Atendiendo cada requerimiento en plazo","Presentando siempre otra demanda"],1],
+        ["¿Qué requiere una buena argumentación?",["Copiar artículos","Relacionar hechos, normas y consecuencias","Sólo citar jurisprudencia"],1]
+    ];
+
+    alert("ESTÁS EJECUTANDO LA FUNCIÓN SHOWEXAM CORRECTA");
+    document.getElementById("mainContent").innerHTML = `
+    <section class="content-card">
+        <h2>Examen final</h2>
+        <p>Selecciona una respuesta por pregunta y presiona Calificar.</p>
+
+        <form id="examForm">
+
+        ${questions.map((q,i)=>`
+            <div class="quiz-question">
+                <strong>${i+1}. ${q[0]}</strong>
+
+                ${q[1].map((option,j)=>`
+                    <label>
+                        <input type="radio" name="q${i}" value="${j}" required>
+                        ${String.fromCharCode(65+j)}) ${option}
+                    </label>
+                `).join("")}
+
+            </div>
+        `).join("")}
+
+        <button class="btn-gold" type="submit">
+            Calificar examen
+        </button>
+
+        </form>
+
+        <div class="result" id="examResult"></div>
+
+    </section>`;
+
+    document.getElementById("examForm").addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const data = new FormData(this);
+        let score = 0;
+
+        questions.forEach((q,i)=>{
+            if(Number(data.get("q"+i)) === q[2]){
+                score++;
+            }
+        });
+
+        const percent = score * 10;
+        const calificacion = (percent / 10).toFixed(1);
+        const aprobado = percent >= 80;
+
+        window.calificacionExamen = percent;
+        window.examenAprobado = aprobado;
+
+        let message = "";
+
+        if(percent === 100){
+            message = "¡Excelente! Has obtenido una calificación perfecta.";
+        }else if(aprobado){
+            message = "¡Felicidades! Has acreditado satisfactoriamente el curso.";
+        }else{
+            message = "No has acreditado el examen. Necesitas obtener al menos 8.0.";
+        }
+
+        const result = document.getElementById("examResult");
+
+        result.style.display = "block";
+
+        result.innerHTML = `
+
+            <h2>Resultado de tu examen</h2>
+
+            <h1 style="
+                font-size:45px;
+                color:${aprobado ? '#18865b' : '#dc3545'};
+            ">
+                ${calificacion} / 10
+            </h1>
+
+            <h3>${score} de 10 respuestas correctas</h3>
+
+            <p>Calificación: ${percent}%</p>
+
+            <h3>${message}</h3>
+
+            ${aprobado ? `
+
+                <hr>
+
+                <h2>¡Felicidades! Diploma autorizado</h2>
+
+                <p>Escribe tu nombre completo:</p>
+
+                <input
+                    type="text"
+                    id="nombreAlumno"
+                    maxlength="120"
+                    placeholder="Nombre completo del alumno"
+                    style="width:100%;padding:12px;margin-bottom:12px;"
+                >
+
+                <button class="btn-gold"
+                    type="button"
+                    onclick="generateDiploma(${percent})">
+
+                    Generar mi diploma
+
+                </button>
+
+                <div id="diplomaArea"></div>
+
+            ` : `
+
+                <div class="warning-box">
+                    <strong>Diploma no autorizado.</strong>
+                    <p>Necesitas obtener una calificación mínima de 8.0.</p>
+                </div>
+
+            `}
+
+            <hr>
+
+            <button class="btn-gold"
+                onclick="showExam()">
+                Volver a presentar el examen
+            </button>
+
+        `;
+
+        result.scrollIntoView({behavior:"smooth"});
+
+    });
+}
+
+
+function escapeDiplomaText(text){
+
+    return String(text).replace(/[&<>"']/g, function(char){
+
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[char];
+
+    });
+
+}
+
+
+function generateDiploma(percent){
+
+    if(
+        window.examenAprobado !== true ||
+        typeof percent !== "number" ||
+        percent < 80 ||
+        percent !== window.calificacionExamen
+    ){
+
+        alert("No estás autorizado para generar el diploma. Necesitas obtener al menos 8.0.");
+        return;
+
+    }
+
+    const input = document.getElementById("nombreAlumno");
+
+    if(!input){
+        alert("No se encontró el campo del nombre.");
+        return;
+    }
+
+    const nombre = input.value.trim();
+
+    if(!nombre){
+        alert("Escribe el nombre completo del alumno.");
+        input.focus();
+        return;
+    }
+
+    const fecha = new Date().toLocaleDateString("es-MX");
+    const folio = "CNPCF-" + Date.now().toString().slice(-8);
+    const nombreSeguro = escapeDiplomaText(nombre);
+
+    document.getElementById("diplomaArea").innerHTML = `
+
+        <div id="diploma" style="
+            border:9px double #c9a45c;
+            padding:45px 30px;
+            margin-top:25px;
+            text-align:center;
+            background:#fffdf5;
+            color:#142b4a;
+            min-height:430px;
+        ">
+
+            <h2 style="color:#a17b35;font-size:30px;">
+                DIPLOMA DE ACREDITACIÓN
+            </h2>
+
+            <h3 style="margin-top:20px;">
+                ACADEMIA JURÍDICA
+            </h3>
+
+            <p style="margin-top:30px;">
+                Se otorga el presente reconocimiento a:
+            </p>
+
+            <h1 style="
+                color:#a17b35;
+                margin:25px 0;
+                font-size:30px;
+            ">
+                ${nombreSeguro}
+            </h1>
+
+            <p>
+                Por haber acreditado satisfactoriamente el
+                <strong>Curso de Redacción de Demandas Civiles y Familiares
+                conforme al Código Nacional de Procedimientos Civiles y Familiares.</strong>
+            </p>
+
+            <h2 style="margin:25px;color:#18865b;">
+                Calificación: ${(percent/10).toFixed(1)} / 10
+            </h2>
+
+            <p>Fecha de acreditación: ${fecha}</p>
+
+            <p>Folio: ${folio}</p>
+
+            <br><br>
+
+            <p>_______________________________</p>
+            <p>Coordinación Académica</p>
+
+        </div>
+
+        <button class="btn-gold"
+            style="margin-top:15px;"
+            onclick="printDiploma()">
+
+            Descargar diploma en PDF
+
+        </button>
+
+    `;
+
+    document.getElementById("diploma").scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+
+async function printDiploma(){
+
+    const diploma = document.getElementById("diploma");
+
+    if(!diploma){
+        alert("Primero debes generar tu diploma.");
+        return;
+    }
+
+    if(typeof html2pdf === "undefined"){
+        alert("No se ha cargado la biblioteca PDF. Verifica tu conexión a internet.");
+        return;
+    }
+
+    const nombre = document.getElementById("nombreAlumno")?.value.trim() || "Alumno";
+
+    // Asegurar que el diploma tenga dimensiones visibles
+    diploma.style.display = "block";
+    diploma.style.visibility = "visible";
+    diploma.style.opacity = "1";
+    diploma.style.width = "1050px";
+    diploma.style.minHeight = "650px";
+    diploma.style.background = "#fffdf5";
+    diploma.style.color = "#142b4a";
+
+    const opciones = {
+        margin: 5,
+
+        filename: "Diploma_CNPCF_" +
+            nombre.replace(/[^a-zA-Z0-9]/g,"_") + ".pdf",
+
+        image: {
+            type: "jpeg",
+            quality: 1
+        },
+
+        html2canvas: {
+            scale: 2,
+            useCORS: true,
+            allowTaint: false,
+            backgroundColor: "#fffdf5",
+            logging: true,
+            scrollX: 0,
+            scrollY: 0
+        },
+
+        jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "landscape"
+        },
+
+        pagebreak: {
+            mode: ["avoid-all", "css", "legacy"]
+        }
+    };
+
+    try{
+
+        await html2pdf()
+            .set(opciones)
+            .from(diploma)
+            .save();
+
+    }catch(error){
+
+        console.error("Error al generar diploma:", error);
+        alert("No se pudo generar el PDF. Revisa la consola del navegador.");
+
+    }
+
+}
+
+
+
+function filterMenu() {
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll(".nav-link[data-id]").forEach(button => {
+        button.classList.toggle("hidden", !button.dataset.title.includes(q));
+    });
+}
+
+
+const chapterPhotos = [
+"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+"https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=900",
+"https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=900",
+"https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900",
+"https://images.unsplash.com/photo-1589216532372-1c2a367900d9?w=900",
+"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900",
+"https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900",
+"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900",
+"https://images.unsplash.com/photo-1589998059171-988d887df646?w=900",
+"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=900",
+"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900",
+"https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=900",
+"https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=900",
+"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900",
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",
+"https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900",
+"https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900",
+"https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=900",
+"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900"
+];
+
+
+
+renderMenus();
+updateProgress();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</body>
+</html>

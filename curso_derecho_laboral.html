@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Derecho Laboral | Academia Jurídica</title>
+<style>
+:root {
+ --navy:#101d35; --navy2:#203958; --gold:#c9a44c;
+ --bg:#f2f4f8; --white:#fff; --text:#29364a;
+ --muted:#6b7789; --border:#e1e6ee; --green:#26734d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+header{background:var(--navy);color:white;padding:17px 25px;border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{font-size:35px;color:var(--gold)}
+.brand h1{font-size:19px;letter-spacing:1.5px}
+.brand small{color:#d2d9e4;font-size:11px;letter-spacing:1px}
+.header-links a{color:#f1d995;text-decoration:none;font-size:13px;margin-left:15px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 80px)}
+aside{background:#fff;border-right:1px solid var(--border);padding:22px 16px}
+.aside-title{font-size:12px;color:#967126;font-weight:bold;letter-spacing:1.5px;margin:8px 10px 14px}
+.progress-card{background:#f5f1e6;padding:15px;border-radius:9px;margin-bottom:20px}
+.progress-card strong{color:var(--navy);font-size:14px}
+.progress-row{display:flex;justify-content:space-between;font-size:12px;margin:8px 0}
+.progress-track{height:8px;background:#e3dfd2;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--gold);transition:.3s}
+nav button{width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:7px;color:#46536a;cursor:pointer;font-size:13px;margin:2px 0}
+nav button:hover,nav button.active{background:#edf1f7;color:var(--navy);font-weight:bold}
+nav button.done::after{content:" ✓";color:var(--green);font-weight:bold}
+main{padding:30px;min-width:0}
+.hero{background:linear-gradient(100deg,rgba(12,25,46,.95),rgba(19,43,72,.76)),url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=85') center/cover;color:white;padding:38px;border-radius:13px;margin-bottom:25px}
+.hero .tag{color:#f0d58d;font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.2;margin:12px 0}
+.hero p{max-width:750px;color:#e3e9f2}
+.hero-stats{display:flex;gap:25px;flex-wrap:wrap;margin-top:20px;color:#f0d58d;font-size:13px}
+.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:26px;margin-bottom:22px;box-shadow:0 4px 15px rgba(16,29,53,.04)}
+.panel h2{color:var(--navy);font-size:25px;line-height:1.3;margin-bottom:12px}
+.panel h3{color:var(--navy2);font-size:18px;margin:23px 0 8px}
+.panel p{margin:10px 0}
+.panel ul,.panel ol{padding-left:24px;margin:10px 0}
+.panel li{margin:6px 0}
+
+.chapter-image{
+    width:100%;
+    height:340px;
+    object-fit:cover;
+    display:block;
+    border-radius:10px;
+    margin:20px 0 25px;
+    box-shadow:0 5px 16px rgba(0,0,0,.15);
+}
+
+
+.kicker{font-size:11px;color:#967126;letter-spacing:1.5px;font-weight:bold;text-transform:uppercase}
+.chapter-banner{
+    background:linear-gradient(110deg,#101d35,#29476e);
+    color:white;
+    padding:25px 28px;
+    border-left:5px solid #c9a44c;
+    border-radius:9px;
+    margin-bottom:20px;
+}
+
+.chapter-banner .unit{
+    color:#f0d58d;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.chapter-banner h2{
+    color:white;
+    font-size:27px;
+    margin:9px 0;
+}
+
+.chapter-banner p{
+    color:#e0e7f0;
+    margin:0;
+}
+.callout{background:#f4f6fa;border-left:4px solid var(--gold);padding:15px 18px;margin:18px 0;border-radius:5px}
+.callout strong{color:var(--navy)}
+.case{background:#eef4f8;border:1px solid #dce7ef;padding:18px;border-radius:9px;margin:18px 0}
+.case h3{margin-top:0}
+.chapter-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:7px;padding:11px 17px;font-weight:bold;cursor:pointer;font-size:13px;text-decoration:none;display:inline-block}
+.btn-primary{background:var(--navy);color:white}
+.btn-primary:hover{background:#29476e}
+.btn-gold{background:var(--gold);color:#18233a}
+.btn-light{background:#edf1f6;color:var(--navy)}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
+.mini-card{background:#f6f7fa;border:1px solid var(--border);padding:16px;border-radius:9px}
+.mini-card strong{display:block;color:var(--navy);margin-bottom:5px}
+.module-label{padding:10px 12px;color:#98752e;font-size:11px;font-weight:bold;letter-spacing:1px}
+.quiz-question{border-bottom:1px solid var(--border);padding:17px 0}
+.quiz-question p{font-weight:bold;color:var(--navy)}
+.quiz-question label{display:block;font-size:14px;margin:8px 0;cursor:pointer}
+.result{padding:15px;border-radius:8px;margin-top:15px;display:none}
+.result.good{display:block;background:#e8f5ed;color:#1c633d}
+.result.bad{display:block;background:#fff1e8;color:#8b481d}
+.glossary dt{font-weight:bold;color:var(--navy);margin-top:14px}
+.glossary dd{margin-left:0;color:#586579}
+footer{text-align:center;color:#778397;padding:25px;font-size:12px}
+.notice{font-size:12px;color:#69778a}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ aside{border-right:0;border-bottom:1px solid var(--border)}
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ main{padding:18px}
+ .intro-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:480px){
+    .hero{
+        padding:25px;
+    }
+
+    .panel{
+        padding:19px;
+    }
+
+    nav{
+        grid-template-columns:1fr;
+    }
+
+    .chapter-image{
+        height:190px;
+    }
+
+    .chapter-actions{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .chapter-actions .btn{
+        width:100%;
+    }
+}
+
+
+@media print{
+ header,aside,.chapter-actions,.no-print,footer{display:none!important}
+ .layout{display:block}
+ main{padding:0}
+ .panel{box-shadow:none;border:0}
+ body{background:white}
+}
+
+.panel h3{
+    color:#183153;
+    font-size:21px;
+    margin-top:28px;
+    margin-bottom:12px;
+    border-left:4px solid #c9a44c;
+    padding-left:12px;
+}
+
+.panel h4{
+    color:#29476e;
+    font-size:17px;
+    margin-top:20px;
+}
+
+.panel p{
+    line-height:1.8;
+    text-align:justify;
+    margin-bottom:15px;
+}
+
+.panel li{
+    line-height:1.7;
+    margin-bottom:8px;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.btn-gold{
+    display:inline-block;
+    background:#c9a227;
+    color:#ffffff;
+    padding:12px 22px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:700;
+    border:2px solid #c9a227;
+    transition:all .3s ease;
+}
+
+.btn-gold:hover{
+    background:#a98416;
+    border-color:#a98416;
+    color:#ffffff;
+    transform:translateY(-2px);
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="brand-icon">⚖</div>
+  <div>
+   <h1>ACADEMIA JURÍDICA</h1>
+   <small>FORMACIÓN · ESTUDIO · CONOCIMIENTO</small>
+  </div>
+ </div>
+
+ <div class="header-actions">
+    <a href="salir_curso.php?curso=laboral" class="btn-gold">← Regresar al Dashboard</a>
+    <a href="#" class="btn-gold" onclick="window.print();return false">
+        Imprimir / PDF
+    </a>
+</div>
+</div>
+</header>
+
+<div class="layout">
+<aside>
+ <div class="progress-card">
+  <strong>Tu avance en el curso</strong>
+  <div class="progress-row">
+   <span>Capítulos completados</span>
+   <span id="progressText">0 de 16</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-row"><span>Progreso total</span><strong id="progressPercent">0%</strong></div>
+ </div>
+
+ <div class="aside-title">CONTENIDO DEL CURSO</div>
+ <nav id="courseNav">
+  <button class="active" data-page="inicio">Presentación del curso</button>
+  <div class="module-label">UNIDAD 1 · FUNDAMENTOS</div>
+  <button data-page="c1">1. Introducción al Derecho Laboral</button>
+  <button data-page="c2">2. Principios y fuentes laborales</button>
+  <button data-page="c3">3. Protección del trabajador</button>
+  <button data-page="c4">4. Relación y contrato de trabajo</button>
+  <div class="module-label">UNIDAD 2 · TRABAJADORES</div>
+  <button data-page="c5">5. Derechos individuales</button>
+  <button data-page="c6">6. Deberes del trabajador</button>
+  <button data-page="c7">7. Derechos colectivos</button>
+  <button data-page="c8">8. Jornada, descansos y vacaciones</button>
+  <button data-page="c9">9. Salario y prestaciones</button>
+  <div class="module-label">UNIDAD 3 · EMPLEADORES</div>
+  <button data-page="c10">10. Obligaciones patronales</button>
+  <button data-page="c11">11. Seguridad social y riesgos</button>
+  <button data-page="c12">12. Reglamentos y disciplina</button>
+  <button data-page="c13">13. Sindicatos y contratación colectiva</button>
+  <div class="module-label">UNIDAD 4 · CONFLICTOS</div>
+  <button data-page="c14">14. Negociación colectiva</button>
+  <button data-page="c15">15. Conflictos y conciliación</button>
+  <button data-page="c16">16. Juicio laboral y tendencias</button>
+  <div class="module-label">EVALUACIÓN</div>
+  <button data-page="glosario">Glosario jurídico</button>
+  <button data-page="examen">Examen final</button>
+ </nav>
+</aside>
+
+<main>
+<section class="hero">
+ <div class="tag">CURSO 02 · ACADEMIA JURÍDICA</div>
+ <h2>Derecho Laboral</h2>
+ <p>
+  Estudia las normas que regulan las relaciones entre trabajadores y patrones,
+  conoce los derechos laborales y comprende los mecanismos para prevenir
+  y resolver controversias de trabajo en México.
+ </p>
+ <div class="hero-stats">
+  <span>📚 16 capítulos</span>
+  <span>⚖ Legislación mexicana</span>
+  <span>📝 Evaluación final</span>
+  <span>🎓 Autoestudio</span>
+ </div>
+</section>
+
+<div id="content"></div>
+
+<footer>
+ <strong>ACADEMIA JURÍDICA</strong><br>
+ Curso de Derecho Laboral · Material didáctico de estudio<br>
+ Este material es educativo y no sustituye la asesoría jurídica profesional.
+</footer>
+</main>
+</div>
+
+<script>
+const photo = {
+ c1:"photo-1504307651254-35680f356dfd",
+ c2:"photo-1589829545856-d10d557cf95f",
+ c3:"photo-1521791136064-7986c2920216",
+ c4:"photo-1505664194779-8beaceb93744",
+ c5:"photo-1521737711867-e3b97375f902",
+ c6:"photo-1551836022-d5d88e9218df",
+ c7:"photo-1529400971008-f566de0e6dfc",
+ c8:"photo-1506784983877-45594efa4cbe",
+ c9:"photo-1554224155-6726b3ff858f",
+ c10:"photo-1454165804606-c3d57bc86b40",
+ c11:"photo-1504813184591-01572f98c85f",
+ c12:"photo-1455390582262-044cdead277a",
+ c13:"photo-1521737604893-d14cc237f11d",
+ c14:"photo-1556761175-b413da4baf72",
+ c15:"photo-1521791055366-0d553872125f",
+c16:"photo-1581091226825-a6a2a5aee158"
+};
+
+const chapters = {
+ c1:{
+ title:"Introducción al Derecho Laboral",
+ unit:"Unidad 1 · Fundamentos del Derecho Laboral",
+ subtitle:"Concepto, objeto, evolución y función social",
+ body:`
+ <h3>1.1 Concepto de Derecho Laboral</h3>
+ <p>El Derecho Laboral, también denominado Derecho del Trabajo, es la rama del ordenamiento jurídico que regula las relaciones que surgen con motivo del trabajo personal subordinado. Su finalidad es establecer condiciones justas para la prestación de servicios, equilibrar las relaciones entre trabajadores y empleadores y proteger la dignidad de quienes trabajan.</p>
+ <p>En México, el marco principal se encuentra en el artículo 123 de la Constitución Política de los Estados Unidos Mexicanos y en la Ley Federal del Trabajo (LFT), respecto de las relaciones comprendidas en el apartado A constitucional.</p>
+ <h3>1.2 Objeto del Derecho Laboral</h3>
+ <p>Su objeto consiste en regular las condiciones de trabajo, reconocer derechos mínimos, establecer obligaciones recíprocas y prever mecanismos de solución de conflictos. No se limita a regular el pago de salarios: también comprende jornadas, descansos, seguridad, capacitación, igualdad, libertad sindical y estabilidad en el empleo conforme a la ley.</p>
+ <h3>1.3 Naturaleza protectora</h3>
+ <p>La relación laboral suele presentar una desigualdad económica y organizativa entre quien presta el servicio y quien lo recibe. Por ello, la legislación establece derechos mínimos que no pueden reducirse mediante acuerdos privados contrarios a la ley.</p>
+ <h3>1.4 Evolución histórica</h3>
+ <p>El Derecho del Trabajo moderno surgió como respuesta a condiciones de explotación y a la necesidad de limitar jornadas excesivas, proteger a personas trabajadoras y reconocer la organización colectiva. En México, la Constitución de 1917 incorporó un amplio catálogo de derechos laborales en su artículo 123.</p>
+ <div class="callout"><strong>Idea fundamental:</strong> El trabajo no debe entenderse únicamente como una mercancía o un servicio económico. La regulación laboral reconoce que detrás de cada relación de trabajo existe una persona cuya dignidad y derechos deben respetarse.</div>
+ <h3>1.5 Ámbito de aplicación</h3>
+ <p>La LFT rige las relaciones de trabajo comprendidas en el apartado A del artículo 123 constitucional. Existen regímenes especiales y disposiciones específicas para determinadas actividades. El apartado B regula las relaciones laborales de los trabajadores al servicio de los poderes de la Unión y otras instituciones conforme a su legislación aplicable.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una persona trabaja diariamente en un establecimiento, cumple un horario establecido, recibe instrucciones de un supervisor y obtiene un pago periódico. Aunque el empleador no le haya entregado un contrato escrito, los hechos pueden revelar una relación laboral. La existencia de la relación debe analizarse conforme a las circunstancias y a la legislación aplicable.</p></div>
+ <h3>Actividad de aprendizaje</h3><p>Explica con tus propias palabras por qué el Derecho Laboral tiene una función protectora y menciona tres situaciones cotidianas en las que se aplica.</p>`
+ },
+ c2:{
+ title:"Principios y fuentes del Derecho Laboral",
+ unit:"Unidad 1 · Fundamentos del Derecho Laboral",
+ subtitle:"Normas, principios protectores y jerarquía normativa",
+ body:`
+ <h3>2.1 Principios generales</h3>
+ <p>Los principios laborales orientan la interpretación y aplicación de las normas. Entre los más relevantes se encuentran el trabajo digno, la igualdad, la no discriminación, la estabilidad en el empleo en los términos legales, la protección del salario, la libertad sindical y la solución justa de controversias.</p>
+ <h3>2.2 Principio protector</h3>
+ <p>El principio protector reconoce que la legislación laboral contiene garantías mínimas a favor de la persona trabajadora. Se manifiesta en reglas de interpretación y aplicación, pero no autoriza a ignorar el texto legal ni a resolver automáticamente todos los asuntos a favor de una parte sin analizar las pruebas.</p>
+ <h3>2.3 Irrenunciabilidad de derechos</h3>
+ <p>La persona trabajadora no puede renunciar válidamente a derechos mínimos reconocidos por la Constitución y las leyes laborales. Por ejemplo, un acuerdo privado no puede eliminar las vacaciones mínimas o el salario devengado. Los convenios y liquidaciones deben respetar los requisitos legales.</p>
+ <h3>2.4 Fuentes del Derecho Laboral</h3>
+ <ul><li>Constitución Política de los Estados Unidos Mexicanos, especialmente el artículo 123.</li><li>Tratados internacionales aplicables.</li><li>Ley Federal del Trabajo y demás leyes relacionadas.</li><li>Reglamentos y normas oficiales en sus respectivos ámbitos.</li><li>Contratos individuales y colectivos, siempre dentro del marco legal.</li><li>Jurisprudencia y criterios judiciales aplicables.</li></ul>
+ <h3>2.5 Interpretación de las normas</h3>
+ <p>La interpretación laboral debe considerar la finalidad protectora de la legislación, los derechos humanos y las reglas específicas previstas en la LFT. Cuando exista duda real en la interpretación de una norma laboral, debe atenderse a las reglas del artículo 18 de la LFT, sin sustituir el análisis jurídico del caso concreto.</p>
+ <div class="callout"><strong>Fundamento de estudio:</strong> Artículos 1, 2, 3, 5, 17 y 18 de la Ley Federal del Trabajo. Consulta siempre el texto vigente.</div>
+ <div class="case"><h3>Caso práctico</h3><p>Una empresa propone que una persona firme un documento en el que renuncia a sus vacaciones a cambio de conservar su empleo. La renuncia a derechos mínimos no se vuelve válida por el solo hecho de estar firmada. Deben revisarse las disposiciones legales aplicables y las circunstancias del documento.</p></div>
+ <h3>Actividad</h3><p>Elabora un cuadro comparativo entre Constitución, LFT, contrato individual y contrato colectivo, explicando la función de cada fuente.</p>`
+ },
+ c3:{
+ title:"Protección jurídica del trabajador",
+ unit:"Unidad 1 · Fundamentos del Derecho Laboral",
+ subtitle:"Dignidad, igualdad, no discriminación y tutela de derechos",
+ body:`
+ <h3>3.1 Trabajo digno o decente</h3>
+ <p>La LFT reconoce el concepto de trabajo digno o decente. Comprende el respeto a la dignidad humana, la ausencia de discriminación, el acceso a la seguridad social, el salario remunerador, la capacitación y condiciones adecuadas de seguridad e higiene.</p>
+ <h3>3.2 Igualdad y no discriminación</h3>
+ <p>Las personas deben tener igualdad de oportunidades y trato en el empleo. No deben existir distinciones discriminatorias por motivos protegidos por la Constitución y la legislación. La igualdad sustantiva exige atender barreras que impiden el ejercicio efectivo de los derechos.</p>
+ <h3>3.3 Protección de grupos y situaciones específicas</h3>
+ <p>La legislación contiene reglas especiales para proteger a mujeres embarazadas, personas menores de edad, personas trabajadoras del hogar y otros grupos o actividades con regulación particular. Estas protecciones deben aplicarse de acuerdo con sus disposiciones específicas.</p>
+ <h3>3.4 Hostigamiento y acoso</h3>
+ <p>El hostigamiento y el acoso en el entorno laboral pueden vulnerar la dignidad, la integridad y el derecho a un ambiente libre de violencia. Los centros de trabajo deben atender las obligaciones legales de prevención y actuación correspondientes.</p>
+ <h3>3.5 Mecanismos de protección</h3>
+ <ul><li>Inspección del trabajo, dentro de sus facultades.</li><li>Procuraduría Federal de la Defensa del Trabajo (PROFEDET), cuando corresponda.</li><li>Centros de conciliación laboral.</li><li>Tribunales laborales competentes.</li><li>Organismos de protección de derechos humanos, según la naturaleza del asunto.</li></ul>
+ <div class="case"><h3>Caso práctico</h3><p>Una trabajadora informa que su supervisor realiza comentarios humillantes y amenazas relacionadas con su embarazo. El asunto requiere documentar los hechos, revisar las medidas de protección y activar los mecanismos internos y legales adecuados, evitando represalias.</p></div>
+ <div class="callout"><strong>Recuerda:</strong> La protección laboral no se limita al salario. Incluye dignidad, igualdad, integridad y condiciones seguras de trabajo.</div>
+ <h3>Actividad</h3><p>Identifica tres conductas discriminatorias que podrían presentarse en un proceso de contratación y explica cómo prevenirlas.</p>`
+ },
+ c4:{
+ title:"Relación y contrato individual de trabajo",
+ unit:"Unidad 1 · Fundamentos del Derecho Laboral",
+ subtitle:"Elementos, modalidades y formalización de la relación",
+ body:`
+ <h3>4.1 Relación de trabajo</h3>
+ <p>Conforme a la LFT, la relación de trabajo consiste en la prestación de un trabajo personal subordinado a una persona, mediante el pago de un salario. La existencia de la relación se determina por sus elementos reales, no únicamente por el nombre que las partes asignen al documento.</p>
+ <h3>4.2 Elementos esenciales</h3>
+ <ul><li><strong>Trabajo personal:</strong> el servicio lo presta directamente una persona física.</li><li><strong>Subordinación:</strong> existe poder jurídico de dirección y organización del trabajo.</li><li><strong>Salario:</strong> se entrega una remuneración por el servicio prestado.</li></ul>
+ <h3>4.3 Contrato individual</h3>
+ <p>El contrato individual de trabajo es el acuerdo por el cual una persona se obliga a prestar a otra un trabajo personal subordinado mediante el pago de un salario. La falta de un documento escrito no elimina por sí misma los derechos derivados de una relación laboral existente.</p>
+ <h3>4.4 Contenido del contrato</h3>
+ <p>El artículo 25 de la LFT establece datos y condiciones que deben constar por escrito cuando no existan contratos colectivos aplicables. Entre ellos se encuentran los datos de las partes, tipo de relación, servicios, lugar de trabajo, jornada, salario, forma y día de pago, capacitación y demás condiciones legales.</p>
+ <h3>4.5 Duración de las relaciones</h3>
+ <p>La LFT contempla relaciones por obra determinada, tiempo determinado, temporada y tiempo indeterminado, además de modalidades sujetas a requisitos legales. No debe utilizarse una modalidad temporal para encubrir una necesidad permanente cuando la ley no lo permite.</p>
+ <h3>4.6 Periodos de prueba y capacitación inicial</h3>
+ <p>La ley regula periodos de prueba y capacitación inicial bajo condiciones, límites y formalidades específicas. No son mecanismos para privar de derechos laborales ni pueden aplicarse de manera arbitraria.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una persona firma un documento denominado “prestación de servicios”, pero cumple horario, recibe órdenes, utiliza herramientas de la empresa y cobra una cantidad fija. Debe analizarse si en realidad existen trabajo personal subordinado y los demás elementos de una relación laboral.</p></div>
+ <div class="callout"><strong>Fundamento de estudio:</strong> Artículos 20 a 39-F de la LFT. Revisa los requisitos de cada modalidad antes de elaborar un contrato.</div>
+ <h3>Actividad</h3><p>Redacta una lista de diez condiciones que revisarías antes de firmar un contrato individual de trabajo.</p>`
+ },
+ c5:{
+ title:"Derechos individuales de los trabajadores",
+ unit:"Unidad 2 · Derechos y deberes de los trabajadores",
+ subtitle:"Derechos mínimos y condiciones laborales",
+ body:`
+ <h3>5.1 Derechos individuales</h3>
+ <p>Los derechos individuales protegen a cada persona en su relación de trabajo. Comprenden el pago del salario, descansos, vacaciones, aguinaldo, seguridad e higiene, capacitación, igualdad y demás prestaciones reconocidas en la legislación y en las condiciones válidamente pactadas.</p>
+ <h3>5.2 Derecho a recibir salario</h3>
+ <p>El salario es la retribución que debe pagar el patrón por el trabajo. Debe cubrirse en los plazos y lugares legalmente establecidos y respetar las reglas sobre descuentos, protección y comprobación del pago.</p>
+ <h3>5.3 Derecho al descanso</h3>
+ <p>La ley establece descansos semanales, días de descanso obligatorio y vacaciones. Estos derechos buscan proteger la salud, la vida familiar y la recuperación física de la persona trabajadora.</p>
+ <h3>5.4 Capacitación</h3>
+ <p>La capacitación y el adiestramiento son componentes relevantes de la relación laboral. Favorecen el desarrollo de habilidades, la productividad y la seguridad en el desempeño de las funciones.</p>
+ <h3>5.5 Igualdad de oportunidades</h3>
+ <p>Los derechos laborales deben ejercerse sin discriminación. Las condiciones de contratación, ascenso, remuneración y permanencia deben ajustarse a la legislación aplicable.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una empresa paga puntualmente el salario, pero niega vacaciones a sus trabajadores porque considera que el establecimiento no puede cerrar. La organización del negocio no elimina la obligación de otorgar los descansos y vacaciones que establece la ley.</p></div>
+ <h3>Actividad</h3><p>Elabora una tabla con cinco derechos individuales y señala el artículo de la LFT que consultarías para estudiar cada uno.</p>`
+ },
+ c6:{
+ title:"Deberes y responsabilidades del trabajador",
+ unit:"Unidad 2 · Derechos y deberes de los trabajadores",
+ subtitle:"Obligaciones, conducta y cumplimiento de funciones",
+ body:`
+ <h3>6.1 Obligaciones generales</h3>
+ <p>La persona trabajadora debe cumplir las normas de trabajo que le sean aplicables, desempeñar el servicio bajo la dirección del patrón en lo concerniente al trabajo contratado, ejecutar sus labores con cuidado y esmero y observar las medidas de seguridad e higiene.</p>
+ <h3>6.2 Cumplimiento de instrucciones</h3>
+ <p>Las instrucciones patronales deben relacionarse con el trabajo y respetar la ley, la dignidad y los derechos de la persona. La subordinación no significa que el trabajador deba obedecer órdenes ilícitas o que pongan injustificadamente en peligro su integridad.</p>
+ <h3>6.3 Cuidado de herramientas y materiales</h3>
+ <p>La persona trabajadora debe utilizar adecuadamente los instrumentos proporcionados para el desempeño de sus funciones y comunicar situaciones que puedan causar daños o riesgos.</p>
+ <h3>6.4 Confidencialidad</h3>
+ <p>En determinadas actividades puede existir obligación de proteger información reservada o secretos técnicos y comerciales. Su alcance debe analizarse conforme a la ley, al puesto y a las obligaciones válidamente establecidas.</p>
+ <h3>6.5 Responsabilidad y disciplina</h3>
+ <p>El incumplimiento de obligaciones puede generar consecuencias previstas en la legislación y en las normas internas válidas. Las medidas disciplinarias no pueden vulnerar derechos fundamentales ni consistir en multas prohibidas.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Un empleado detecta que una máquina tiene una falla que puede provocar un accidente. Debe comunicarlo conforme a los procedimientos de seguridad y evitar actuaciones que pongan en peligro a sus compañeros o a sí mismo.</p></div>
+ <h3>Actividad</h3><p>Describe cinco obligaciones del trabajador y explica qué consecuencias podría tener su incumplimiento, distinguiendo entre una falta menor y una conducta grave.</p>`
+ },
+ c7:{
+ title:"Derechos y deberes colectivos",
+ unit:"Unidad 2 · Derechos y deberes de los trabajadores",
+ subtitle:"Libertad sindical, asociación y huelga",
+ body:`
+ <h3>7.1 Dimensión colectiva del trabajo</h3>
+ <p>El Derecho Laboral reconoce que las personas trabajadoras pueden organizarse para defender sus intereses comunes. La dimensión colectiva permite negociar condiciones generales de trabajo y participar en mecanismos de representación.</p>
+ <h3>7.2 Libertad sindical</h3>
+ <p>La libertad sindical comprende el derecho de trabajadores y patrones a constituir organizaciones y afiliarse a ellas conforme a la ley, así como el derecho a no ser obligados a pertenecer a una organización determinada. Las autoridades y empleadores deben respetar la autonomía sindical.</p>
+ <h3>7.3 Sindicatos</h3>
+ <p>Los sindicatos son asociaciones constituidas para el estudio, mejoramiento y defensa de los intereses respectivos. Su constitución, registro, funcionamiento y representación están sujetos a las disposiciones legales.</p>
+ <h3>7.4 Contratación colectiva</h3>
+ <p>El contrato colectivo establece condiciones de trabajo convenidas entre uno o varios sindicatos de trabajadores y uno o varios patrones. La ley contiene reglas sobre legitimación, aprobación y revisión de estos instrumentos.</p>
+ <h3>7.5 Derecho de huelga</h3>
+ <p>La huelga es un instrumento colectivo reconocido constitucional y legalmente. Su ejercicio requiere cumplir los objetivos y procedimientos previstos en la legislación; no toda suspensión de actividades constituye jurídicamente una huelga legalmente existente.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Un grupo de trabajadores desea constituir un sindicato, pero la empresa amenaza con despedir a quienes participen. La situación debe examinarse desde la libertad sindical, la prohibición de actos de injerencia y los mecanismos de protección previstos en la LFT.</p></div>
+ <h3>Actividad</h3><p>Explica las diferencias entre sindicato, contrato colectivo y huelga. Incluye un ejemplo de cada figura.</p>`
+ },
+ c8:{
+ title:"Jornada, descansos y vacaciones",
+ unit:"Unidad 2 · Derechos y deberes de los trabajadores",
+ subtitle:"Tiempo de trabajo y recuperación",
+ body:`
+ <h3>8.1 Jornada de trabajo</h3>
+ <p>La jornada es el tiempo durante el cual la persona trabajadora está a disposición del patrón para prestar su trabajo. La legislación contempla jornadas diurna, nocturna y mixta, con límites y reglas particulares.</p>
+ <h3>8.2 Tipos de jornada</h3>
+ <ul><li><strong>Diurna:</strong> comprendida entre las seis y las veinte horas.</li><li><strong>Nocturna:</strong> comprendida entre las veinte y las seis horas.</li><li><strong>Mixta:</strong> comprende periodos de ambas, con las condiciones que establece la ley.</li></ul>
+ <p>Los límites máximos tradicionales establecidos por la LFT son de ocho horas para la jornada diurna, siete para la nocturna y siete horas y media para la mixta, sin perjuicio de reformas y disposiciones vigentes que deben revisarse al aplicar un caso concreto.</p>
+ <h3>8.3 Tiempo extraordinario</h3>
+ <p>El trabajo extraordinario está sujeto a límites legales y reglas especiales de pago. Debe distinguirse el tiempo extraordinario permitido de los supuestos que exceden los límites establecidos por la legislación.</p>
+ <h3>8.4 Descanso semanal y obligatorio</h3>
+ <p>La LFT regula el descanso semanal y los días de descanso obligatorio. Cuando una persona trabaja en esos días, pueden generarse pagos adicionales conforme a los artículos aplicables.</p>
+ <h3>8.5 Vacaciones</h3>
+ <p>Las vacaciones permiten la recuperación física y mental. La legislación establece un mínimo de días que aumenta conforme a la antigüedad, así como una prima vacacional no menor al porcentaje legal.</p>
+ <div class="callout"><strong>Precaución:</strong> Para calcular horas extra, descansos y vacaciones, identifica el periodo laborado, salario aplicable, jornada pactada y texto vigente de los artículos correspondientes.</div>
+ <div class="case"><h3>Caso práctico</h3><p>Una persona trabaja de lunes a sábado y su patrón le solicita permanecer varias horas adicionales cada día. Es necesario registrar los horarios reales y determinar si se rebasan los límites legales de tiempo extraordinario.</p></div>
+ <h3>Actividad</h3><p>Construye un ejemplo de horario diurno, nocturno y mixto. Identifica los límites legales que corresponden a cada uno.</p>`
+ },
+ c9:{
+ title:"Salario y prestaciones laborales",
+ unit:"Unidad 2 · Derechos y deberes de los trabajadores",
+ subtitle:"Integración, pago y protección del salario",
+ body:`
+ <h3>9.1 Concepto de salario</h3>
+ <p>El salario es la retribución que el patrón debe pagar al trabajador por su trabajo. Puede fijarse por unidad de tiempo, unidad de obra, comisión, precio alzado u otras formas permitidas por la legislación.</p>
+ <h3>9.2 Salario mínimo</h3>
+ <p>El salario mínimo es la cantidad menor que debe recibir en efectivo la persona trabajadora por los servicios prestados en una jornada, de acuerdo con la zona y categoría aplicables. Su determinación corresponde a la autoridad competente conforme al marco legal.</p>
+ <h3>9.3 Salario integrado</h3>
+ <p>Para determinados efectos laborales y de seguridad social existen conceptos de integración salarial. No debe confundirse automáticamente el salario diario, el salario integrado para indemnizaciones y el salario base de cotización del IMSS: cada cálculo tiene reglas propias.</p>
+ <h3>9.4 Prestaciones principales</h3>
+ <ul><li>Aguinaldo.</li><li>Vacaciones y prima vacacional.</li><li>Participación de los trabajadores en las utilidades, cuando proceda.</li><li>Descansos y pagos especiales previstos en la ley.</li><li>Prestaciones superiores pactadas válidamente.</li></ul>
+ <h3>9.5 Protección del salario</h3>
+ <p>La LFT establece reglas para proteger el salario, determinar la forma de pago, limitar descuentos y evitar prácticas abusivas. El patrón debe entregar comprobantes de pago y respetar las disposiciones fiscales y de seguridad social aplicables.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una empresa descuenta del salario de una persona una cantidad por pérdidas de mercancía sin explicar el motivo ni justificar el descuento. Debe revisarse si el descuento se encuentra permitido, si cumple los requisitos legales y si existe documentación suficiente.</p></div>
+ <h3>Actividad</h3><p>Investiga los conceptos de salario diario, salario integrado y salario base de cotización. Elabora un ejemplo que muestre por qué no deben confundirse.</p>`
+ },
+ c10:{
+ title:"Obligaciones y derechos del empleador",
+ unit:"Unidad 3 · Derechos y obligaciones del empleador",
+ subtitle:"Dirección, pago, documentación y cumplimiento",
+ body:`
+ <h3>10.1 Obligaciones patronales</h3>
+ <p>El patrón debe cumplir las disposiciones laborales, pagar salarios e indemnizaciones cuando procedan, proporcionar herramientas y materiales, mantener condiciones seguras, expedir constancias y cumplir las obligaciones de seguridad social aplicables.</p>
+ <h3>10.2 Pago oportuno</h3>
+ <p>El pago del salario debe realizarse en los plazos, medios y condiciones establecidos por la LFT. El patrón debe conservar documentación que permita comprobar el cumplimiento de sus obligaciones.</p>
+ <h3>10.3 Documentación laboral</h3>
+ <p>Es recomendable mantener contratos, recibos de nómina, controles de asistencia, comprobantes de vacaciones, constancias de capacitación, reglamentos y documentos de seguridad e higiene. La LFT establece obligaciones de conservación documental y reglas sobre carga probatoria.</p>
+ <h3>10.4 Facultades de dirección</h3>
+ <p>El patrón puede organizar y dirigir el trabajo dentro del marco legal. Esta facultad no es ilimitada: debe respetar las condiciones pactadas, los derechos humanos, la igualdad y las normas de seguridad.</p>
+ <h3>10.5 Prohibiciones patronales</h3>
+ <p>La legislación prohíbe conductas como discriminar, exigir pagos por contratar, realizar actos de hostigamiento o tolerar violencia laboral, así como otras prácticas expresamente previstas en la ley.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una empresa no conserva controles de asistencia ni comprobantes de pago y posteriormente surge una controversia sobre horas extras y salarios. La falta de documentación puede generar dificultades probatorias y consecuencias conforme a las reglas legales.</p></div>
+ <h3>Actividad</h3><p>Diseña una lista de verificación con diez documentos que un empleador debería organizar para demostrar el cumplimiento de sus obligaciones laborales.</p>`
+ },
+ c11:{
+ title:"Seguridad social y riesgos de trabajo",
+ unit:"Unidad 3 · Derechos y obligaciones del empleador",
+ subtitle:"Prevención, accidentes, enfermedades y protección",
+ body:`
+ <h3>11.1 Seguridad social</h3>
+ <p>La seguridad social protege a las personas frente a contingencias como enfermedades, maternidad, riesgos de trabajo, invalidez, vida, retiro y otras situaciones previstas por las leyes correspondientes.</p>
+ <h3>11.2 Obligaciones de inscripción</h3>
+ <p>Los patrones sujetos al régimen obligatorio deben cumplir las obligaciones de inscripción, avisos, determinación y entero de cuotas ante el Instituto Mexicano del Seguro Social, conforme a la Ley del Seguro Social y sus disposiciones reglamentarias.</p>
+ <h3>11.3 Riesgos de trabajo</h3>
+ <p>Son riesgos de trabajo los accidentes y enfermedades a que están expuestos los trabajadores en ejercicio o con motivo del trabajo. Su clasificación y consecuencias se determinan conforme a la LFT y la legislación de seguridad social.</p>
+ <h3>11.4 Accidentes y enfermedades</h3>
+ <p>Un accidente de trabajo puede producir lesiones, alteraciones funcionales o consecuencias mayores. Las enfermedades de trabajo se relacionan con la exposición a agentes o condiciones vinculadas con la actividad laboral, conforme a la regulación aplicable.</p>
+ <h3>11.5 Prevención</h3>
+ <ul><li>Identificar peligros y evaluar riesgos.</li><li>Proporcionar equipos de protección adecuados.</li><li>Capacitar al personal.</li><li>Dar mantenimiento a maquinaria e instalaciones.</li><li>Investigar incidentes y adoptar medidas correctivas.</li></ul>
+ <div class="case"><h3>Caso práctico</h3><p>Un trabajador sufre una lesión mientras realiza una actividad asignada. Debe brindarse atención inmediata, documentar el hecho y realizar los avisos y procedimientos correspondientes ante las autoridades e instituciones competentes.</p></div>
+ <div class="callout"><strong>Fundamentos:</strong> Título Noveno de la LFT y Ley del Seguro Social. La determinación de una contingencia requiere analizar los hechos y la documentación médica e institucional.</div>
+ <h3>Actividad</h3><p>Elabora un protocolo básico de actuación para un accidente ocurrido dentro de un centro de trabajo.</p>`
+ },
+ c12:{
+ title:"Reglamento interior y disciplina laboral",
+ unit:"Unidad 3 · Derechos y obligaciones del empleador",
+ subtitle:"Normas internas, procedimientos y límites legales",
+ body:`
+ <h3>12.1 Reglamento interior de trabajo</h3>
+ <p>El reglamento interior de trabajo contiene disposiciones obligatorias para trabajadores y patrones en el desarrollo de las labores dentro de una empresa o establecimiento. La LFT establece su contenido y procedimiento de elaboración.</p>
+ <h3>12.2 Contenido</h3>
+ <p>Puede incluir horarios de entrada y salida, periodos de descanso, lugar y momento de inicio y término de labores, días y lugares de pago, reglas de seguridad y disposiciones disciplinarias permitidas por la ley.</p>
+ <h3>12.3 Elaboración y depósito</h3>
+ <p>El reglamento debe elaborarse por una comisión mixta de representantes de trabajadores y patrón. Su depósito y publicidad deben cumplir las disposiciones legales vigentes.</p>
+ <h3>12.4 Medidas disciplinarias</h3>
+ <p>Las medidas disciplinarias deben tener fundamento, respetar el procedimiento legal y no contravenir derechos mínimos. La suspensión disciplinaria no puede exceder los límites establecidos por la LFT y debe darse oportunidad de ser oído al trabajador.</p>
+ <h3>12.5 Límites a las reglas internas</h3>
+ <p>Un reglamento no puede disminuir derechos reconocidos en la Constitución o la ley, imponer multas prohibidas, establecer discriminación ni autorizar prácticas contrarias a la dignidad humana.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una empresa publica un reglamento que establece descuentos automáticos por llegar tarde. Debe verificarse si esa medida es compatible con la LFT y si el reglamento fue elaborado y depositado conforme a los requisitos legales.</p></div>
+ <h3>Actividad</h3><p>Redacta cinco reglas internas válidas para un centro de trabajo y señala por qué respetan los derechos laborales.</p>`
+ },
+ c13:{
+ title:"Sindicatos y contratación colectiva",
+ unit:"Unidad 3 · Derechos y obligaciones del empleador",
+ subtitle:"Representación, autonomía y negociación",
+ body:`
+ <h3>13.1 Concepto de sindicato</h3>
+ <p>El sindicato es una asociación de trabajadores o patrones constituida para el estudio, mejoramiento y defensa de sus respectivos intereses. La libertad sindical protege la decisión de organizarse sin injerencias indebidas.</p>
+ <h3>13.2 Constitución y registro</h3>
+ <p>La constitución, estatutos, directivas y registro sindical deben ajustarse a la LFT. La autoridad registral debe respetar la autonomía y los procedimientos previstos en la ley.</p>
+ <h3>13.3 Contrato colectivo de trabajo</h3>
+ <p>Es el convenio celebrado entre uno o varios sindicatos de trabajadores y uno o varios patrones, con objeto de establecer las condiciones según las cuales debe prestarse el trabajo en una o más empresas o establecimientos.</p>
+ <h3>13.4 Legitimación y representatividad</h3>
+ <p>La legislación mexicana establece mecanismos para acreditar representatividad y respaldo de los trabajadores, así como procedimientos de consulta y aprobación en los supuestos previstos legalmente.</p>
+ <h3>13.5 Contrato-ley</h3>
+ <p>El contrato-ley es una figura colectiva que puede establecer condiciones de trabajo para una rama determinada de la industria, en los términos y con los requisitos que establece la LFT.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Un sindicato busca negociar un contrato colectivo. Debe acreditar su representatividad y cumplir las reglas de consulta, legitimación y registro que correspondan al procedimiento.</p></div>
+ <h3>Actividad</h3><p>Compara el contrato individual, el contrato colectivo y el contrato-ley. Identifica quiénes intervienen y cuál es su finalidad.</p>`
+ },
+ c14:{
+ title:"Fundamentos de la negociación colectiva",
+ unit:"Unidad 4 · Negociación colectiva y resolución de conflictos",
+ subtitle:"Diálogo, acuerdos y revisión de condiciones",
+ body:`
+ <h3>14.1 Concepto</h3>
+ <p>La negociación colectiva es un proceso de diálogo entre representantes de trabajadores y empleadores para acordar condiciones de trabajo, resolver diferencias y establecer compromisos colectivos.</p>
+ <h3>14.2 Objetivos</h3>
+ <ul><li>Mejorar las condiciones laborales.</li><li>Prevenir conflictos.</li><li>Establecer mecanismos de comunicación.</li><li>Revisar salarios y condiciones colectivas conforme a la ley.</li><li>Construir acuerdos verificables.</li></ul>
+ <h3>14.3 Etapas de negociación</h3>
+ <ol><li>Preparación y recopilación de información.</li><li>Definición de objetivos y prioridades.</li><li>Presentación de propuestas.</li><li>Intercambio de argumentos y alternativas.</li><li>Formalización y cumplimiento del acuerdo.</li></ol>
+ <h3>14.4 Estrategias</h3>
+ <p>Una negociación eficaz requiere escuchar, distinguir intereses de posiciones, utilizar información verificable, documentar propuestas y establecer compromisos medibles. Las estrategias deben respetar la libertad sindical y las disposiciones legales.</p>
+ <h3>14.5 Convenios</h3>
+ <p>Los acuerdos deben constar en documentos claros, identificar a las partes, describir las obligaciones, establecer plazos y cumplir los requisitos legales para su validez y eficacia.</p>
+ <div class="case"><h3>Caso práctico</h3><p>El sindicato solicita revisar determinadas prestaciones. La empresa presenta información económica y ambas partes negocian alternativas. El acuerdo debe respetar los mínimos legales y seguir el procedimiento aplicable.</p></div>
+ <h3>Actividad</h3><p>Prepara una propuesta de negociación sobre horarios, capacitación y medidas de seguridad, indicando qué información necesitarías antes de presentarla.</p>`
+ },
+ c15:{
+ title:"Resolución de conflictos y conciliación laboral",
+ unit:"Unidad 4 · Negociación colectiva y resolución de conflictos",
+ subtitle:"Prevención, conciliación prejudicial y solución de controversias",
+ body:`
+ <h3>15.1 Conflicto laboral</h3>
+ <p>Un conflicto laboral surge cuando existen diferencias entre trabajadores y patrones relacionadas con derechos, obligaciones, condiciones de trabajo o intereses colectivos. Puede ser individual o colectivo, jurídico o económico.</p>
+ <h3>15.2 Prevención</h3>
+ <p>La comunicación, documentación adecuada, políticas internas claras y atención temprana de inconformidades ayudan a prevenir controversias. La prevención no debe utilizarse para impedir el ejercicio de derechos.</p>
+ <h3>15.3 Conciliación prejudicial</h3>
+ <p>En el sistema laboral mexicano, muchos conflictos individuales y colectivos deben pasar por una etapa de conciliación prejudicial ante el centro competente, salvo las excepciones expresamente previstas por la ley.</p>
+ <h3>15.4 Centros de conciliación</h3>
+ <p>La competencia puede corresponder al Centro Federal de Conciliación y Registro Laboral o a los centros de conciliación de las entidades federativas, según la materia y jurisdicción. Es importante identificar correctamente la autoridad competente.</p>
+ <h3>15.5 Convenio conciliatorio</h3>
+ <p>Cuando las partes llegan a un acuerdo, el convenio debe cumplir las formalidades legales y no implicar renuncia de derechos. Los convenios aprobados conforme a la ley pueden producir efectos jurídicos y ser exigibles en los términos correspondientes.</p>
+ <h3>15.6 Excepciones</h3>
+ <p>La LFT establece supuestos en los que no es necesario agotar la conciliación prejudicial. Antes de presentar una demanda debe verificarse si el asunto está comprendido en alguna excepción legal.</p>
+ <div class="case"><h3>Caso práctico</h3><p>Una trabajadora reclama salarios pendientes y prestaciones. Antes de iniciar el juicio debe determinarse si procede la conciliación prejudicial, cuál es el centro competente y qué documentos acreditan la relación y los conceptos reclamados.</p></div>
+ <div class="callout"><strong>Importante:</strong> Los plazos de prescripción pueden ser breves. La persona afectada debe revisar oportunamente la fecha de separación, el tipo de acción y las reglas de interrupción o suspensión aplicables.</div>
+ <h3>Actividad</h3><p>Diseña un esquema con los pasos generales de una conciliación laboral y los documentos que conviene llevar.</p>`
+ },
+ c16:{
+ title:"Procedimiento ante los tribunales laborales y tendencias",
+ unit:"Unidad 4 · Negociación colectiva y resolución de conflictos",
+ subtitle:"Demanda, pruebas, audiencias y sentencia",
+ body:`
+ <h3>16.1 Sistema de justicia laboral</h3>
+ <p>La reforma laboral mexicana transformó el sistema de solución de controversias, fortaleciendo la conciliación prejudicial y trasladando la función jurisdiccional a tribunales laborales del Poder Judicial federal o local, según la competencia.</p>
+ <h3>16.2 Competencia</h3>
+ <p>La competencia depende de la actividad, materia y reglas constitucionales y legales. Algunos asuntos corresponden a autoridades federales y otros a autoridades locales. La determinación debe realizarse antes de presentar la demanda.</p>
+ <h3>16.3 Demanda laboral</h3>
+ <p>La demanda debe identificar a las partes, narrar hechos de manera ordenada, precisar las prestaciones reclamadas, señalar los fundamentos pertinentes y ofrecer las pruebas correspondientes conforme a las reglas procesales.</p>
+ <h3>16.4 Pruebas</h3>
+ <p>En un juicio laboral pueden ser relevantes documentos, recibos de nómina, controles de asistencia, mensajes, correos, testimonios, inspecciones, peritajes y otros medios admitidos por la legislación. La pertinencia, autenticidad y alcance de cada prueba deben analizarse individualmente.</p>
+ <h3>16.5 Audiencias y sentencia</h3>
+ <p>El procedimiento contempla etapas procesales y audiencias conforme a la LFT. En ellas se depura el procedimiento, se admiten y desahogan pruebas y se reciben alegatos, según corresponda, para que el tribunal emita la resolución.</p>
+ <h3>16.6 Tendencias actuales</h3>
+ <p>El mundo laboral enfrenta cambios derivados del trabajo remoto, plataformas digitales, automatización, protección de datos, igualdad y nuevas formas de organización. Su tratamiento jurídico exige revisar las reformas vigentes y los criterios judiciales aplicables.</p>
+ <div class="case"><h3>Caso práctico integrador</h3><p>Una persona es separada de su empleo y afirma que no recibió salarios pendientes ni prestaciones. Para analizar el asunto se debe identificar la fecha de separación, modalidad contractual, antigüedad, salario, prestaciones, pruebas disponibles, plazo de prescripción, conciliación aplicable y tribunal competente.</p></div>
+ <h3>Actividad final</h3><p>Elabora un esquema de una demanda laboral hipotética, sin incluir datos personales reales, que contenga: partes, prestaciones, hechos, pruebas y puntos petitorios.</p>
+ <div class="callout"><strong>Conclusión:</strong> El ejercicio profesional laboral requiere combinar conocimiento normativo, análisis de hechos, conservación de pruebas y respeto a los derechos de todas las personas involucradas.</div>`
+ }
+};
+
+const pageNames = {
+ inicio:"Presentación del curso", glosario:"Glosario jurídico", examen:"Examen final"
+};
+const storageKey = "academiaJuridica_derechoLaboral_v1";
+let completed = JSON.parse(localStorage.getItem(storageKey) || "[]");
+let currentPage = "inicio";
+
+function saveProgress(){
+ localStorage.setItem(storageKey,JSON.stringify(completed));
+ updateProgress();
+}
+function updateProgress(){
+ const count=completed.length;
+ const percent=Math.round(count/16*100);
+ document.getElementById("progressText").textContent=count+" de 16";
+ document.getElementById("progressPercent").textContent=percent+"%";
+ document.getElementById("progressFill").style.width=percent+"%";
+ document.querySelectorAll("#courseNav button[data-page]").forEach(btn=>{
+  btn.classList.toggle("done",completed.includes(btn.dataset.page));
+ });
+}
+function showPage(id){
+ currentPage=id;
+ document.querySelectorAll("#courseNav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ const target=document.getElementById("content");
+ const hero=document.querySelector(".hero");
+if(hero) hero.style.display = id==="inicio" ? "block" : "none";
+ if(id==="inicio"){renderHome();return}
+ if(id==="glosario"){renderGlossary();return}
+ if(id==="examen"){renderExam();return}
+ const c=chapters[id];
+ if(!c)return;
+ target.innerHTML=`
+ <article class="panel">
+  
+<div class="chapter-banner">
+    <div class="unit">${c.unit}</div>
+    <h2>${c.title}</h2>
+    <p>${c.subtitle}</p>
+</div>
+
+
+
+  <img class="chapter-image" src="https://images.unsplash.com/${photo[id]}?auto=format&fit=crop&w=1400&q=85" alt="Fotografía ilustrativa del capítulo ${id.slice(1)}">
+  ${c.body}
+  <div class="chapter-actions">
+   <button class="btn btn-light" onclick="previousPage('${id}')">← Capítulo anterior</button>
+   <button class="btn ${completed.includes(id)?"btn-gold":"btn-primary"}" onclick="toggleComplete('${id}')">
+    ${completed.includes(id)?"✓ Capítulo completado":"Marcar como completado"}
+   </button>
+   <button class="btn btn-primary" onclick="nextPage('${id}')">Siguiente capítulo →</button>
+  </div>
+ </article>`;
+}
+function renderHome(){
+ document.getElementById("content").innerHTML=`
+ <section class="panel">
+  <div class="kicker">BIENVENIDO A TU FORMACIÓN</div>
+  <h2>Presentación del curso de Derecho Laboral</h2>
+  <p>Este curso ofrece una introducción organizada a las principales instituciones del Derecho del Trabajo mexicano. Su propósito es que el estudiante identifique las normas aplicables, comprenda los derechos y obligaciones de las partes y analice situaciones prácticas.</p>
+  <img class="chapter-image" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=85" alt="Documentos de estudio jurídico">
+  <h3>Objetivo general</h3>
+  <p>Comprender los fundamentos constitucionales y legales de las relaciones laborales en México, así como los mecanismos de prevención y solución de conflictos de trabajo.</p>
+  <h3>Objetivos específicos</h3>
+  <ul>
+   <li>Identificar las fuentes y principios del Derecho Laboral.</li>
+   <li>Distinguir la relación de trabajo del contrato civil o mercantil.</li>
+   <li>Reconocer derechos y obligaciones de trabajadores y empleadores.</li>
+   <li>Comprender la jornada, salario, prestaciones y seguridad social.</li>
+   <li>Conocer los mecanismos de negociación, conciliación y juicio laboral.</li>
+  </ul>
+  <div class="intro-grid">
+   <div class="mini-card"><strong>Unidad 1</strong>Fundamentos del Derecho Laboral</div>
+   <div class="mini-card"><strong>Unidad 2</strong>Derechos y deberes de trabajadores</div>
+   <div class="mini-card"><strong>Unidad 3</strong>Obligaciones del empleador</div>
+  </div>
+  <div class="mini-card" style="margin-top:15px"><strong>Unidad 4</strong>Negociación colectiva y resolución de conflictos</div>
+  <h3>Metodología de estudio</h3>
+  <p>Lee cada capítulo, analiza los casos prácticos, realiza las actividades y presenta el examen final. Puedes marcar los capítulos completados; tu avance se conservará en este navegador.</p>
+  <div class="callout"><strong>Alcance académico:</strong> Este curso es material de estudio independiente. No constituye un programa oficial ni otorga por sí mismo un grado, título o certificado profesional.</div>
+  <div class="chapter-actions">
+   <span></span><button class="btn btn-primary" onclick="showPage('c1')">Comenzar el curso →</button>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>Bibliografía y legislación básica</h2>
+  <ul>
+   <li>Constitución Política de los Estados Unidos Mexicanos, artículo 123.</li>
+   <li>Ley Federal del Trabajo, texto vigente.</li>
+   <li>Ley del Seguro Social.</li>
+   <li>Normas Oficiales Mexicanas aplicables en seguridad y salud en el trabajo.</li>
+  </ul>
+  <p class="notice">Verifica las reformas y disposiciones vigentes en las fuentes oficiales antes de utilizar este material para asesorar o intervenir en un asunto real.</p>
+ </section>`;
+}
+function toggleComplete(id){
+ if(completed.includes(id))completed=completed.filter(x=>x!==id);
+ else completed.push(id);
+ saveProgress();showPage(id);
+}
+function nextPage(id){
+ const n=Number(id.slice(1));
+ if(n<16)showPage("c"+(n+1));
+ else showPage("glosario");
+}
+function previousPage(id){
+ const n=Number(id.slice(1));
+ if(n>1)showPage("c"+(n-1));
+ else showPage("inicio");
+}
+function renderGlossary(){
+ document.getElementById("content").innerHTML=`
+ <section class="panel">
+ <div class="kicker">HERRAMIENTA DE CONSULTA</div>
+ <h2>Glosario jurídico laboral</h2>
+ <img class="chapter-image" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85" alt="Libros y documentos de estudio">
+ <dl class="glossary">
+ <dt>Contrato individual de trabajo</dt><dd>Acuerdo por el que una persona presta a otra un trabajo personal subordinado mediante el pago de un salario.</dd>
+ <dt>Contrato colectivo</dt><dd>Convenio celebrado entre sindicatos de trabajadores y patrones para establecer condiciones de trabajo.</dd>
+ <dt>Empleador o patrón</dt><dd>Persona física o moral que utiliza los servicios de uno o varios trabajadores en los términos de la ley.</dd>
+ <dt>Jornada laboral</dt><dd>Tiempo durante el cual la persona trabajadora está a disposición del patrón para prestar su trabajo.</dd>
+ <dt>Huelga</dt><dd>Suspensión temporal del trabajo llevada a cabo por una coalición de trabajadores, en los términos previstos por la legislación.</dd>
+ <dt>Salario</dt><dd>Retribución que debe pagar el patrón al trabajador por su trabajo.</dd>
+ <dt>Subordinación</dt><dd>Elemento de la relación laboral que implica el poder jurídico de dirección del patrón sobre el trabajo contratado.</dd>
+ <dt>Sindicato</dt><dd>Asociación de trabajadores o patrones constituida para el estudio, mejoramiento y defensa de sus respectivos intereses.</dd>
+ <dt>Riesgo de trabajo</dt><dd>Accidentes y enfermedades a que están expuestos los trabajadores en ejercicio o con motivo del trabajo.</dd>
+ <dt>Conciliación prejudicial</dt><dd>Etapa de solución de controversias laborales ante el centro competente, previa al juicio en los supuestos establecidos por la ley.</dd>
+ <dt>Prima vacacional</dt><dd>Prestación económica adicional al salario correspondiente al periodo vacacional, conforme a la LFT.</dd>
+ <dt>Participación de utilidades</dt><dd>Derecho de las personas trabajadoras a participar en las utilidades de las empresas cuando se actualicen los supuestos legales.</dd>
+ <dt>Prescripción</dt><dd>Institución jurídica por la que el transcurso del tiempo puede extinguir la posibilidad de exigir determinados derechos o acciones, conforme a la ley.</dd>
+ <dt>Tribunal laboral</dt><dd>Órgano jurisdiccional del Poder Judicial competente para resolver controversias de trabajo.</dd>
+ </dl>
+ <div class="chapter-actions"><button class="btn btn-primary" onclick="showPage('examen')">Ir al examen final →</button></div>
+ </section>`;
+}
+const questions=[
+ {q:"¿Cuál es el principal fundamento constitucional del Derecho Laboral mexicano?",a:["Artículo 27","Artículo 123","Artículo 14","Artículo 31"],correct:1,why:"El artículo 123 constitucional contiene las bases del derecho al trabajo."},
+ {q:"¿Qué elemento distingue principalmente la relación laboral?",a:["La subordinación","La compraventa","La sociedad mercantil","La donación"],correct:0,why:"La subordinación es un elemento central de la relación laboral."},
+ {q:"¿Qué ley regula principalmente las relaciones del apartado A del artículo 123?",a:["Código Civil Federal","Ley General de Sociedades","Ley Federal del Trabajo","Código de Comercio"],correct:2,why:"La Ley Federal del Trabajo desarrolla las bases del apartado A."},
+ {q:"¿La falta de contrato escrito elimina automáticamente los derechos laborales?",a:["Sí, siempre","No, si existe una relación laboral","Solo si el trabajador lo acepta","Sí, después de un mes"],correct:1,why:"La ausencia del documento escrito no elimina por sí misma la relación ni los derechos que derivan de ella."},
+ {q:"¿Qué es un sindicato?",a:["Una autoridad judicial","Una asociación para defender intereses laborales","Una empresa de servicios","Un contrato individual"],correct:1,why:"La LFT reconoce sindicatos de trabajadores o patrones."},
+ {q:"¿Qué prestación permite el descanso anual de la persona trabajadora?",a:["Vacaciones","Comisión","Viáticos","Anticipo"],correct:0,why:"Las vacaciones son un derecho laboral regulado por la LFT."},
+ {q:"¿Qué institución administra el régimen obligatorio de seguridad social para trabajadores del sector privado en los supuestos legales?",a:["INEGI","IMSS","INE","PROFECO"],correct:1,why:"El Instituto Mexicano del Seguro Social administra el régimen correspondiente."},
+ {q:"¿Cuál es una finalidad de la conciliación laboral?",a:["Impedir demandas","Facilitar acuerdos para resolver controversias","Eliminar prestaciones","Sustituir todos los contratos"],correct:1,why:"La conciliación busca una solución acordada conforme a la ley."},
+ {q:"¿Qué documento establece condiciones colectivas de trabajo entre sindicato y patrón?",a:["Contrato colectivo","Acta de nacimiento","Pagaré","Factura"],correct:0,why:"El contrato colectivo establece condiciones generales de trabajo."},
+ {q:"¿Qué debe revisarse antes de presentar una demanda laboral?",a:["Solo el domicilio del trabajador","Competencia, prestaciones, hechos, pruebas y plazos","Únicamente el nombre de la empresa","Solo el monto del salario"],correct:1,why:"La preparación de una demanda exige análisis de competencia, acción, pruebas y plazos."}
+];
+
+
+function renderExam(){
+ let html=`<section class="panel">
+ <div class="kicker">EVALUACIÓN DE APRENDIZAJE</div>
+ <h2>Examen final de Derecho Laboral</h2>
+ <p>Contesta las diez preguntas. Cada respuesta correcta vale un punto. Necesitas una calificación mínima de 8.0 para acreditar y obtener tu diploma.</p>
+ <form id="examForm">`;
+
+ questions.forEach((q,i)=>{
+  html+=`<div class="quiz-question"><p>${i+1}. ${q.q}</p>`;
+  q.a.forEach((a,j)=>{
+   html+=`<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}) ${a}</label>`;
+  });
+  html+=`</div>`;
+ });
+
+ html+=`<button type="submit" class="btn btn-primary" style="margin-top:20px">Calificar examen</button></form>
+ <div id="examResult" class="result"></div>
+ <p class="notice" style="margin-top:15px">La evaluación es de autoestudio y no representa una certificación oficial.</p>
+ </section>`;
+
+ document.getElementById("content").innerHTML=html;
+
+ document.getElementById("examForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  let score=0;
+  let details="";
+
+  questions.forEach((q,i)=>{
+   const selected=document.querySelector('input[name="q'+i+'"]:checked');
+
+   if(!selected){
+    return;
+   }
+
+   const answer=Number(selected.value);
+
+   if(answer===q.correct){
+    score++;
+
+    details+=`
+    <div class="quiz-question" style="border-left:5px solid #198754;padding:12px;margin-bottom:12px;">
+     <strong>Pregunta ${i+1}: Correcta</strong>
+     <p>${q.q}</p>
+     <p>Tu respuesta: ${q.a[answer]}</p>
+     <p style="color:green">¡Respuesta correcta!</p>
+     <p>${q.why}</p>
+    </div>`;
+   }else{
+    details+=`
+    <div class="quiz-question" style="border-left:5px solid #dc3545;padding:12px;margin-bottom:12px;">
+     <strong>Pregunta ${i+1}: Incorrecta</strong>
+     <p>${q.q}</p>
+     <p>Tu respuesta: ${q.a[answer]}</p>
+     <p style="color:#dc3545">Respuesta correcta: ${q.a[q.correct]}</p>
+     <p>${q.why}</p>
+    </div>`;
+   }
+  });
+
+  const answered=document.querySelectorAll('#examForm input[type="radio"]:checked').length;
+
+  const result=document.getElementById("examResult");
+
+  if(answered<questions.length){
+   result.style.display="block";
+   result.className="result bad";
+   result.innerHTML=`
+    <h3>Examen incompleto</h3>
+    <p>Te faltan ${questions.length-answered} preguntas por contestar.</p>`;
+   return;
+  }
+
+  const percent=Math.round((score/questions.length)*100);
+  const calificacion=(score/questions.length*10).toFixed(1);
+
+  const aprobado=percent>=80;
+
+  let message="";
+
+  if(percent>=90){
+   message="¡Excelente! Tienes un dominio sobresaliente del Derecho Laboral.";
+  }else if(aprobado){
+   message="¡Felicidades! Has acreditado el examen.";
+  }else{
+   message="No has acreditado el examen. Te recomendamos repasar los capítulos y volver a intentarlo.";
+  }
+
+  result.style.display="block";
+  result.className="result "+(aprobado?"good":"bad");
+
+  result.innerHTML=`
+   <div style="padding:15px;">
+    <h2>Resultado de tu examen</h2>
+
+    <h1 style="font-size:42px;color:${aprobado?'#198754':'#dc3545'};">
+     ${calificacion} / 10
+    </h1>
+
+    <h3>${percent}% de aprovechamiento</h3>
+
+    <h3>${score} de ${questions.length} respuestas correctas</h3>
+
+    <p>${questions.length-score} respuestas incorrectas.</p>
+
+    <h3>${message}</h3>
+
+    ${aprobado ? `
+     <hr>
+     <h2>¡Obtener diploma!</h2>
+
+     <p>Escribe tu nombre completo:</p>
+
+     <input type="text"
+      id="nombreAlumno"
+      placeholder="Nombre completo del alumno"
+      style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ccc;border-radius:6px;">
+
+     <button class="btn btn-primary"
+      onclick="generateDiploma(${percent})">
+      Generar mi diploma
+     </button>
+
+     <div id="diplomaArea"></div>
+    ` : ""}
+
+    <hr>
+    <h3>Revisión de respuestas</h3>
+    ${details}
+
+    <button class="btn btn-primary"
+     onclick="renderExam()">
+     Volver a presentar el examen
+    </button>
+   </div>
+  `;
+
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+}
+
+
+function escapeDiplomaText(text){
+ return String(text).replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[char];
+ });
+}
+
+function generateDiploma(percent){
+
+ const input=document.getElementById("nombreAlumno");
+ const nombre=input.value.trim();
+
+ if(!nombre){
+  alert("Escribe tu nombre completo.");
+  input.focus();
+  return;
+ }
+
+ const fecha=new Date().toLocaleDateString("es-MX");
+ const folio="DDL-"+Date.now().toString().slice(-8);
+ const nombreSeguro=escapeDiplomaText(nombre);
+ const calificacion=(percent/10).toFixed(1);
+
+ document.getElementById("diplomaArea").innerHTML=`
+
+  <div id="diploma" style="
+   width:100%;
+   box-sizing:border-box;
+   border:8px double #c9a44c;
+   padding:35px 20px;
+   margin-top:25px;
+   text-align:center;
+   background:#fffdf5;
+   color:#203958;
+  ">
+
+   <h2 style="color:#967126;font-size:30px;">
+    DIPLOMA DE ACREDITACIÓN
+   </h2>
+
+   <h3 style="margin:20px 0;">
+    CURSO INTEGRAL DE DERECHO LABORAL
+   </h3>
+
+   <p>La Academia Jurídica otorga el presente reconocimiento a:</p>
+
+   <h1 style="color:#967126;font-size:32px;margin:20px 0;">
+    ${nombreSeguro}
+   </h1>
+
+   <p>
+    Por haber acreditado satisfactoriamente el curso
+    de Derecho Laboral.
+   </p>
+
+   <h2 style="color:#967126;margin:20px;">
+    Calificación: ${calificacion} / 10
+   </h2>
+
+   <p>Aprovechamiento: ${percent}%</p>
+
+   <p>Fecha de acreditación: ${fecha}</p>
+
+   <p>Folio: ${folio}</p>
+
+   <br><br>
+
+   <p>________________________________</p>
+   <p>Coordinación Académica</p>
+
+  </div>
+
+  <button class="btn btn-primary"
+   style="margin-top:15px;"
+   onclick="printDiploma()">
+   Descargar diploma en PDF
+  </button>
+ `;
+
+ document.getElementById("diploma").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+async function printDiploma(){
+
+ const diploma=document.getElementById("diploma");
+
+ if(!diploma){
+  alert("Primero debes generar tu diploma.");
+  return;
+ }
+
+ if(typeof html2pdf==="undefined"){
+  alert("No se ha cargado la biblioteca PDF.");
+  return;
+ }
+
+ const nombre=document.getElementById("nombreAlumno")?.value.trim() || "Alumno";
+ const estilosOriginales=diploma.getAttribute("style");
+
+ try{
+
+  diploma.style.width="100%";
+  diploma.style.maxWidth="100%";
+  diploma.style.margin="0 auto";
+  diploma.style.boxSizing="border-box";
+  diploma.style.position="relative";
+  diploma.style.left="auto";
+  diploma.style.right="auto";
+  diploma.style.transform="none";
+  diploma.style.overflow="visible";
+
+  await new Promise(resolve=>setTimeout(resolve,300));
+
+  const opciones={
+   margin:[12,12,12,12],
+
+   filename:"Diploma_Derecho_Laboral_"+
+    nombre.replace(/[^a-zA-Z0-9]/g,"_")+".pdf",
+
+   image:{
+    type:"jpeg",
+    quality:1
+   },
+
+   html2canvas:{
+    scale:2,
+    useCORS:true,
+    backgroundColor:"#fffdf5",
+    scrollX:0,
+    scrollY:0
+   },
+
+   jsPDF:{
+    unit:"mm",
+    format:"letter",
+    orientation:"landscape"
+   },
+
+   pagebreak:{
+    mode:["avoid-all"]
+   }
+  };
+
+  await html2pdf()
+   .set(opciones)
+   .from(diploma)
+   .save();
+
+ }catch(error){
+
+  console.error(error);
+  alert("Error al descargar el diploma.");
+
+ }finally{
+
+  if(estilosOriginales===null){
+   diploma.removeAttribute("style");
+  }else{
+   diploma.setAttribute("style",estilosOriginales);
+  }
+
+ }
+}
+
+
+
+
+
+
+
+
+document.querySelectorAll("#courseNav button[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+updateProgress();
+renderHome();
+
+
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</body>
+</html>

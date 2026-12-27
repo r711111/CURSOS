@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Integral de Derecho Penal Mexicano</title>
+<style>
+:root{
+ --navy:#172b46;--blue:#285b8e;--gold:#c49a45;
+ --bg:#f3f6fa;--white:#fff;--text:#263449;
+ --muted:#68778a;--border:#dce4ed;--green:#23845b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#101e32,#285b8e);color:white;padding:28px 5%;border-bottom:5px solid var(--gold)}
+.brand{font-size:13px;letter-spacing:2px;color:#e6c77d;font-weight:bold}
+header h1{font-size:clamp(25px,4vw,38px);margin:8px 0}
+header p{max-width:900px;margin:0;color:#e7edf5}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:24px;max-width:1500px;margin:25px auto;padding:0 20px}
+aside{background:white;border:1px solid var(--border);border-radius:13px;padding:18px;height:max-content;position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto}
+aside h3{color:var(--navy);margin:4px 0 12px}
+.progress-wrap{height:10px;background:#e8edf3;border-radius:20px;overflow:hidden;margin:8px 0}
+#progressBar{height:100%;width:0;background:var(--green);transition:.3s}
+#progressText{font-size:12px;color:var(--muted)}
+.unit-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:bold;margin:20px 0 7px}
+.nav-btn{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:7px;padding:9px 10px;color:#34445a;cursor:pointer;font-size:13px;margin:2px 0}
+.nav-btn:hover,.nav-btn.active{background:#eaf1f8;color:var(--blue);font-weight:bold}
+.nav-btn.done:after{content:" ✓";color:var(--green);font-weight:bold}
+main{min-width:0}
+.hero{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden;margin-bottom:20px}
+.hero img{width:100%;height:260px;object-fit:cover;display:block}
+.hero-content{padding:22px 26px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1.5px}
+h2{color:var(--navy);font-size:27px;margin:5px 0 10px}
+h3{color:var(--navy);margin-top:25px}
+p{margin:10px 0}
+.content-card{background:white;border:1px solid var(--border);border-radius:13px;padding:25px 28px;margin-bottom:18px}
+.content-card h3:first-child{margin-top:0}
+.callout{border-left:4px solid var(--gold);background:#fff9eb;padding:15px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+.case{background:#eef5fb;border-left:4px solid var(--blue);padding:16px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+.activity{background:#eff8f3;border-left:4px solid var(--green);padding:16px 18px;border-radius:0 8px 8px 0;margin:18px 0}
+ul,ol{padding-left:23px}
+li{margin:6px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button.action{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e8edf3;color:var(--navy)}
+.success{background:var(--green);color:white}
+.quiz-question{padding:15px 0;border-bottom:1px solid var(--border)}
+.quiz-question label{display:block;margin:7px 0;cursor:pointer}
+#quizResult{font-weight:bold;margin-top:15px}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none}.hero img{height:190px}}
+@media print{header{background:#172b46!important;print-color-adjust:exact}aside,.actions,footer{display:none!important}.layout{display:block;margin:0;padding:0}.content-card,.hero{break-inside:avoid}body{background:white}}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top:20px;
+}
+
+.btn-gold{
+    display:inline-block;
+    background:#c9a227;
+    color:#ffffff;
+    padding:12px 22px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:700;
+    border:2px solid #c9a227;
+    transition:all .3s ease;
+}
+
+.btn-gold:hover{
+    background:#a98416;
+    border-color:#a98416;
+    color:#ffffff;
+    transform:translateY(-2px);
+}
+
+.chapter-banner{
+    background:linear-gradient(120deg,#172b46,#285b8e);
+    color:white;
+    padding:28px;
+    border-radius:12px;
+    margin-bottom:20px;
+    border-bottom:5px solid #c49a45;
+}
+
+.chapter-banner .unit{
+    color:#e6c77d;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    margin-bottom:10px;
+}
+
+.chapter-banner h2{
+    color:white;
+    margin:5px 0 12px;
+}
+
+.chapter-banner p{
+    color:#e7edf5;
+}
+
+.chapter-image{
+    width:100%;
+    height:340px;
+    object-fit:cover;
+    display:block;
+    border-radius:10px;
+    margin:20px 0 25px;
+    box-shadow:0 5px 16px rgba(0,0,0,.15);
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">ACADEMIA JURÍDICA · FORMACIÓN PROFESIONAL</div>
+ <h1>Curso Integral de Derecho Penal Mexicano</h1>
+ <p>Estudio de los principios del Derecho Penal, teoría del delito, responsabilidad penal, delitos, penas y sistema procesal penal acusatorio.</p>
+
+ <div class="header-actions">
+     <a href="salir_curso.php?curso=penal" class="btn-gold">← Regresar al Dashboard</a>
+ </div>
+</header>
+
+
+<div class="layout">
+<aside>
+ <h3>Contenido del curso</h3>
+ <div id="progressText">0 de 16 capítulos completados</div>
+ <div class="progress-wrap"><div id="progressBar"></div></div>
+ <div id="navigation"></div>
+ <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+ <button class="action secondary" style="width:100%" onclick="showGlossary()">Glosario penal</button>
+ <button class="action secondary" style="width:100%;margin-top:8px" onclick="showExam()">Examen final</button>
+</aside>
+
+<main>
+ <section class="hero">
+  <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=85" alt="Libros y documentos jurídicos">
+  <div class="hero-content">
+   <div class="eyebrow">Curso 04 · Área de Derecho Penal</div>
+   <h2>Derecho Penal y Sistema Acusatorio</h2>
+   <p>Conoce los fundamentos del poder punitivo del Estado, los elementos del delito, las consecuencias jurídicas y el desarrollo del proceso penal mexicano.</p>
+   <p class="small">16 capítulos · 4 unidades · Casos prácticos · Actividades · Evaluación final</p>
+  </div>
+ </section>
+ <div id="chapterContent"></div>
+ <div class="actions" id="chapterActions">
+  <button class="action secondary" onclick="previousChapter()">← Anterior</button>
+  <button class="action success" onclick="markCompleted()">Marcar capítulo como completado ✓</button>
+  <button class="action primary" onclick="nextChapter()">Siguiente →</button>
+  <button class="action secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+ </div>
+</main>
+</div>
+
+<footer>Material académico de estudio. No sustituye la asesoría jurídica ni la consulta de legislación vigente.</footer>
+
+<script>
+const storageKey="academiaJuridica_derechoPenal_v1";
+let completed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+let current=0;
+
+const units=[
+ {name:"Unidad I. Fundamentos del Derecho Penal",start:0,end:3},
+ {name:"Unidad II. Teoría del delito y responsabilidad",start:4,end:7},
+ {name:"Unidad III. Delitos y consecuencias jurídicas",start:8,end:11},
+ {name:"Unidad IV. Sistema procesal penal acusatorio",start:12,end:15}
+];
+
+const chapters=[
+
+{
+ title:"Concepto, evolución y finalidad del Derecho Penal",
+ image:"photo-1589829545856-d10d557cf95f",
+ intro:"El Derecho Penal es la rama del ordenamiento jurídico que establece las conductas consideradas delitos, las consecuencias jurídicas correspondientes y los límites al ejercicio del poder punitivo del Estado.",
+ sections:[
+ ["Concepto","El Derecho Penal comprende normas que describen conductas delictivas y establecen penas o medidas de seguridad. Su aplicación debe respetar la Constitución, los derechos humanos y las garantías del debido proceso."],
+ ["Finalidad","Busca proteger bienes jurídicos relevantes, prevenir conductas delictivas y establecer consecuencias legales. No debe entenderse como un instrumento de venganza, sino como una manifestación limitada del poder estatal."],
+ ["Evolución histórica","Las concepciones penales han evolucionado desde modelos de castigo arbitrario hacia sistemas que reconocen legalidad, culpabilidad, proporcionalidad, presunción de inocencia y control judicial."],
+ ["Derecho Penal objetivo y subjetivo","El objetivo se refiere al conjunto de normas penales. El subjetivo se relaciona con la facultad estatal de establecer y aplicar consecuencias penales, siempre dentro de límites constitucionales."],
+ ["Bien jurídico","Es el interés o valor protegido por la norma penal, como la vida, libertad, integridad, patrimonio, seguridad o administración de justicia."]
+ ],
+ case:"Una persona causa daños a un bien ajeno. Para determinar si existe responsabilidad penal debe identificarse la norma aplicable, el bien jurídico protegido y los elementos que exige el tipo penal.",
+ activity:"Elabora un cuadro con cinco bienes jurídicos protegidos por el Derecho Penal y menciona un ejemplo de conducta que pueda afectarlos."
+},
+{
+ title:"Principios constitucionales del Derecho Penal",
+ image:"photo-1589391886645-d51941baf7fb",
+ intro:"El ejercicio del poder punitivo está sujeto a principios constitucionales que protegen a las personas frente a actuaciones arbitrarias y garantizan un proceso penal justo.",
+ sections:[
+ ["Principio de legalidad","Nadie puede ser sancionado por una conducta que no esté previamente prevista como delito en una ley aplicable. La autoridad debe respetar la descripción legal y sus límites."],
+ ["Exacta aplicación de la ley","La norma penal debe aplicarse conforme a su texto y alcance legal. Está prohibido extender delitos o penas por analogía en perjuicio de una persona."],
+ ["Presunción de inocencia","Toda persona debe ser considerada inocente mientras no exista una sentencia condenatoria emitida conforme a las reglas constitucionales y procesales."],
+ ["Debido proceso","Comprende derechos de defensa, audiencia, acceso a la justicia, juez competente y respeto a las formalidades esenciales del procedimiento."],
+ ["Proporcionalidad","Las penas y medidas deben sujetarse a los límites constitucionales y legales, atendiendo la gravedad del hecho y las circunstancias jurídicamente relevantes."],
+ ["Non bis in idem","Impide que una persona sea juzgada dos veces por el mismo hecho en los supuestos protegidos por el orden constitucional."]
+ ],
+ case:"Una autoridad pretende imponer una sanción penal por una conducta que no estaba descrita como delito al momento de realizarse. El principio de legalidad impide esa aplicación retroactiva perjudicial.",
+ activity:"Explica con tus palabras cinco principios constitucionales y proporciona un ejemplo práctico de cada uno."
+},
+{
+ title:"Fuentes del Derecho Penal y ámbito de aplicación",
+ image:"photo-1450101499163-c8848c66ca85",
+ intro:"Las fuentes y reglas de aplicación permiten identificar qué norma penal corresponde utilizar, qué autoridad puede intervenir y bajo qué condiciones puede ejercerse la acción penal.",
+ sections:[
+ ["Constitución","La Constitución establece derechos, garantías y límites al poder punitivo. Sus disposiciones orientan la interpretación de todas las normas penales."],
+ ["Legislación penal","Los códigos penales federal y locales describen delitos y penas dentro de sus respectivos ámbitos de competencia. También existen leyes especiales que contienen tipos penales."],
+ ["Tratados internacionales","Los tratados de derechos humanos y otros instrumentos internacionales pueden establecer obligaciones estatales relacionadas con la justicia penal y la protección de derechos."],
+ ["Ámbito territorial","La aplicación de una norma depende de reglas de competencia y del lugar donde se realizó la conducta, así como de los supuestos legales correspondientes."],
+ ["Ámbito temporal","En principio se aplica la ley vigente al momento del hecho, con las reglas constitucionales sobre retroactividad favorable cuando corresponda."],
+ ["Competencia","Debe identificarse si el asunto corresponde a autoridades federales o locales, considerando la naturaleza del delito y las reglas legales."]
+ ],
+ case:"Un hecho ocurre en una entidad federativa y podría afectar una materia de competencia federal. La autoridad debe analizar las reglas de competencia antes de determinar qué legislación y órgano conocerán.",
+ activity:"Investiga un delito previsto en el Código Penal Federal y otro previsto en el código penal de tu entidad. Compara sus elementos y competencia."
+},
+{
+ title:"Interpretación de la ley penal y estructura de la norma",
+ image:"photo-1505664194779-8beaceb93744",
+ intro:"La interpretación penal permite comprender el significado y alcance de las disposiciones. Debe realizarse respetando la legalidad y los derechos de las personas involucradas.",
+ sections:[
+ ["Estructura de la norma penal","Generalmente contiene una descripción de conducta prohibida u ordenada y una consecuencia jurídica para quien actualice los supuestos previstos."],
+ ["Interpretación gramatical","Examina el significado de las palabras utilizadas por el legislador, sin perder de vista los límites constitucionales."],
+ ["Interpretación sistemática","Analiza la disposición junto con otras normas del mismo ordenamiento y del sistema jurídico."],
+ ["Interpretación conforme a derechos humanos","La autoridad debe interpretar las normas de manera compatible con los derechos reconocidos constitucional e internacionalmente, dentro de los límites jurídicos."],
+ ["Prohibición de analogía perjudicial","No puede crearse un delito o agravarse una pena mediante analogía en perjuicio de la persona imputada."]
+ ],
+ case:"Una fiscalía pretende aplicar un tipo penal a una conducta que no coincide con sus elementos legales. El juzgador debe examinar la descripción normativa y evitar interpretaciones extensivas perjudiciales.",
+ activity:"Selecciona un artículo de un código penal y separa la conducta descrita, los sujetos, las circunstancias y la consecuencia jurídica."
+},
+{
+ title:"Teoría del delito: conducta, acción y omisión",
+ image:"photo-1521737711867-e3b97375f902",
+ intro:"La teoría del delito es una herramienta de análisis jurídico que permite determinar si una conducta humana reúne los elementos necesarios para ser considerada delito.",
+ sections:[
+ ["Conducta","Es el comportamiento humano relevante para el Derecho Penal. Puede manifestarse mediante una acción o, en determinados supuestos, una omisión jurídicamente relevante."],
+ ["Acción","Consiste en realizar una conducta voluntaria que puede coincidir con la descripción de un tipo penal."],
+ ["Omisión simple","Puede existir cuando una persona incumple un deber jurídico específico de actuar y la ley sanciona esa abstención."],
+ ["Comisión por omisión","En ciertos casos, quien tiene una posición de garante puede responder por un resultado que no evitó, cuando se cumplen los requisitos legales."],
+ ["Ausencia de conducta","Existen supuestos en los que no hay comportamiento voluntario jurídicamente atribuible, según las circunstancias y la legislación aplicable."]
+ ],
+ case:"Una persona encargada legalmente de cuidar a un menor omite deliberadamente proporcionarle atención indispensable. El análisis debe determinar si existía un deber jurídico de actuar y si se reúnen los elementos del tipo penal.",
+ activity:"Escribe dos ejemplos de acción, dos de omisión y uno de posible comisión por omisión. Explica los elementos que deben comprobarse."
+},
+{
+ title:"Tipicidad, atipicidad y elementos del delito",
+ image:"photo-1455390582262-044cdead277a",
+ intro:"La tipicidad consiste en la adecuación de una conducta concreta a la descripción establecida en la ley penal. No basta con considerar que un comportamiento es incorrecto o socialmente reprochable.",
+ sections:[
+ ["Tipo penal","Es la descripción legal de una conducta que el legislador considera delictiva. Puede incluir sujetos, verbos rectores, objetos, circunstancias y resultados."],
+ ["Elementos objetivos","Pueden comprender la conducta, el sujeto activo, el sujeto pasivo, el objeto material, el resultado y circunstancias de tiempo, lugar o modo."],
+ ["Elementos subjetivos","Se relacionan con el conocimiento, voluntad, intención o finalidades que la norma exige para configurar un delito."],
+ ["Dolo","En términos generales, supone actuar con conocimiento de los elementos del hecho y voluntad de realizarlo, conforme a la regulación aplicable."],
+ ["Culpa","Puede presentarse cuando se produce un resultado típico por infracción de un deber de cuidado, en los casos expresamente previstos por la ley."],
+ ["Atipicidad","Existe cuando la conducta no reúne los elementos exigidos por el tipo penal correspondiente."]
+ ],
+ case:"Una persona toma por error un objeto creyendo que es de su propiedad. Para analizar un posible delito patrimonial se debe estudiar la conducta, el tipo aplicable y el elemento subjetivo exigido.",
+ activity:"Elige un tipo penal y señala sus elementos objetivos y subjetivos. Explica qué ocurriría si falta uno de sus elementos esenciales."
+},
+{
+ title:"Antijuridicidad y causas de justificación",
+ image:"photo-1521587760476-6c12a4b040da",
+ intro:"La antijuridicidad implica que una conducta típica resulta contraria al orden jurídico y no se encuentra amparada por una causa de justificación.",
+ sections:[
+ ["Concepto","No toda conducta que coincide formalmente con un tipo penal genera responsabilidad. También debe analizarse si existe una causa legal que justifique el comportamiento."],
+ ["Legítima defensa","Puede operar cuando se cumplen los requisitos establecidos por la ley frente a una agresión real, actual o inminente y sin derecho, con necesidad de defensa y demás condiciones legales."],
+ ["Estado de necesidad","Puede presentarse cuando se realiza una conducta para proteger un bien jurídico frente a un peligro, siempre que se cumplan los requisitos legales."],
+ ["Cumplimiento de un deber","La conducta puede estar justificada cuando se realiza en cumplimiento de un deber jurídico dentro de los límites legales."],
+ ["Ejercicio de un derecho","Puede justificar una conducta cuando se ejerce legítimamente un derecho reconocido por el ordenamiento."],
+ ["Exceso","Si se rebasan los límites de una causa de justificación, deben analizarse las consecuencias previstas en la legislación."]
+ ],
+ case:"Una persona repele una agresión que pone en peligro su integridad. La autoridad debe examinar las circunstancias concretas, la actualidad de la agresión y los requisitos legales de legítima defensa.",
+ activity:"Investiga los requisitos de legítima defensa en el código penal aplicable y redacta un ejemplo hipotético que permita discutirlos."
+},
+{
+ title:"Culpabilidad, imputabilidad y causas de exclusión",
+ image:"photo-1506784983877-45594efa4cbe",
+ intro:"La culpabilidad analiza si puede formularse un reproche jurídico personal a quien realizó una conducta típica y antijurídica, conforme a los requisitos establecidos por la ley.",
+ sections:[
+ ["Culpabilidad","Es un elemento de análisis de la responsabilidad penal. Exige valorar las condiciones jurídicas para atribuir personalmente el hecho."],
+ ["Imputabilidad","Se relaciona con la capacidad de comprender el carácter ilícito de la conducta y conducirse conforme a esa comprensión, de acuerdo con la ley."],
+ ["Error de prohibición","Puede presentarse cuando una persona desconoce la ilicitud de su conducta en los términos y condiciones que establezca la legislación."],
+ ["Inexigibilidad de otra conducta","En determinados supuestos no puede exigirse jurídicamente un comportamiento distinto, de acuerdo con los requisitos legales."],
+ ["Exclusiones de responsabilidad","Deben examinarse las causas de exclusión del delito o de responsabilidad previstas en el código aplicable."],
+ ["Responsabilidad personal","La responsabilidad penal debe determinarse individualmente; no puede imponerse únicamente por relaciones familiares, laborales o sociales."]
+ ],
+ case:"Una persona actúa bajo una circunstancia que podría afectar su capacidad de comprensión. La autoridad debe analizar pruebas periciales y los requisitos legales, sin presumir automáticamente una causa de exclusión.",
+ activity:"Realiza un cuadro que distinga conducta, tipicidad, antijuridicidad y culpabilidad."
+},
+{
+ title:"Autoría, participación y formas de intervención",
+ image:"photo-1521791136064-7986c2920216",
+ intro:"En la comisión de un delito pueden intervenir varias personas. El Derecho Penal establece reglas para distinguir quién realiza el hecho, quién participa y qué grado de responsabilidad puede atribuirse.",
+ sections:[
+ ["Autoría","Se refiere a la intervención de quien realiza el hecho delictivo conforme a las formas de autoría reconocidas por la legislación."],
+ ["Coautoría","Puede existir cuando varias personas realizan conjuntamente el hecho bajo los requisitos legales de intervención y atribución."],
+ ["Autoría mediata","Se presenta cuando una persona realiza el hecho a través de otra, bajo las condiciones que establece la teoría y legislación aplicable."],
+ ["Participación","Comprende formas de intervención como la inducción o complicidad, de acuerdo con las disposiciones legales."],
+ ["Concurso de personas","La responsabilidad de cada interviniente debe analizarse individualmente, considerando su conducta, aportación y elemento subjetivo."],
+ ["Límites","La mera presencia en el lugar de los hechos o una relación personal con quien cometió el delito no basta por sí sola para atribuir responsabilidad."]
+ ],
+ case:"Tres personas se encuentran en el lugar de un robo, pero solo una ejecuta materialmente la conducta. La autoridad debe investigar la aportación concreta de cada persona y no atribuir responsabilidad colectiva de manera automática.",
+ activity:"Elabora un ejemplo hipotético para diferenciar autoría, coautoría, inducción y complicidad."
+},
+{
+ title:"Clasificación de los delitos y bienes jurídicos",
+ image:"photo-1454165804606-c3d57bc86b40",
+ intro:"Los delitos pueden clasificarse atendiendo a diversos criterios jurídicos. La clasificación facilita su estudio, investigación y aplicación de consecuencias legales.",
+ sections:[
+ ["Por el bien jurídico","Pueden distinguirse delitos contra la vida, integridad, libertad, patrimonio, seguridad pública, administración pública y otros bienes protegidos."],
+ ["Por la conducta","La doctrina distingue delitos de acción y omisión, de acuerdo con la forma de comportamiento descrita por la ley."],
+ ["Por el resultado","Existen tipos que requieren un resultado material y otros cuya configuración no depende de un resultado separado de la conducta."],
+ ["Por la duración","Se estudian categorías como delitos instantáneos, permanentes y continuados, conforme a las definiciones legales."],
+ ["Por la forma de persecución","La legislación puede establecer delitos perseguibles de oficio y supuestos que requieren querella o requisito equivalente."],
+ ["Competencia y clasificación","La clasificación doctrinal no sustituye la revisión del tipo penal y de las reglas de competencia federal o local."]
+ ],
+ case:"Una persona denuncia daños a su vehículo. La autoridad debe identificar el tipo penal aplicable, el bien jurídico protegido y si la investigación requiere algún requisito de procedibilidad.",
+ activity:"Selecciona cinco delitos de tu código penal local e identifica el bien jurídico que protege cada uno."
+},
+{
+ title:"Delitos contra la vida y la integridad personal",
+ image:"photo-1517841905240-472988babdf9",
+ intro:"Los delitos contra la vida y la integridad personal protegen bienes jurídicos fundamentales. Su análisis exige distinguir los tipos penales y los elementos específicos que establece cada legislación.",
+ sections:[
+ ["Homicidio","Consiste, en términos generales, en privar de la vida a otra persona. Sus modalidades, agravantes y sanciones dependen de la legislación aplicable."],
+ ["Lesiones","Comprenden afectaciones a la salud o integridad corporal o mental, conforme a la descripción legal y sus criterios de clasificación."],
+ ["Feminicidio","Es un delito que sanciona la privación de la vida de una mujer por razones de género, cuando se acreditan las circunstancias previstas por la legislación."],
+ ["Aborto","Su regulación penal varía y debe interpretarse conforme al marco constitucional, criterios judiciales y legislación aplicable."],
+ ["Prueba pericial","Los dictámenes médicos, forenses y psicológicos pueden ser relevantes para determinar lesiones, causas de muerte y otros elementos técnicos."],
+ ["Debida diligencia","Las investigaciones deben realizarse con objetividad, perspectiva de género cuando corresponda y respeto a los derechos de víctimas e imputados."]
+ ],
+ case:"Una persona presenta lesiones después de una agresión. Deben documentarse médicamente, preservarse los indicios y determinarse la clasificación jurídica conforme a los resultados de investigación.",
+ activity:"Compara homicidio, lesiones y feminicidio. Identifica el bien jurídico y los elementos que deben investigarse en cada caso.",
+ note:"La calificación jurídica depende de los hechos probados y del tipo penal vigente. No debe asignarse una clasificación definitiva sin investigación."
+},
+{
+ title:"Delitos patrimoniales y delitos contra la libertad",
+ image:"photo-1554224155-6726b3ff858f",
+ intro:"Los delitos patrimoniales protegen bienes y derechos económicos, mientras que los delitos contra la libertad protegen la capacidad de las personas para decidir y actuar sin restricciones ilícitas.",
+ sections:[
+ ["Robo","En términos generales, implica apoderarse de una cosa ajena mueble sin derecho y sin consentimiento, de acuerdo con el tipo penal aplicable."],
+ ["Fraude","Puede configurarse cuando se obtiene un lucro indebido mediante engaño o aprovechamiento del error, conforme a los elementos legales."],
+ ["Abuso de confianza","Se relaciona con disponer para sí o para otro de una cosa ajena cuya tenencia se recibió bajo determinados términos legales."],
+ ["Extorsión","Consiste en obligar a otra persona a dar, hacer, dejar de hacer o tolerar algo mediante violencia o intimidación, conforme al tipo aplicable."],
+ ["Privación ilegal de la libertad","Protege la libertad personal frente a conductas que restringen ilícitamente la capacidad de desplazamiento."],
+ ["Prueba y acreditación","Contratos, transferencias, comunicaciones, testimonios y peritajes pueden ser relevantes, siempre que se obtengan y presenten legalmente."]
+ ],
+ case:"Una persona entrega dinero después de recibir información falsa sobre una inversión. Para analizar un posible fraude deben investigarse el engaño, el error, el acto de disposición y los demás elementos del tipo penal.",
+ activity:"Elabora un cuadro comparativo entre robo, fraude y abuso de confianza, indicando qué hechos y pruebas permitirían diferenciarlos."
+},
+{
+ title:"Penas, medidas de seguridad y reparación del daño",
+ image:"photo-1521737604893-d14cc237f11d",
+ intro:"Las consecuencias jurídicas del delito incluyen penas y, en los supuestos legales, medidas de seguridad. También debe atenderse el derecho de las víctimas a la reparación integral del daño.",
+ sections:[
+ ["Penas","Son consecuencias jurídicas impuestas mediante resolución judicial cuando se acredita la responsabilidad penal. Pueden incluir prisión, multa y otras previstas por la ley."],
+ ["Medidas de seguridad","Se aplican en los supuestos legalmente establecidos y deben respetar los derechos humanos y límites constitucionales."],
+ ["Individualización","La autoridad debe considerar los criterios legales para determinar la consecuencia correspondiente, sin exceder los límites de la ley."],
+ ["Reparación del daño","Busca atender las consecuencias materiales e inmateriales del delito en los términos reconocidos por la legislación."],
+ ["Derechos de las víctimas","Incluyen acceso a la justicia, asesoría, protección, participación y reparación conforme al marco legal."],
+ ["Reinserción social","El sistema penitenciario debe orientarse a la reinserción social y respetar la dignidad de las personas privadas de la libertad."]
+ ],
+ case:"Una sentencia condenatoria reconoce daños económicos y afectaciones a una víctima. La resolución debe atender la reparación conforme a las pruebas y reglas legales.",
+ activity:"Diseña una tabla que distinga pena, medida de seguridad, multa y reparación del daño."
+},
+{
+ title:"Sistema penal acusatorio y sujetos procesales",
+ image:"photo-1556761175-b413da4baf72",
+ intro:"El sistema penal acusatorio mexicano se sustenta en principios constitucionales y reglas procesales que distribuyen funciones entre autoridades y reconocen derechos de víctimas e imputados.",
+ sections:[
+ ["Principios del proceso","El artículo 20 constitucional establece principios como publicidad, contradicción, concentración, continuidad e inmediación, conforme a sus disposiciones."],
+ ["Ministerio Público","Dirige la investigación y ejerce la acción penal en los términos constitucionales y legales."],
+ ["Policía","Actúa bajo la conducción y mando del Ministerio Público durante la investigación, sin perjuicio de las atribuciones legales que le corresponden."],
+ ["Juez de control","Interviene en las etapas iniciales y resuelve cuestiones que requieren control judicial, conforme al Código Nacional de Procedimientos Penales."],
+ ["Tribunal de enjuiciamiento","Conoce del juicio oral y emite la decisión correspondiente con base en las pruebas desahogadas ante él."],
+ ["Víctima e imputado","Ambos tienen derechos procesales específicos. La persona imputada conserva la presunción de inocencia y la víctima tiene derecho a participar y recibir protección."]
+ ],
+ case:"Una víctima denuncia un delito y la fiscalía inicia una investigación. Debe identificarse la función de cada autoridad y garantizarse la participación de la víctima y los derechos de la persona investigada.",
+ activity:"Elabora un diagrama que muestre las funciones del Ministerio Público, policía, asesor jurídico, defensa, juez de control y tribunal de enjuiciamiento."
+},
+{
+ title:"Etapas del procedimiento penal",
+ image:"photo-1581091226825-a6a2a5aee158",
+ intro:"El procedimiento penal acusatorio comprende distintas etapas. Cada una tiene objetivos, actos procesales y controles jurídicos específicos.",
+ sections:[
+ ["Investigación inicial","Comienza con la noticia criminal y comprende actos de investigación dirigidos a esclarecer los hechos y, en su caso, identificar a quien pudo intervenir."],
+ ["Investigación complementaria","Se desarrolla después de la formulación de imputación y la vinculación a proceso, dentro de los plazos y condiciones que determine la autoridad judicial."],
+ ["Etapa intermedia","Tiene como finalidad depurar los hechos controvertidos, resolver cuestiones procesales y determinar qué medios de prueba serán admitidos para juicio."],
+ ["Juicio oral","Se desahogan las pruebas ante el tribunal de enjuiciamiento y las partes presentan sus argumentos conforme a las reglas de contradicción e inmediación."],
+ ["Sentencia","El tribunal emite una decisión sobre la responsabilidad penal con base en las pruebas y el estándar legal aplicable."],
+ ["Ejecución penal","Después de una sentencia ejecutoriada, las cuestiones relativas al cumplimiento de las penas se atienden conforme a la legislación de ejecución penal."]
+ ],
+ case:"Una persona es detenida y posteriormente se formula imputación. Para comprender el caso debe identificarse la etapa procesal, los derechos de la defensa y las actuaciones que legalmente corresponden.",
+ activity:"Construye una línea de tiempo desde la noticia criminal hasta la ejecución de una sentencia condenatoria."
+},
+{
+ title:"Detención, medidas cautelares y vinculación a proceso",
+ image:"photo-1521791136064-7986c2920216",
+ intro:"Las medidas que restringen derechos durante el proceso deben estar justificadas legalmente y sujetas al control judicial correspondiente.",
+ sections:[
+ ["Detención","Puede ocurrir bajo los supuestos constitucionales y legales, como flagrancia, caso urgente o cumplimiento de una orden judicial, según corresponda."],
+ ["Control de detención","El juez revisa la legalidad de la detención cuando la persona es puesta a su disposición, conforme al procedimiento aplicable."],
+ ["Medidas cautelares","Buscan asegurar la presencia de la persona imputada, proteger a víctimas y testigos o evitar la obstaculización del procedimiento, bajo los requisitos legales."],
+ ["Prisión preventiva","Es una medida cautelar excepcional sujeta al marco constitucional y legal. Su imposición debe analizarse conforme a las disposiciones vigentes."],
+ ["Formulación de imputación","El Ministerio Público comunica a la persona imputada los hechos que se investigan, en los términos procesales correspondientes."],
+ ["Vinculación a proceso","Es una resolución judicial que determina si existen datos y requisitos legales para continuar el proceso por determinados hechos, sin equivaler a una sentencia condenatoria."]
+ ],
+ case:"Una persona es detenida por una supuesta participación en un delito. La defensa debe revisar la legalidad de la detención, los datos de investigación y las medidas cautelares solicitadas.",
+ activity:"Explica la diferencia entre detención, imputación, vinculación a proceso y sentencia."
+},
+{
+ title:"Pruebas, audiencias, sentencia y medios de impugnación",
+ image:"photo-1505664194779-8beaceb93744",
+ intro:"La prueba y su valoración son fundamentales para determinar los hechos en el proceso penal. Las decisiones judiciales deben respetar las reglas procesales y los derechos de las partes.",
+ sections:[
+ ["Datos y medios de prueba","Durante la investigación se recaban datos que pueden convertirse en medios de prueba y, cuando se admiten y desahogan en juicio, ser valorados conforme a la ley."],
+ ["Prueba testimonial","La declaración de testigos debe recibirse conforme a las reglas de interrogatorio, contradicción y valoración."],
+ ["Prueba pericial","Aporta conocimientos especializados sobre materias técnicas o científicas. Su alcance depende de la metodología, datos y explicación del perito."],
+ ["Prueba documental y digital","Documentos, registros electrónicos, mensajes y archivos pueden ser relevantes si se acredita su autenticidad, integridad y obtención legal."],
+ ["Audiencia de juicio","Las partes presentan sus teorías del caso, desahogan pruebas y formulan alegatos ante el tribunal."],
+ ["Sentencia y recursos","La sentencia debe estar fundada y motivada. Los medios de impugnación permiten controvertir resoluciones conforme a los requisitos y plazos legales."]
+ ],
+ case:"En juicio se presenta un archivo digital como prueba. Las partes pueden discutir su origen, autenticidad, integridad y pertinencia, y el tribunal debe valorarlo conforme a las reglas aplicables.",
+ activity:"Prepara una lista de verificación para analizar una prueba digital: origen, obtención, autenticidad, integridad, pertinencia y contradicción."
+}
+];
+
+function buildNavigation(){
+ const nav=document.getElementById("navigation");
+ nav.innerHTML="";
+ units.forEach(unit=>{
+  const label=document.createElement("div");
+  label.className="unit-title";
+  label.textContent=unit.name;
+  nav.appendChild(label);
+  for(let i=unit.start;i<=unit.end;i++){
+   const b=document.createElement("button");
+   b.className="nav-btn";
+   b.textContent=(i+1)+". "+chapters[i].title;
+   b.onclick=()=>showChapter(i);
+   b.id="nav"+i;
+   nav.appendChild(b);
+  }
+ });
+ updateProgress();
+}
+function updateProgress(){
+ document.getElementById("progressText").textContent=completed.length+" de 16 capítulos completados";
+ document.getElementById("progressBar").style.width=(completed.length/16*100)+"%";
+ chapters.forEach((c,i)=>{
+  const b=document.getElementById("nav"+i);
+  if(b){b.classList.toggle("done",completed.includes(i));b.classList.toggle("active",current===i);}
+ });
+}
+
+
+function showChapter(index){
+ current=index;
+ const c=chapters[index];
+
+ // Ocultar la portada principal al entrar a un capítulo
+ const portada=document.querySelector("main > .hero");
+ if(portada) portada.style.display="none";
+
+ let html=`
+ <div class="chapter-banner">
+  <div class="unit">UNIDAD ACADÉMICA · DERECHO PENAL</div>
+  <h2>Capítulo ${index+1}: ${c.title}</h2>
+  <p>${c.intro}</p>
+ </div>
+
+  <img class="chapter-image"
+  src="https://images.unsplash.com/${c.image}?auto=format&fit=crop&w=1400&q=85"
+  alt="Imagen ilustrativa del capítulo ${index+1}"
+  onerror="this.style.display='none';">
+  
+
+ <section class="content-card">
+  <h3>Desarrollo del tema</h3>`;
+
+ c.sections.forEach(s=>{
+  html+=`
+   <h3>${s[0]}</h3>
+   <p>${s[1]}</p>`;
+ });
+
+ if(c.note){
+  html+=`
+   <div class="callout">
+    <strong>Nota jurídica:</strong>
+    ${c.note}
+   </div>`;
+ }
+
+ html+=`
+  <div class="case">
+   <strong>Caso práctico</strong>
+   <p>${c.case}</p>
+  </div>
+
+  <div class="activity">
+   <strong>Actividad de aprendizaje</strong>
+   <p>${c.activity}</p>
+  </div>
+ </section>`;
+
+ document.getElementById("chapterContent").innerHTML=html;
+ document.getElementById("chapterActions").style.display="flex";
+
+ updateProgress();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+function markCompleted(){
+ if(!completed.includes(current))completed.push(current);
+ localStorage.setItem(storageKey,JSON.stringify(completed));
+ updateProgress();
+ alert("Capítulo marcado como completado.");
+}
+function nextChapter(){if(current<15)showChapter(current+1);else showExam();}
+function previousChapter(){if(current>0)showChapter(current-1);}
+function showGlossary(){
+ document.getElementById("chapterContent").innerHTML=`
+ <section class="content-card">
+ <div class="eyebrow">Material de consulta</div><h2>Glosario de Derecho Penal</h2>
+ <h3>Acción</h3><p>Comportamiento humano voluntario que puede tener relevancia penal.</p>
+ <h3>Antijuridicidad</h3><p>Contradicción de una conducta típica con el orden jurídico, sin causa de justificación.</p>
+ <h3>Bien jurídico</h3><p>Interés o valor protegido por una norma penal.</p>
+ <h3>Culpabilidad</h3><p>Juicio de reproche personal conforme a los requisitos legales.</p>
+ <h3>Dolo</h3><p>Forma de realización de una conducta con conocimiento y voluntad, según el tipo aplicable.</p>
+ <h3>Delito</h3><p>Conducta que reúne los elementos establecidos por la legislación penal.</p>
+ <h3>Imputado</h3><p>Persona a quien el Ministerio Público atribuye participación en un hecho que la ley señala como delito.</p>
+ <h3>Legítima defensa</h3><p>Posible causa de justificación que opera bajo los requisitos legales.</p>
+ <h3>Ministerio Público</h3><p>Autoridad que dirige la investigación y ejerce la acción penal en los términos legales.</p>
+ <h3>Presunción de inocencia</h3><p>Derecho de toda persona a ser considerada inocente mientras no se determine legalmente su responsabilidad.</p>
+ <h3>Tipicidad</h3><p>Adecuación de una conducta a los elementos descritos en un tipo penal.</p>
+ <h3>Medida cautelar</h3><p>Medida procesal destinada a asegurar fines legalmente previstos durante el procedimiento.</p>
+ </section>`;
+ document.getElementById("chapterActions").style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+const questions=[
+ {q:"¿Cuál es la finalidad central del Derecho Penal?",a:["Regular contratos mercantiles","Proteger bienes jurídicos mediante normas penales","Resolver exclusivamente conflictos familiares"],c:1},
+ {q:"¿Qué establece el principio de legalidad?",a:["Que cualquier conducta puede sancionarse","Que el delito y la pena deben estar previstos previamente en la ley","Que la autoridad puede crear delitos"],c:1},
+ {q:"¿Qué protege la presunción de inocencia?",a:["Que toda persona sea tratada como culpable","Que toda persona sea considerada inocente mientras no se pruebe legalmente su responsabilidad","Que no exista investigación"],c:1},
+ {q:"¿Qué es la tipicidad?",a:["La adecuación de una conducta al tipo penal","La imposición de una multa","La ejecución de una sentencia"],c:0},
+ {q:"¿Qué analiza la antijuridicidad?",a:["Si la conducta típica está justificada o es contraria al derecho","El domicilio de las partes","La edad de los testigos"],c:0},
+ {q:"¿Qué puede constituir una causa de justificación?",a:["Legítima defensa, si se cumplen los requisitos legales","La simple inconformidad","La ausencia de denuncia en cualquier delito"],c:0},
+ {q:"¿Quién dirige la investigación penal?",a:["El Ministerio Público","El tribunal de enjuiciamiento en todos los casos","El testigo"],c:0},
+ {q:"¿Qué significa vinculación a proceso?",a:["Una condena definitiva","Una resolución que permite continuar el proceso si se cumplen los requisitos legales","La ejecución automática de una pena"],c:1},
+ {q:"¿Qué busca la etapa intermedia?",a:["Depurar el procedimiento y determinar los medios de prueba que llegarán a juicio","Ejecutar la sentencia","Celebrar el matrimonio de las partes"],c:0},
+ {q:"¿Qué principio caracteriza al juicio acusatorio?",a:["Contradicción","Secreto absoluto en todas las audiencias","Ausencia de defensa"],c:0}
+];
+
+
+
+function showExam(){
+ let html=`
+ <section class="content-card">
+  <div class="eyebrow">Evaluación final</div>
+  <h2>Examen de Derecho Penal</h2>
+  <p>Contesta las diez preguntas. Cada respuesta correcta vale un punto. Necesitas una calificación mínima de 8.0 para acreditar y obtener tu diploma.</p>
+  <form id="examForm">`;
+
+ questions.forEach((q,i)=>{
+  html+=`<div class="quiz-question">
+   <strong>${i+1}. ${q.q}</strong>`;
+
+  q.a.forEach((a,j)=>{
+   html+=`<label>
+    <input type="radio" name="q${i}" value="${j}">
+    ${String.fromCharCode(65+j)}) ${a}
+   </label>`;
+  });
+
+  html+=`</div>`;
+ });
+
+ html+=`
+  <div class="actions">
+   <button class="action primary" type="button" onclick="gradeExam()">
+    Calificar examen
+   </button>
+  </div>
+  </form>
+  <div id="quizResult"></div>
+ </section>`;
+
+ document.getElementById("chapterContent").innerHTML=html;
+ document.getElementById("chapterActions").style.display="none";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function gradeExam(){
+
+ let score=0;
+ let answered=0;
+ let details="";
+
+ questions.forEach((q,i)=>{
+
+  const selected=document.querySelector(
+   'input[name="q'+i+'"]:checked'
+  );
+
+  if(!selected)return;
+
+  answered++;
+
+  const answer=Number(selected.value);
+
+  if(answer===q.c){
+
+   score++;
+
+   details+=`
+   <div class="quiz-question" style="border-left:5px solid #23845b;padding:12px;margin-bottom:12px;">
+    <strong>Pregunta ${i+1}: Correcta</strong>
+    <p>${q.q}</p>
+    <p>Tu respuesta: ${q.a[answer]}</p>
+    <p style="color:green">¡Respuesta correcta!</p>
+   </div>`;
+
+  }else{
+
+   details+=`
+   <div class="quiz-question" style="border-left:5px solid #dc3545;padding:12px;margin-bottom:12px;">
+    <strong>Pregunta ${i+1}: Incorrecta</strong>
+    <p>${q.q}</p>
+    <p>Tu respuesta: ${q.a[answer]}</p>
+    <p style="color:#dc3545">
+     Respuesta correcta: ${q.a[q.c]}
+    </p>
+   </div>`;
+
+  }
+
+ });
+
+ const result=document.getElementById("quizResult");
+
+ if(answered<questions.length){
+
+  result.innerHTML=`
+   <div class="callout">
+    <h3>Examen incompleto</h3>
+    <p>Te faltan ${questions.length-answered} preguntas por contestar.</p>
+   </div>`;
+
+  return;
+ }
+
+ const percent=Math.round((score/questions.length)*100);
+ const calificacion=(score/questions.length*10).toFixed(1);
+ const aprobado=percent>=80;
+
+ let message="";
+
+ if(percent>=90){
+  message="¡Excelente! Tienes un dominio sobresaliente del Derecho Penal.";
+ }else if(aprobado){
+  message="¡Felicidades! Has acreditado el examen.";
+ }else{
+  message="No has acreditado el examen. Te recomendamos repasar los capítulos y volver a intentarlo.";
+ }
+
+ result.innerHTML=`
+  <div class="content-card" style="margin-top:20px;">
+
+   <h2>Resultado de tu examen</h2>
+
+   <h1 style="font-size:42px;color:${aprobado?'#23845b':'#dc3545'};">
+    ${calificacion} / 10
+   </h1>
+
+   <h3>${percent}% de aprovechamiento</h3>
+
+   <h3>${score} de ${questions.length} respuestas correctas</h3>
+
+   <p>${questions.length-score} respuestas incorrectas.</p>
+
+   <h3>${message}</h3>
+
+   ${aprobado ? `
+    <hr>
+
+    <h2>¡Obtener diploma!</h2>
+
+    <p>Escribe tu nombre completo:</p>
+
+    <input type="text"
+     id="nombreAlumno"
+     placeholder="Nombre completo del alumno"
+     style="width:100%;padding:12px;margin-bottom:12px;border:1px solid #ccc;border-radius:6px;">
+
+    <button class="action primary"
+     type="button"
+     onclick="generateDiploma(${percent})">
+     Generar mi diploma
+    </button>
+
+    <div id="diplomaArea"></div>
+   ` : ""}
+
+   <hr>
+
+   <h3>Revisión de respuestas</h3>
+
+   ${details}
+
+   <button class="action primary"
+    type="button"
+    onclick="showExam()">
+    Volver a presentar el examen
+   </button>
+
+  </div>
+ `;
+
+ result.scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+}
+
+function escapeDiplomaText(text){
+ return String(text).replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[char];
+ });
+}
+
+function generateDiploma(percent){
+
+ const input=document.getElementById("nombreAlumno");
+ const nombre=input.value.trim();
+
+ if(!nombre){
+  alert("Escribe tu nombre completo.");
+  input.focus();
+  return;
+ }
+
+ const fecha=new Date().toLocaleDateString("es-MX");
+ const folio="DDP-"+Date.now().toString().slice(-8);
+ const nombreSeguro=escapeDiplomaText(nombre);
+ const calificacion=(percent/10).toFixed(1);
+
+ document.getElementById("diplomaArea").innerHTML=`
+
+  <div id="diploma" style="
+   width:100%;
+   box-sizing:border-box;
+   border:8px double #c49a45;
+   padding:35px 20px;
+   margin-top:25px;
+   text-align:center;
+   background:#fffdf5;
+   color:#172b46;
+  ">
+
+   <h2 style="color:#967126;font-size:30px;">
+    DIPLOMA DE ACREDITACIÓN
+   </h2>
+
+   <h3 style="margin:20px 0;">
+    CURSO INTEGRAL DE DERECHO PENAL MEXICANO
+   </h3>
+
+   <p>La Academia Jurídica otorga el presente reconocimiento a:</p>
+
+   <h1 style="color:#967126;font-size:32px;margin:20px 0;">
+    ${nombreSeguro}
+   </h1>
+
+   <p>
+    Por haber acreditado satisfactoriamente el curso
+    Integral de Derecho Penal Mexicano.
+   </p>
+
+   <h2 style="color:#967126;margin:20px;">
+    Calificación: ${calificacion} / 10
+   </h2>
+
+   <p>Aprovechamiento: ${percent}%</p>
+
+   <p>Fecha de acreditación: ${fecha}</p>
+
+   <p>Folio: ${folio}</p>
+
+   <br><br>
+
+   <p>________________________________</p>
+   <p>Coordinación Académica</p>
+
+  </div>
+
+  <button class="action primary"
+   style="margin-top:15px;"
+   type="button"
+   onclick="printDiploma()">
+   Descargar diploma en PDF
+  </button>
+ `;
+
+ document.getElementById("diploma").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+async function printDiploma(){
+
+ const diploma=document.getElementById("diploma");
+
+ if(!diploma){
+  alert("Primero debes generar tu diploma.");
+  return;
+ }
+
+ if(typeof html2pdf==="undefined"){
+  alert("No se ha cargado la biblioteca PDF.");
+  return;
+ }
+
+ const nombre=document.getElementById("nombreAlumno")?.value.trim() || "Alumno";
+ const estilosOriginales=diploma.getAttribute("style");
+
+ try{
+
+  diploma.style.width="100%";
+  diploma.style.maxWidth="100%";
+  diploma.style.margin="0 auto";
+  diploma.style.boxSizing="border-box";
+  diploma.style.position="relative";
+  diploma.style.left="auto";
+  diploma.style.right="auto";
+  diploma.style.transform="none";
+  diploma.style.overflow="visible";
+
+  await new Promise(resolve=>setTimeout(resolve,300));
+
+  const opciones={
+   margin:[12,12,12,12],
+
+   filename:"Diploma_Derecho_Penal_"+
+    nombre.replace(/[^a-zA-Z0-9]/g,"_")+".pdf",
+
+   image:{
+    type:"jpeg",
+    quality:1
+   },
+
+   html2canvas:{
+    scale:2,
+    useCORS:true,
+    backgroundColor:"#fffdf5",
+    scrollX:0,
+    scrollY:0
+   },
+
+   jsPDF:{
+    unit:"mm",
+    format:"letter",
+    orientation:"landscape"
+   },
+
+   pagebreak:{
+    mode:["avoid-all"]
+   }
+  };
+
+  await html2pdf()
+   .set(opciones)
+   .from(diploma)
+   .save();
+
+ }catch(error){
+
+  console.error(error);
+  alert("Error al descargar el diploma.");
+
+ }finally{
+
+  if(estilosOriginales===null){
+   diploma.removeAttribute("style");
+  }else{
+   diploma.setAttribute("style",estilosOriginales);
+  }
+
+ }
+}
+
+
+
+
+
+
+
+
+
+buildNavigation();
+showChapter(0);
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</body>
+</html>

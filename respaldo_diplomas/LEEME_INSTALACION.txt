@@ -1,0 +1,26 @@
+ACADEMIA JURIDICA Y DE COMPUTACION - ACCESO POR CURSO
+
+INSTALACION
+1. Haz una copia de seguridad de tu carpeta actual antes de reemplazar archivos.
+2. Extrae el contenido de este paquete dentro de C:\xampp\htdocs\curso_demandas_cnpcf (conserva la carpeta css).
+3. Enciende Apache en XAMPP. No abras los archivos con doble clic: utiliza http://localhost/curso_demandas_cnpcf/
+4. Para crear tu acceso administrativo, abre una sola vez:
+   http://localhost/curso_demandas_cnpcf/admin/instalar.php
+5. Crea una contraseña administrativa de al menos 12 caracteres y guardala en un lugar seguro.
+6. Entra a Administracion desde:
+   http://localhost/curso_demandas_cnpcf/admin/
+7. Escribe una contraseña diferente para cada curso y marca Habilitar curso. Pulsa Guardar configuracion.
+8. Comparte con cada alumno solo la contraseña del curso correspondiente.
+
+FUNCIONAMIENTO
+- El Dashboard es publico.
+- Cada curso pide su propia contraseña.
+- La autorizacion se guarda en la sesion PHP hasta cerrar el navegador (con un limite de 8 horas de inactividad, segun la configuracion PHP del servidor). El boton de regreso al Dashboard cierra la autorizacion de ese curso.
+- Los contenidos HTML originales se incluyen desde curso.php y se bloquea su acceso directo mediante .htaccess.
+- Se conservan los HTML de los cursos y su localStorage de progreso/evaluaciones. El progreso sigue guardandose en el navegador del alumno, como en la version original.
+
+IMPORTANTE
+- Este paquete requiere Apache con mod_rewrite no requerido, y soporte PHP 8.0 o superior.
+- .htaccess debe estar habilitado en Apache (AllowOverride All o equivalente). Si Apache ignora .htaccess, los HTML de los cursos podrian abrirse directamente; verifica la proteccion antes de publicar el sitio en internet.
+- Cambiar la contraseña de un curso invalida tambien las sesiones anteriores de ese curso; el alumno debera introducir la nueva contraseña.
+- Curso_Access2.html se conserva por respaldo, pero no esta enlazado al Dashboard; su acceso directo tambien queda bloqueado.

@@ -1,0 +1,1518 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Avanzado de Access | Academia Jurídica y de Computación</title>
+
+<style>
+:root {
+    --azul: #102b46;
+    --azul2: #1769aa;
+    --dorado: #d6a84f;
+    --fondo: #f2f5f9;
+    --texto: #263445;
+    --verde: #16845b;
+    --borde: #dce4ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.65;
+}
+
+header {
+    background: linear-gradient(120deg, var(--azul), var(--azul2));
+    color: white;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #dceafa;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button, .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-white {
+    background: white;
+    color: var(--azul);
+}
+
+.btn-gold {
+    background: var(--dorado);
+    color: #172b3e;
+}
+
+.btn-blue {
+    background: var(--azul2);
+    color: white;
+}
+
+.btn-green {
+    background: var(--verde);
+    color: white;
+}
+
+button:hover, .btn:hover {
+    opacity: .88;
+}
+
+.layout {
+    max-width: 1500px;
+    margin: 24px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 22px;
+}
+
+aside, .contenido {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px #102b4610;
+}
+
+aside {
+    padding: 18px;
+    align-self: start;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+}
+
+aside h2 {
+    font-size: 19px;
+    color: var(--azul);
+    margin-top: 0;
+}
+
+.barra-fondo {
+    background: #e8edf3;
+    height: 11px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 9px 0;
+}
+
+.barra {
+    height: 100%;
+    width: 0;
+    background: var(--verde);
+    transition: width .3s;
+}
+
+.progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #64748b;
+}
+
+#chapterMenu {
+    list-style: none;
+    padding: 0;
+    margin: 17px 0;
+}
+
+#chapterMenu li {
+    margin: 5px 0;
+}
+
+.chapter-link {
+    width: 100%;
+    text-align: left;
+    background: #f2f6fa;
+    color: #334155;
+    border: 1px solid transparent;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.chapter-link:hover,
+.chapter-link.active {
+    background: #e4f0fa;
+    border-color: #9bc5e8;
+    color: #0c4d80;
+}
+
+.chapter-link.done::after {
+    content: " ✓";
+    color: var(--verde);
+    font-weight: bold;
+}
+
+.contenido {
+    padding: clamp(18px, 3vw, 35px);
+    min-height: 500px;
+}
+
+.etiqueta {
+    color: var(--azul2);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+h2 {
+    color: var(--azul);
+    line-height: 1.3;
+}
+
+h3 {
+    color: #174e79;
+    margin-top: 25px;
+}
+
+.imagen-capitulo {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 15px 0;
+    background: #e5eaf0;
+}
+
+.objetivo {
+    background: #edf6fc;
+    border-left: 5px solid var(--azul2);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 18px 0;
+}
+
+.pasos li {
+    margin: 11px 0;
+    padding-left: 4px;
+}
+
+.recomendacion {
+    background: #fff8e8;
+    border-left: 5px solid var(--dorado);
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.practica {
+    background: #eef8f2;
+    border: 1px solid #cce8d7;
+    border-radius: 10px;
+    padding: 17px;
+    margin: 23px 0;
+}
+
+.navegacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--borde);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.pregunta {
+    padding: 16px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.pregunta p {
+    font-weight: bold;
+    margin-top: 0;
+}
+
+.pregunta label {
+    display: block;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.resultado {
+    background: #eef8f2;
+    border: 1px solid #cce8d7;
+    padding: 17px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+input[type="text"] {
+    width: min(100%, 480px);
+    padding: 12px;
+    border: 1px solid #b8c6d5;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.diploma-contenedor {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.diploma {
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 38px 25px;
+    border: 9px double #b58a3c;
+    background: #fffdf7;
+    text-align: center;
+}
+
+.diploma h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 42px);
+    letter-spacing: 2px;
+    color: #173b5b;
+}
+
+.nombre-diploma {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 4vw, 36px);
+    color: #173b5b;
+    border-bottom: 1px solid #b99a5c;
+    display: inline-block;
+    min-width: 55%;
+    padding: 8px 18px;
+    margin: 15px;
+}
+
+.sello {
+    color: #a77c2b;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media(max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        position: static;
+        max-height: none;
+    }
+
+    #chapterMenu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+}
+
+@media(max-width: 520px) {
+    #chapterMenu {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen-capitulo {
+        height: 190px;
+    }
+}
+
+@page {
+    size: letter landscape;
+    margin: 0;
+}
+
+@media print {
+    body {
+        background: white !important;
+        margin: 0 !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #diploma, #diploma * {
+        visibility: visible !important;
+    }
+
+    #diploma {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 11in !important;
+        height: 8.5in !important;
+        padding: .35in !important;
+        margin: 0 !important;
+    }
+
+    .diploma {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: .45in !important;
+        border: 8px double #b58a3c !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .no-print, #studentName {
+        display: none !important;
+    }
+
+    #studentNamePrint {
+        display: block !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>CURSO AVANZADO DE MICROSOFT ACCESS</h1>
+        <p>Diseño, administración y análisis de bases de datos relacionales</p>
+    </div>
+
+    <div class="header-buttons">
+        <a href="index.html" class="btn btn-white">← Regresar al Dashboard</a>
+        <button class="btn btn-gold" onclick="showExam()">Examen final</button>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside>
+    <h2>Contenido del curso</h2>
+
+    <div class="progreso-texto">
+        <span>Progreso de capítulos</span>
+        <strong id="progressText">0 de 20</strong>
+    </div>
+
+    <div class="barra-fondo">
+        <div class="barra" id="progressBar"></div>
+    </div>
+
+    <div class="progreso-texto">
+        <span id="progressPercent">0 % completado</span>
+        <span id="examStatus">Examen pendiente</span>
+    </div>
+
+    <ul id="chapterMenu"></ul>
+
+    <button class="btn-blue" style="width:100%" onclick="showExam()">
+        Presentar examen
+    </button>
+</aside>
+
+<main>
+    <section class="contenido" id="mainContent"></section>
+</main>
+
+</div>
+
+<footer>
+    Academia Jurídica y de Computación · Formación profesional
+</footer>
+
+<script>
+
+const STORAGE_KEY = "academia_access_avanzado_v1";
+const EXAM_KEY = "academia_access_exam_aprobado_v1";
+
+let completed = [];
+
+try {
+    completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(completed)) completed = [];
+} catch(e) {
+    completed = [];
+}
+
+completed = completed.filter(
+    (n, i, a) => Number.isInteger(n) && n >= 0 && n < 20 && a.indexOf(n) === i
+);
+
+let examPassed = localStorage.getItem(EXAM_KEY) === "true";
+let examQuestions = [];
+
+/* =====================================================
+   CONTENIDO DE LOS 20 CAPÍTULOS
+===================================================== */
+
+const chapters = [
+
+{
+title:"Introducción a Microsoft Access",
+image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
+objective:"Comprender qué es Access, para qué sirve y cómo se utiliza para administrar información estructurada.",
+sections:[
+"Microsoft Access es un sistema de gestión de bases de datos que permite almacenar información, relacionar tablas, crear consultas, diseñar formularios y generar informes.",
+"Una base de datos permite organizar información de manera estructurada. Por ejemplo, una academia puede administrar alumnos, cursos, inscripciones, profesores y pagos sin tener que repetir todos los datos en una sola tabla.",
+"Access es especialmente útil para aplicaciones de escritorio y soluciones administrativas pequeñas o medianas. Para sistemas con muchos usuarios, grandes volúmenes de datos o alta disponibilidad puede convenir un motor servidor."
+],
+steps:[
+"Abre Microsoft Access desde el menú Inicio de Windows.",
+"Selecciona Base de datos en blanco.",
+"Escribe el nombre Academia.accdb.",
+"Selecciona la carpeta donde guardarás el archivo.",
+"Pulsa Crear.",
+"Identifica el panel de navegación y la cinta de opciones.",
+"Observa los objetos principales: tablas, consultas, formularios, informes, macros y módulos."
+],
+practice:"Crea una base de datos llamada Academia.accdb. Escribe una lista de los datos que necesitarías para administrar alumnos, cursos, inscripciones y pagos.",
+tip:"Antes de capturar información, define el objetivo de tu base de datos y las preguntas que necesitas responder."
+},
+
+{
+title:"Entorno de trabajo y objetos de Access",
+image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
+objective:"Identificar las herramientas y los objetos de Access.",
+sections:[
+"La cinta de opciones organiza los comandos en pestañas como Archivo, Inicio, Crear, Datos externos y Herramientas de base de datos.",
+"El panel de navegación contiene los objetos de la base. Cada objeto cumple una función: las tablas almacenan datos; las consultas recuperan o modifican información; los formularios facilitan la captura; los informes presentan resultados.",
+"Las vistas permiten trabajar de distintas maneras. La Vista Hoja de datos permite consultar registros y la Vista Diseño permite modificar estructuras y propiedades."
+],
+steps:[
+"Abre Academia.accdb.",
+"Localiza el panel de navegación.",
+"En la pestaña Crear identifica las opciones Tabla, Consulta, Formulario e Informe.",
+"Abre una tabla de ejemplo.",
+"Alterna entre Vista Hoja de datos y Vista Diseño.",
+"Utiliza F11 para mostrar u ocultar el panel de navegación."
+],
+practice:"Crea una tabla temporal y revisa sus dos vistas principales. Anota qué operaciones puedes realizar en cada una.",
+tip:"Guarda los objetos con nombres claros. Puedes utilizar prefijos como tbl, qry, frm y rpt para identificarlos."
+},
+
+{
+title:"Planificación y modelo de datos",
+image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+objective:"Diseñar una estructura lógica antes de crear las tablas.",
+sections:[
+"El diseño de una base comienza identificando qué información se necesita, quién la utilizará y qué resultados debe generar.",
+"Las entidades son los elementos que se desean administrar. En una academia pueden existir Alumno, Curso, Profesor, Inscripción y Pago.",
+"Cada entidad debe tener sus propios atributos. Los datos personales pertenecen a Alumnos; los datos del curso pertenecen a Cursos. La relación entre ambos se administra mediante Inscripciones."
+],
+steps:[
+"Define el propósito de la base en una oración.",
+"Enumera las entidades principales.",
+"Escribe los campos de cada entidad.",
+"Identifica qué campo distinguirá de manera única cada registro.",
+"Determina cómo se relacionan las entidades.",
+"Dibuja un esquema de las tablas y relaciones antes de crear los objetos."
+],
+practice:"Diseña en papel una base de datos para inventarios. Propón las tablas Productos, Proveedores, Entradas y Salidas. Indica los campos que debe contener cada una.",
+tip:"Una buena planificación evita repetir datos y reduce los problemas de mantenimiento."
+},
+
+{
+title:"Creación de tablas y tipos de datos",
+image:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
+objective:"Crear tablas y elegir correctamente los tipos de datos.",
+sections:[
+"Las tablas almacenan la información. Las columnas son campos y las filas son registros.",
+"Access dispone de tipos como Texto corto, Texto largo, Número, Número grande, Fecha/Hora, Moneda, Sí/No, Autonumeración, Hipervínculo y Adjunto.",
+"El tipo de dato debe corresponder al uso de la información. Un precio debe almacenarse como Moneda y una fecha como Fecha/Hora."
+],
+steps:[
+"En Crear selecciona Diseño de tabla.",
+"Escribe AlumnoID como primer campo.",
+"Selecciona Autonumeración.",
+"Agrega Nombre y Apellidos como Texto corto.",
+"Agrega FechaNacimiento como Fecha/Hora.",
+"Agrega Cuota como Moneda.",
+"Guarda la tabla con el nombre Alumnos.",
+"Selecciona AlumnoID y establece la clave principal."
+],
+practice:"Crea una tabla Productos con ProductoID, Descripcion, Precio, Existencia y Activo. Selecciona el tipo de dato adecuado para cada campo.",
+tip:"Evita almacenar números, importes o fechas como texto cuando necesites realizar cálculos y búsquedas."
+},
+
+{
+title:"Claves principales e índices",
+image:"https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=1400&q=85",
+objective:"Utilizar claves principales e índices para identificar registros y mejorar búsquedas.",
+sections:[
+"La clave principal identifica de forma única cada registro. No puede repetirse y no debe contener valores nulos.",
+"Una clave externa guarda el identificador de un registro de otra tabla. Así se conectan las tablas relacionadas.",
+"Los índices permiten localizar registros con mayor eficiencia. Sin embargo, demasiados índices pueden hacer más lentas las operaciones de inserción y actualización."
+],
+steps:[
+"Abre la tabla Alumnos en Vista Diseño.",
+"Comprueba que AlumnoID tenga el tipo Autonumeración.",
+"Selecciona el campo y pulsa Clave principal.",
+"Crea la tabla Cursos con CursoID como Autonumeración.",
+"En una futura tabla relacionada utiliza Número con tamaño Entero largo para guardar la clave correspondiente.",
+"Revisa la propiedad Indexado de los campos que utilizarás frecuentemente para buscar."
+],
+practice:"Explica por qué AlumnoID es una mejor clave principal que Nombre. Crea una clave principal para Productos.",
+tip:"Una clave Autonumeración relacionada normalmente utiliza un campo Número de tamaño Entero largo en la tabla dependiente."
+},
+
+{
+title:"Relaciones e integridad referencial",
+image:"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85",
+objective:"Relacionar tablas y proteger la consistencia de la información.",
+sections:[
+"Una relación uno a varios permite que un registro de una tabla principal tenga varios registros relacionados en otra tabla.",
+"Por ejemplo, un alumno puede tener varias inscripciones. La tabla Inscripciones guarda AlumnoID para identificar al alumno correspondiente.",
+"La integridad referencial evita referencias a registros inexistentes. Las opciones de actualización y eliminación en cascada deben configurarse cuidadosamente."
+],
+steps:[
+"Crea Alumnos con AlumnoID como clave principal.",
+"Crea Cursos con CursoID como clave principal.",
+"Crea Inscripciones con InscripcionID, AlumnoID, CursoID y FechaInscripcion.",
+"Configura AlumnoID y CursoID de Inscripciones como Número, tamaño Entero largo.",
+"Cierra las tablas abiertas.",
+"Entra a Herramientas de base de datos y selecciona Relaciones.",
+"Agrega las tres tablas al área de relaciones.",
+"Arrastra Alumnos.AlumnoID hacia Inscripciones.AlumnoID.",
+"Marca Exigir integridad referencial y crea la relación.",
+"Repite el procedimiento con Cursos y CursoID."
+],
+practice:"Relaciona Proveedores con Productos. Activa integridad referencial y comprueba que no puedas asignar un proveedor inexistente.",
+tip:"Antes de utilizar eliminaciones en cascada, crea un respaldo y comprende qué registros dependientes podrían desaparecer."
+},
+
+{
+title:"Normalización de bases de datos",
+image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85",
+objective:"Reducir duplicidades y organizar los datos mediante principios de normalización.",
+sections:[
+"La primera forma normal busca que los campos contengan valores individuales y que no existan grupos repetidos de columnas.",
+"La segunda forma normal elimina dependencias parciales respecto de una clave compuesta. La tercera forma normal evita dependencias transitivas entre campos que no son claves.",
+"Separar catálogos y movimientos permite mantener una sola versión de cada dato descriptivo. Por ejemplo, el nombre del proveedor debe almacenarse en Proveedores, no repetirse en cada movimiento."
+],
+steps:[
+"Identifica una tabla que contenga columnas Producto1, Producto2 y Producto3.",
+"Reemplaza esos grupos por registros separados en una tabla de detalle.",
+"Crea una tabla Proveedores.",
+"Guarda los datos descriptivos del proveedor únicamente en esa tabla.",
+"Conserva ProveedorID en Productos como clave externa.",
+"Comprueba que actualizar un proveedor no requiera modificar muchos registros."
+],
+practice:"Diseña las tablas Pedidos y DetallePedido. Incluye PedidoID, Fecha, ClienteID, ProductoID, Cantidad y PrecioUnitario.",
+tip:"La normalización debe mejorar la consistencia sin complicar innecesariamente el modelo."
+},
+
+{
+title:"Captura, edición y validación de datos",
+image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",
+objective:"Configurar propiedades y reglas para impedir la captura de información incorrecta.",
+sections:[
+"La Vista Hoja de datos permite agregar, editar y eliminar registros.",
+"La propiedad Requerido obliga a capturar un valor. La Regla de validación limita los valores aceptados y el Texto de validación informa al usuario qué debe corregir.",
+"Los valores predeterminados facilitan la captura. Las máscaras de entrada ayudan a mantener formatos uniformes, pero no sustituyen la comprobación de datos."
+],
+steps:[
+"Abre Productos en Vista Diseño.",
+"Selecciona el campo Precio.",
+"Configura la regla de validación >=0.",
+"Escribe el texto de validación: El precio no puede ser negativo.",
+"En Existencia establece una regla >=0.",
+"Configura el valor predeterminado de Existencia en 0.",
+"Establece Descripcion como campo requerido.",
+"Guarda la tabla y prueba introducir valores inválidos."
+],
+practice:"Configura una tabla Alumnos para que Correo sea requerido y Cuota sea mayor o igual a cero. Prueba los controles de validación.",
+tip:"Prueba tanto los valores correctos como los incorrectos para verificar que las reglas funcionen."
+},
+
+{
+title:"Consultas de selección y criterios",
+image:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
+objective:"Crear consultas para localizar información mediante filtros y ordenamientos.",
+sections:[
+"Una consulta de selección recupera datos de una o varias tablas sin modificar los registros de origen.",
+"Puedes seleccionar campos, establecer criterios, ordenar resultados y crear expresiones.",
+"Los criterios pueden ser exactos, rangos, comparaciones o comodines. Por ejemplo, >=100 muestra valores iguales o superiores a 100."
+],
+steps:[
+"En Crear selecciona Diseño de consulta.",
+"Agrega la tabla Productos.",
+"Selecciona Descripcion, Precio y Existencia.",
+"En la fila Criterios de Precio escribe >=100.",
+"En la fila Orden selecciona Ascendente.",
+"Pulsa Ejecutar para ver los resultados.",
+"Guarda la consulta como qryProductosPrecioMayor100."
+],
+practice:"Crea una consulta de alumnos cuya cuota sea superior a 500. Ordena los resultados por apellidos.",
+tip:"Utiliza nombres descriptivos para que otros usuarios comprendan qué información devuelve cada consulta."
+},
+
+{
+title:"Consultas con varias tablas y parámetros",
+image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+objective:"Combinar información de tablas relacionadas y solicitar valores al ejecutar consultas.",
+sections:[
+"Una consulta puede utilizar campos de varias tablas si existe una relación o una unión correcta.",
+"Por ejemplo, una consulta puede mostrar el nombre del alumno, el nombre del curso y la fecha de inscripción.",
+"Los parámetros permiten solicitar información al usuario. Un criterio entre corchetes como [Escribe el curso:] genera una solicitud al ejecutar la consulta."
+],
+steps:[
+"Abre Diseño de consulta.",
+"Agrega Alumnos, Inscripciones y Cursos.",
+"Comprueba las líneas de relación.",
+"Agrega Nombre y Apellidos desde Alumnos.",
+"Agrega NombreCurso desde Cursos.",
+"Agrega FechaInscripcion desde Inscripciones.",
+"En Criterios de NombreCurso escribe [Escribe el curso:].",
+"Ejecuta la consulta e introduce un curso.",
+"Guarda como qryInscripcionesPorCurso."
+],
+practice:"Crea una consulta que solicite el apellido de un alumno y muestre las inscripciones correspondientes.",
+tip:"Indica claramente el formato esperado cuando solicites fechas o valores específicos mediante parámetros."
+},
+
+{
+title:"Consultas de totales y campos calculados",
+image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85",
+objective:"Agrupar datos, realizar operaciones de resumen y crear campos calculados.",
+sections:[
+"Las consultas de totales permiten agrupar registros y calcular suma, promedio, mínimo, máximo y cantidad.",
+"Un campo calculado utiliza una expresión. Por ejemplo, Importe: [Cantidad]*[PrecioUnitario].",
+"Las consultas de totales son útiles para generar reportes de ventas, pagos, inventarios y movimientos."
+],
+steps:[
+"Abre Diseño de consulta y agrega DetallePedido.",
+"Agrega PedidoID, Cantidad y PrecioUnitario.",
+"En una columna vacía escribe Importe: [Cantidad]*[PrecioUnitario].",
+"Pulsa el botón Totales, identificado normalmente por el símbolo sigma.",
+"Deja Agrupar por en PedidoID.",
+"Cambia la fila Total de Importe a Suma.",
+"Ejecuta la consulta.",
+"Guarda como qryTotalPorPedido."
+],
+practice:"Crea una consulta que agrupe productos por ProveedorID y calcule el promedio de Precio y la suma de Existencia.",
+tip:"Comprueba que los campos que utilizas en cálculos tengan tipos numéricos adecuados."
+},
+
+{
+title:"Consultas de acción y lenguaje SQL",
+image:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=85",
+objective:"Comprender las consultas que modifican datos y reconocer instrucciones SQL básicas.",
+sections:[
+"Las consultas de acción pueden actualizar registros, anexar datos, crear tablas o eliminar información.",
+"SQL es un lenguaje utilizado para consultar y administrar datos. SELECT recupera registros, UPDATE modifica valores, INSERT INTO agrega información y DELETE elimina registros.",
+"Las consultas de acción requieren especial cuidado. Una instrucción mal configurada puede modificar o eliminar muchos registros."
+],
+steps:[
+"Realiza una copia de respaldo de tu base de datos.",
+"Crea una consulta de selección para identificar los registros que deseas modificar.",
+"Verifica los criterios y el número de registros afectados.",
+"En Diseño cambia el tipo de consulta a Actualización.",
+"Selecciona el campo que deseas modificar.",
+"Escribe el nuevo valor en la fila Actualizar a.",
+"Ejecuta la consulta solo después de revisar los registros seleccionados.",
+"Abre Vista SQL para estudiar la instrucción generada."
+],
+practice:"En una copia de Productos, aumenta 5 % el precio de una categoría de prueba. Primero identifica los registros mediante una consulta de selección y después ejecuta la actualización.",
+tip:"Nunca ejecutes UPDATE o DELETE sin revisar sus criterios y sin conservar un respaldo."
+},
+
+{
+title:"Formularios para captura profesional",
+image:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85",
+objective:"Diseñar formularios para capturar y consultar datos de manera ordenada.",
+sections:[
+"Un formulario es una interfaz que permite trabajar con los datos de tablas y consultas.",
+"Puede contener cuadros de texto, etiquetas, listas desplegables, botones, casillas y otros controles.",
+"El origen de registros determina de dónde obtiene la información el formulario. El origen del control indica qué campo está asociado a cada elemento."
+],
+steps:[
+"Selecciona la tabla Alumnos en el panel de navegación.",
+"En Crear selecciona Formulario.",
+"Guarda el formulario como frmAlumnos.",
+"Abre Vista Diseño.",
+"Organiza las etiquetas y los cuadros de texto.",
+"Revisa las propiedades de los controles.",
+"Comprueba el origen de registros del formulario.",
+"Abre Vista Formulario y prueba agregar y modificar un registro."
+],
+practice:"Crea frmProductos con Descripcion, Precio, Existencia y Activo. Organiza los controles en un orden lógico.",
+tip:"Diseña formularios sencillos. Muestra solo la información necesaria para la tarea del usuario."
+},
+
+{
+title:"Controles avanzados y subformularios",
+image:"https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=85",
+objective:"Utilizar cuadros combinados y subformularios para administrar información relacionada.",
+sections:[
+"Un cuadro combinado permite seleccionar un elemento de una lista. Puede mostrar el nombre de un curso y almacenar su identificador.",
+"Un subformulario permite mostrar registros relacionados dentro de un formulario principal.",
+"Por ejemplo, un formulario de pedidos puede contener un subformulario con los productos incluidos en cada pedido."
+],
+steps:[
+"Abre un formulario en Vista Diseño.",
+"Selecciona el control Cuadro combinado.",
+"Configura el origen de la fila para mostrar los registros de la tabla relacionada.",
+"Configura la columna dependiente para almacenar el identificador correcto.",
+"Crea un formulario basado en DetallePedido.",
+"Abre el formulario principal de Pedidos en Vista Diseño.",
+"Inserta el formulario de detalle como subformulario.",
+"Configura los campos vinculados principal y secundario.",
+"Prueba el resultado con varios pedidos."
+],
+practice:"Crea un formulario de pedidos con un subformulario de partidas. Verifica que cada pedido muestre exclusivamente sus propios detalles.",
+tip:"Comprueba qué valor almacena el cuadro combinado. No basta con que muestre el nombre correcto."
+},
+
+{
+title:"Informes, agrupaciones e impresión",
+image:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=85",
+objective:"Crear informes profesionales para presentar e imprimir resultados.",
+sections:[
+"Los informes presentan información de manera ordenada y pueden incluir títulos, encabezados, pies, agrupaciones, totales y numeración de páginas.",
+"Un informe puede basarse en una tabla o consulta. Es recomendable preparar primero una consulta con los datos correctos.",
+"Access permite revisar la presentación antes de imprimir o exportar el informe."
+],
+steps:[
+"Selecciona qryTotalPorPedido.",
+"En Crear elige Informe o Asistente para informes.",
+"Selecciona los campos que necesitas presentar.",
+"Configura la agrupación por cliente o pedido.",
+"Establece un orden por fecha.",
+"Abre Vista Presentación para ajustar el diseño.",
+"Abre Vista Preliminar para revisar las páginas.",
+"Exporta a PDF cuando la opción esté disponible."
+],
+practice:"Genera un informe de inventario con producto, proveedor, precio y existencia. Agrupa por proveedor e incluye la fecha de emisión.",
+tip:"Revisa que no existan columnas cortadas ni páginas en blanco antes de entregar el informe."
+},
+
+{
+title:"Importación y exportación de información",
+image:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
+objective:"Intercambiar datos con Excel y archivos de texto.",
+sections:[
+"Access permite importar, vincular y exportar datos.",
+"Importar crea una copia de los datos dentro de Access. Vincular mantiene una conexión con el archivo externo. Exportar genera una salida para otro sistema.",
+"Al importar deben revisarse los encabezados, los tipos de datos, los formatos de fecha y los registros rechazados."
+],
+steps:[
+"Prepara una hoja de Excel con encabezados únicos.",
+"Abre Access y entra a Datos externos.",
+"Selecciona Nuevo origen de datos y Desde archivo.",
+"Elige Excel.",
+"Selecciona el archivo que deseas utilizar.",
+"Decide si importarás a una tabla nueva o anexarás registros a una existente.",
+"Indica si la primera fila contiene encabezados.",
+"Revisa los tipos de datos de las columnas.",
+"Finaliza y comprueba los registros importados."
+],
+practice:"Importa un inventario de Excel a una tabla nueva. Verifica que Precio sea Moneda y Existencia sea Número.",
+tip:"Conserva el archivo de origen hasta comprobar que la importación terminó correctamente."
+},
+
+{
+title:"Macros y automatización sin código",
+image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
+objective:"Automatizar tareas mediante macros de Access.",
+sections:[
+"Las macros permiten ejecutar acciones como abrir formularios, aplicar filtros, ejecutar consultas y mostrar mensajes.",
+"Se pueden asociar a botones o eventos de formularios. Su uso facilita que una persona realice operaciones sin conocer los detalles internos de la base.",
+"Las macros deben probarse con datos ficticios y no deben ejecutar acciones destructivas sin controles adecuados."
+],
+steps:[
+"Abre un formulario en Vista Diseño.",
+"Agrega un botón de comando.",
+"Utiliza el asistente de controles si está disponible.",
+"Selecciona una acción como abrir otro formulario.",
+"Indica el formulario que deseas abrir.",
+"Guarda el formulario.",
+"Prueba el botón en Vista Formulario.",
+"Si lo deseas, crea una macro independiente desde Crear y agrega una acción CuadroDeMensaje."
+],
+practice:"Crea un botón que abra frmAlumnos y otro que abra un informe de inventario. Comprueba que ambos funcionen.",
+tip:"Habilita macros y contenido únicamente cuando el archivo provenga de una fuente confiable."
+},
+
+{
+title:"VBA y programación de eventos",
+image:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=85",
+objective:"Conocer el editor VBA y crear un procedimiento sencillo.",
+sections:[
+"VBA es el lenguaje de automatización de Microsoft Office. En Access permite responder a eventos y ejecutar operaciones personalizadas.",
+"Un evento puede activarse al hacer clic en un botón o al cambiar un valor de un control.",
+"El código debe documentarse y probarse. No es recomendable ejecutar procedimientos desconocidos en una base que contenga información importante."
+],
+steps:[
+"Abre un formulario en Vista Diseño.",
+"Selecciona un botón de comando.",
+"Abre la Hoja de propiedades.",
+"En la pestaña Eventos localiza Al hacer clic.",
+"Selecciona Procedimiento de evento.",
+"Pulsa el botón para abrir el editor VBA.",
+"Escribe dentro del procedimiento: MsgBox \"Proceso de prueba\".",
+"Guarda el módulo y vuelve a Access.",
+"Prueba el botón."
+],
+practice:"Crea un botón que muestre el mensaje Registro revisado. Explica qué evento ejecuta el procedimiento.",
+tip:"Guarda una copia de respaldo antes de modificar código VBA. No habilites código de archivos desconocidos."
+},
+
+{
+title:"Seguridad, respaldos y mantenimiento",
+image:"https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1400&q=85",
+objective:"Aplicar medidas de protección y mantenimiento de una base de datos.",
+sections:[
+"Access debe protegerse mediante permisos del sistema operativo, seguridad de carpetas, controles de acceso y respaldos.",
+"Compactar y reparar puede ayudar a recuperar espacio y corregir ciertos problemas del archivo. No reemplaza las copias de seguridad.",
+"Una política de respaldo debe establecer periodicidad, responsable, ubicación, retención y pruebas de recuperación."
+],
+steps:[
+"Cierra las tablas y formularios abiertos.",
+"Crea una copia del archivo .accdb.",
+"Identifica una ubicación independiente para el respaldo.",
+"En Herramientas de base de datos localiza Compactar y reparar.",
+"Ejecuta la operación después de confirmar que existe una copia.",
+"Abre nuevamente la base y revisa sus objetos.",
+"Comprueba que las consultas y formularios sigan funcionando.",
+"Programa respaldos periódicos."
+],
+practice:"Diseña una política de respaldo semanal para Academia.accdb. Indica quién realiza la copia, dónde se conserva y cómo comprobarías su recuperación.",
+tip:"No conserves la única copia de una base de datos en una memoria USB."
+},
+
+{
+title:"Bases divididas y trabajo multiusuario",
+image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
+objective:"Comprender la separación entre datos y aplicación para trabajar con varios usuarios.",
+sections:[
+"Una base dividida separa el archivo que contiene las tablas del archivo que contiene formularios, consultas, informes y código.",
+"El archivo de datos se coloca en una ubicación compartida con permisos adecuados. Cada usuario puede trabajar con una copia local de la interfaz.",
+"Access tiene límites de concurrencia y capacidad. Para proyectos de gran escala puede convenir migrar las tablas a un motor servidor como SQL Server."
+],
+steps:[
+"Realiza un respaldo de la base completa.",
+"Localiza el asistente Divisor de base de datos en Herramientas de base de datos, si tu versión lo incluye.",
+"Sigue las instrucciones para separar las tablas.",
+"Conserva el archivo de interfaz con sus formularios y consultas.",
+"Coloca el archivo de datos en una carpeta de red con permisos adecuados.",
+"Distribuye una copia local de la interfaz a cada usuario.",
+"Prueba la captura y consulta simultánea con usuarios autorizados."
+],
+practice:"Dibuja un esquema con un archivo de datos compartido y dos usuarios que utilizan copias locales del front-end. Explica qué respaldos realizarías.",
+tip:"No confundas una carpeta compartida con un sistema servidor de bases de datos."
+},
+
+{
+title:"Optimización, auditoría y solución de errores",
+image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+objective:"Revisar la calidad de los datos y mejorar el rendimiento.",
+sections:[
+"El rendimiento depende del diseño de tablas, los índices, las consultas, el tamaño de la información y la infraestructura.",
+"Una auditoría puede localizar registros duplicados, campos vacíos, valores fuera de rango y referencias huérfanas.",
+"Las consultas de diagnóstico permiten identificar problemas antes de corregirlos."
+],
+steps:[
+"Revisa las consultas y elimina campos que no se necesitan.",
+"Comprueba que las claves principales sean únicas.",
+"Busca valores nulos en campos obligatorios.",
+"Identifica posibles registros duplicados.",
+"Comprueba que las claves externas tengan registros relacionados.",
+"Revisa índices en campos usados frecuentemente.",
+"Prueba formularios con un volumen representativo de datos.",
+"Documenta los errores encontrados y las correcciones realizadas."
+],
+practice:"Audita Alumnos. Busca correos vacíos, posibles correos repetidos y cuotas negativas. Explica cómo corregirías cada caso sin borrar información válida.",
+tip:"Antes de hacer una corrección masiva, crea una consulta que muestre los registros afectados y realiza un respaldo."
+},
+
+{
+title:"Proyecto integrador: sistema de gestión",
+image:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85",
+objective:"Construir una base de datos funcional que integre todos los conocimientos del curso.",
+sections:[
+"El proyecto final consiste en desarrollar un sistema de administración para una academia. Debe gestionar alumnos, cursos, inscripciones y pagos.",
+"El sistema debe contar con tablas relacionadas, consultas, formularios, informes y reglas de validación.",
+"El proyecto debe probarse con datos ficticios y documentarse para que otra persona pueda comprender su funcionamiento."
+],
+steps:[
+"Crea la base Academia.accdb.",
+"Construye las tablas Alumnos, Cursos, Inscripciones y Pagos.",
+"Define claves principales y claves externas.",
+"Configura las relaciones y la integridad referencial.",
+"Agrega reglas de validación y valores predeterminados.",
+"Crea una consulta de alumnos por curso.",
+"Crea una consulta de pagos pendientes.",
+"Diseña un formulario para alumnos.",
+"Diseña un formulario de inscripciones con selección de curso.",
+"Crea un informe de alumnos inscritos por curso.",
+"Crea un informe de pagos por periodo.",
+"Prueba altas, modificaciones y búsquedas.",
+"Realiza una auditoría de datos.",
+"Genera un respaldo y documenta el proyecto."
+],
+practice:"Entrega una base de datos de práctica con cuatro tablas relacionadas, tres consultas, dos formularios y dos informes. Incluye un diagrama de relaciones y una descripción de su funcionamiento.",
+tip:"Utiliza información ficticia en el proyecto. No introduzcas datos personales reales sin autorización y medidas de protección."
+}
+
+];
+
+/* =====================================================
+   PROGRESO
+===================================================== */
+
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+}
+
+function updateProgress() {
+    const count = completed.length;
+    const percent = Math.round(count / 20 * 100);
+
+    document.getElementById("progressText").textContent =
+        count + " de 20";
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("progressPercent").textContent =
+        percent + " % completado";
+
+    document.getElementById("examStatus").textContent =
+        examPassed ? "Examen aprobado" : "Examen pendiente";
+}
+
+function buildMenu() {
+    const menu = document.getElementById("chapterMenu");
+    menu.innerHTML = "";
+
+    chapters.forEach((chapter, index) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.className =
+            "chapter-link" +
+            (completed.includes(index) ? " done" : "");
+
+        button.textContent =
+            (index + 1) + ". " + chapter.title;
+
+        button.onclick = () => showChapter(index);
+
+        button.id = "menu-" + index;
+
+        li.appendChild(button);
+        menu.appendChild(li);
+    });
+
+    updateProgress();
+}
+
+/* =====================================================
+   MOSTRAR CAPÍTULOS
+===================================================== */
+
+function showChapter(index) {
+
+    const chapter = chapters[index];
+
+    document.querySelectorAll(".chapter-link").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const active = document.getElementById("menu-" + index);
+
+    if (active) {
+        active.classList.add("active");
+    }
+
+    document.getElementById("mainContent").innerHTML = `
+
+        <div class="etiqueta">
+            CAPÍTULO ${index + 1} DE 20
+        </div>
+
+        <h2>${chapter.title}</h2>
+
+        <img
+            class="imagen-capitulo"
+            src="${chapter.image}"
+            alt="Imagen ilustrativa de ${chapter.title}"
+            loading="lazy"
+            onerror="this.style.display='none'"
+        >
+
+        <div class="objetivo">
+            <strong>Objetivo de aprendizaje:</strong>
+            ${chapter.objective}
+        </div>
+
+        <h3>Explicación y conceptos</h3>
+
+        ${chapter.sections.map(text => `<p>${text}</p>`).join("")}
+
+        <h3>Procedimiento paso a paso</h3>
+
+        <ol class="pasos">
+            ${chapter.steps.map(step => `<li>${step}</li>`).join("")}
+        </ol>
+
+        <div class="recomendacion">
+            <strong>Recomendación:</strong>
+            ${chapter.tip}
+        </div>
+
+        <div class="practica">
+            <h3 style="margin-top:0">Práctica del capítulo</h3>
+            <p>${chapter.practice}</p>
+            <p><strong>Actividad:</strong> realiza el ejercicio y conserva tu archivo como evidencia de aprendizaje.</p>
+        </div>
+
+        <div class="navegacion">
+
+            <button class="btn-white"
+                onclick="showChapter(${Math.max(0,index-1)})">
+                ← Anterior
+            </button>
+
+            <button class="btn-green"
+                onclick="markCompleted(${index})">
+                ${completed.includes(index) ?
+                    "Capítulo completado ✓" :
+                    "Marcar capítulo como completado"}
+            </button>
+
+            <button class="btn-blue"
+                onclick="${index < 19 ?
+                    `showChapter(${index+1})` :
+                    "showExam()"}">
+                ${index < 19 ?
+                    "Siguiente capítulo →" :
+                    "Ir al examen →"}
+            </button>
+
+        </div>
+    `;
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function markCompleted(index) {
+
+    if (!completed.includes(index)) {
+        completed.push(index);
+        completed.sort((a,b) => a-b);
+        saveProgress();
+    }
+
+    buildMenu();
+    showChapter(index);
+}
+
+/* =====================================================
+   EXAMEN FINAL
+===================================================== */
+
+const questions = [
+
+{
+q:"¿Cuál es la función de una clave principal?",
+a:["Dar formato a una tabla","Identificar de forma única cada registro","Imprimir información","Crear formularios"],
+c:1
+},
+
+{
+q:"¿Qué tipo de relación permite que un alumno tenga varias inscripciones?",
+a:["Uno a uno","Uno a varios","Sin relación","Solo varios a varios"],
+c:1
+},
+
+{
+q:"¿Qué tipo de dato es apropiado para almacenar un precio?",
+a:["Texto largo","Sí/No","Moneda","Adjunto"],
+c:2
+},
+
+{
+q:"¿Para qué sirve la integridad referencial?",
+a:["Cambiar colores","Evitar referencias a registros inexistentes","Imprimir tablas","Crear usuarios"],
+c:1
+},
+
+{
+q:"¿Qué objeto facilita la captura de información?",
+a:["Formulario","Informe","Índice","Relación"],
+c:0
+},
+
+{
+q:"¿Qué consulta permite utilizar operaciones como Suma y Promedio?",
+a:["Consulta de eliminación","Consulta de totales","Consulta de anexado","Consulta de creación"],
+c:1
+},
+
+{
+q:"¿Qué significa importar datos de Excel?",
+a:["Copiar datos al entorno de Access","Eliminar Excel","Cambiar el nombre del archivo","Imprimir la hoja"],
+c:0
+},
+
+{
+q:"¿Qué realiza una consulta UPDATE?",
+a:["Modifica valores de registros","Solo imprime","Crea imágenes","Diseña formularios"],
+c:0
+},
+
+{
+q:"¿Cuál es el propósito de la normalización?",
+a:["Aumentar el tamaño de letra","Reducir redundancias y anomalías","Cambiar el idioma","Comprimir imágenes"],
+c:1
+},
+
+{
+q:"¿Qué objeto está diseñado para presentar e imprimir información?",
+a:["Tabla","Macro","Informe","Clave externa"],
+c:2
+},
+
+{
+q:"¿Qué debe hacerse antes de ejecutar una consulta DELETE?",
+a:["Eliminar respaldos","Verificar criterios y crear respaldo","Desactivar relaciones","Cerrar Windows"],
+c:1
+},
+
+{
+q:"¿Qué almacena una clave externa?",
+a:["El identificador relacionado de otra tabla","Una fotografía","Un informe","Un nombre de archivo"],
+c:0
+},
+
+{
+q:"¿Para qué sirve un subformulario?",
+a:["Mostrar registros relacionados dentro de otro formulario","Crear una tabla de Windows","Cambiar el tipo de archivo","Eliminar datos"],
+c:0
+},
+
+{
+q:"¿Qué ventaja ofrece dividir una base de datos?",
+a:["Elimina respaldos","Separa datos y aplicación","Impide editar","Convierte Access en Excel"],
+c:1
+},
+
+{
+q:"¿Cuál es una buena práctica de seguridad?",
+a:["Habilitar cualquier macro recibida","Compartir la única copia","Mantener respaldos y usar código confiable","Eliminar las claves principales"],
+c:2
+}
+
+];
+
+function showExam() {
+
+    examQuestions = questions;
+
+    const main = document.getElementById("mainContent");
+
+    main.innerHTML = `
+
+        <div class="etiqueta">EVALUACIÓN FINAL</div>
+
+        <h2>Examen del Curso Avanzado de Access</h2>
+
+        <p>
+            El examen contiene 15 preguntas.
+            Para aprobar necesitas obtener al menos el 80 %,
+            equivalente a 12 respuestas correctas.
+        </p>
+
+        <div id="examForm">
+
+            ${questions.map((question,index) => `
+
+                <div class="pregunta">
+
+                    <p>${index+1}. ${question.q}</p>
+
+                    ${question.a.map((answer,option) => `
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="q${index}"
+                                value="${option}"
+                            >
+                            ${answer}
+                        </label>
+
+                    `).join("")}
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+        <button class="btn-blue" onclick="gradeExam()">
+            Calificar examen
+        </button>
+
+        <div id="examResult"></div>
+
+    `;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function gradeExam() {
+
+    let score = 0;
+    let answered = 0;
+
+    examQuestions.forEach((question,index) => {
+
+        const selected = document.querySelector(
+            'input[name="q' + index + '"]:checked'
+        );
+
+        if (selected) {
+            answered++;
+
+            if (Number(selected.value) === question.c) {
+                score++;
+            }
+        }
+
+    });
+
+    if (answered < examQuestions.length) {
+
+        document.getElementById("examResult").innerHTML = `
+            <div class="resultado">
+                Debes contestar las 15 preguntas.
+                Llevas ${answered} respuestas.
+            </div>
+        `;
+
+        return;
+    }
+
+    const percent = Math.round(
+        score / examQuestions.length * 100
+    );
+
+    examPassed = percent >= 80;
+
+    if (examPassed) {
+        localStorage.setItem(EXAM_KEY,"true");
+    } else {
+        localStorage.removeItem(EXAM_KEY);
+    }
+
+    updateProgress();
+
+    document.getElementById("examResult").innerHTML = `
+
+        <div class="resultado">
+
+            <h3>Resultado del examen</h3>
+
+            <h2>${score} de 15 respuestas correctas</h2>
+
+            <h2>${percent} %</h2>
+
+            <p>
+                ${examPassed ?
+                    "¡Felicidades! Has aprobado el examen final." :
+                    "No alcanzaste el 80 %. Repasa los capítulos y vuelve a intentarlo."}
+            </p>
+
+            ${examPassed ?
+                '<button class="btn-gold" onclick="showDiploma()">Generar diploma</button>' :
+                '<button class="btn-blue" onclick="showExam()">Repetir examen</button>'}
+
+        </div>
+
+    `;
+}
+
+/* =====================================================
+   DIPLOMA
+===================================================== */
+
+function showDiploma() {
+
+    if (completed.length !== 20) {
+        alert("Debes completar los 20 capítulos antes de generar el diploma.");
+        return;
+    }
+
+    if (!examPassed) {
+        alert("Debes aprobar el examen final con un mínimo de 80 %.");
+        return;
+    }
+
+    const fecha = new Date().toLocaleDateString("es-MX");
+
+    document.getElementById("mainContent").innerHTML = `
+
+        <div id="diploma" class="diploma-contenedor">
+
+            <div class="diploma">
+
+                <div class="sello">
+                    ACADEMIA JURÍDICA Y DE COMPUTACIÓN
+                </div>
+
+                <p style="letter-spacing:4px;color:#53677b;margin-top:25px">
+                    DIPLOMA DE APROVECHAMIENTO
+                </p>
+
+                <h2>CURSO AVANZADO DE ACCESS</h2>
+
+                <p>Se otorga el presente reconocimiento a:</p>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    class="no-print"
+                    placeholder="Escribe el nombre completo del alumno"
+                >
+
+                <div
+                    id="studentNamePrint"
+                    class="nombre-diploma"
+                    style="display:none">
+                </div>
+
+                <p>
+                    Por haber completado satisfactoriamente
+                    los 20 capítulos, las prácticas y el examen final
+                    del Curso Avanzado de Microsoft Access.
+                </p>
+
+                <p>
+                    <strong>Competencias adquiridas:</strong><br>
+                    Diseño de bases de datos relacionales,
+                    consultas, formularios, informes,
+                    automatización y administración de información.
+                </p>
+
+                <div style="
+                    display:flex;
+                    justify-content:space-around;
+                    gap:25px;
+                    width:100%;
+                    margin-top:45px;
+                    flex-wrap:wrap;
+                ">
+
+                    <div style="border-top:1px solid #9aa8b5;padding:8px 25px">
+                        Instructor / Academia
+                    </div>
+
+                    <div style="border-top:1px solid #9aa8b5;padding:8px 25px">
+                        Fecha: ${fecha}
+                    </div>
+
+                </div>
+
+                <div class="sello" style="margin-top:30px">
+                    FORMACIÓN · CONOCIMIENTO · EXCELENCIA
+                </div>
+
+            </div>
+
+            <div class="no-print">
+
+                <p>
+                    Escribe el nombre completo del alumno
+                    como deseas que aparezca en el diploma.
+                </p>
+
+                <button class="btn-blue" onclick="printDiploma()">
+                    Imprimir / Guardar como PDF
+                </button>
+
+                <button class="btn-white" onclick="showExam()">
+                    Volver al examen
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function printDiploma() {
+
+    const input = document.getElementById("studentName");
+    const name = input.value.trim();
+
+    if (!name) {
+        alert("Escribe el nombre completo del alumno.");
+        input.focus();
+        return;
+    }
+
+    const student = document.getElementById("studentNamePrint");
+
+    student.textContent = name;
+    student.style.display = "block";
+
+    input.style.display = "none";
+
+    window.print();
+
+    input.style.display = "";
+    student.style.display = "none";
+}
+
+/* =====================================================
+   INICIALIZACIÓN
+===================================================== */
+
+buildMenu();
+showChapter(0);
+
+</script>
+
+</body>
+</html>

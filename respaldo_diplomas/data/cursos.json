@@ -1,0 +1,38 @@
+{
+    "demandas": {
+        "enabled": true,
+        "password_hash": "$2y$10$gK1syDc88X1TfqtZe0quzumZxP.lt5seS/WO40t3z.cEU4UC7JbO6"
+    },
+    "laboral": {
+        "enabled": true,
+        "password_hash": "$2y$10$LrYt3AvI3TxPEfyD9fa/h.pjqDjyN5wEIKlLHOrfZK3xHZD.eUIKS"
+    },
+    "familiar": {
+        "enabled": true,
+        "password_hash": "$2y$10$8HEdvyJYdq.jQg5nl1R0Ou8pKE5kRNM1OibuOm/cA6ySz8ZqLpxJC"
+    },
+    "penal": {
+        "enabled": true,
+        "password_hash": "$2y$10$Vo5N8d/mI5NteCebs/F6EO5JIMKO6cdMjOAU0C0nzMPbXXteH4Vje"
+    },
+    "windows": {
+        "enabled": true,
+        "password_hash": "$2y$10$jy5/pO4BfMD9ABz.KSkzP.5XHxb8tG6nwycraX8/fu01rsxU2tJ36"
+    },
+    "word": {
+        "enabled": true,
+        "password_hash": "$2y$10$VK3YKYW5gHShK8crAugmAOs.nRg4WCWWu99RpLY2/ZZWFGA.7S18C"
+    },
+    "excel": {
+        "enabled": true,
+        "password_hash": "$2y$10$dAlP/v7GT8/qSzNp.DTnWeeQLISvFtV.6sV534pO02Z22ScyIFLH2"
+    },
+    "access": {
+        "enabled": true,
+        "password_hash": "$2y$10$ZbGepXoHHh7Z6uTrDSomye97RmT126PIstIaJEGNSUnFuaioal02y"
+    },
+    "powerpoint": {
+        "enabled": true,
+        "password_hash": "$2y$10$KstmFVuoMCFzEq4H6W3tduG4ojwUJeqzrAmvMKvWx8hdbePsrt49y"
+    }
+}

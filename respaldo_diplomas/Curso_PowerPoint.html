@@ -1,0 +1,1319 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Avanzado de Microsoft PowerPoint</title>
+
+<style>
+:root{
+    --azul:#b7472a;
+    --azul2:#e36b43;
+    --fondo:#f4f6f9;
+    --texto:#263445;
+    --borde:#dce2e9;
+    --blanco:#fff;
+    --verde:#16834e;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--fondo);
+    color:var(--texto);
+    line-height:1.65;
+}
+header{
+    background:linear-gradient(120deg,#8f321e,#e36b43);
+    color:white;
+    padding:24px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+header h1{margin:0;font-size:clamp(22px,3vw,32px)}
+header p{margin:5px 0 0}
+.back{
+    background:#ffffff25;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    color:white;
+}
+.layout{
+    max-width:1450px;
+    margin:25px auto;
+    padding:0 18px;
+    display:grid;
+    grid-template-columns:310px 1fr;
+    gap:22px;
+}
+aside,.main{
+    background:white;
+    border:1px solid var(--borde);
+    border-radius:13px;
+    box-shadow:0 5px 18px #00000009;
+}
+aside{
+    padding:20px;
+    height:max-content;
+    position:sticky;
+    top:15px;
+}
+aside h2{margin-top:0;font-size:21px}
+.progress{
+    height:12px;
+    background:#e8edf1;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.progress div{
+    height:100%;
+    width:0;
+    background:var(--verde);
+    transition:.3s;
+}
+.small{font-size:13px;color:#697785}
+.chapter-list{
+    padding:0;
+    margin:15px 0;
+    list-style:none;
+    max-height:55vh;
+    overflow:auto;
+}
+.chapter-list button{
+    width:100%;
+    text-align:left;
+    border:0;
+    background:transparent;
+    padding:10px;
+    border-radius:7px;
+    cursor:pointer;
+    color:var(--texto);
+    font-size:13px;
+}
+.chapter-list button:hover,
+.chapter-list button.active{
+    background:#fff0e9;
+    color:#a33e22;
+    font-weight:bold;
+}
+.chapter-list button.done:after{
+    content:" ✓";
+    color:var(--verde);
+    font-weight:bold;
+}
+button{font:inherit}
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    background:var(--azul);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+.btn:hover{background:#8f321e}
+.btn.secondary{
+    background:#edf0f3;
+    color:#344454;
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.main{
+    padding:clamp(18px,3vw,35px);
+    min-height:650px;
+}
+.eyebrow{
+    color:var(--azul);
+    font-size:13px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+.main h2{
+    font-size:clamp(23px,3vw,32px);
+    margin:7px 0 20px;
+    line-height:1.3;
+}
+.content h3{
+    color:#a33e22;
+    margin-top:25px;
+}
+.content p{margin:10px 0}
+.tip{
+    background:#fff4ed;
+    border-left:4px solid var(--azul2);
+    padding:14px;
+    border-radius:7px;
+    margin:18px 0;
+}
+.example{
+    background:#f5f7f9;
+    border:1px solid var(--borde);
+    padding:15px;
+    border-radius:8px;
+    overflow:auto;
+}
+.actions{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:30px;
+    padding-top:18px;
+    border-top:1px solid var(--borde);
+}
+.panel{
+    margin-top:25px;
+    padding:20px;
+    border:1px solid var(--borde);
+    border-radius:12px;
+    background:#fbfcfd;
+}
+.question{
+    padding:15px 0;
+    border-bottom:1px solid var(--borde);
+}
+.question label{
+    display:block;
+    padding:5px;
+    cursor:pointer;
+}
+.question input{margin-right:8px}
+.result{
+    padding:16px;
+    border-radius:8px;
+    margin-top:18px;
+    background:#eaf7ef;
+}
+.hidden{display:none!important}
+input[type=text]{
+    width:100%;
+    padding:12px;
+    border:1px solid #bac5cf;
+    border-radius:8px;
+    font:inherit;
+}
+#diploma{
+    background:white;
+    border:12px double #b68b3b;
+    padding:35px;
+    text-align:center;
+    color:#29394b;
+    margin-top:20px;
+}
+#diploma h2{
+    font-family:Georgia,serif;
+    color:#a33e22;
+    font-size:34px;
+}
+#diploma .seal{
+    font-size:45px;
+    color:#b68b3b;
+}
+footer{
+    text-align:center;
+    padding:25px;
+    color:#687684;
+}
+@media(max-width:850px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static}
+    .chapter-list{max-height:260px}
+}
+
+
+@media print {
+
+    @page {
+        size: letter landscape;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    header,
+    aside,
+    footer,
+    #lesson,
+    #exam,
+    #printBtn {
+        display: none !important;
+    }
+
+    .layout,
+    .main {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    #diplomaPanel {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: white !important;
+        overflow: visible !important;
+    }
+
+    #diplomaPanel > .eyebrow,
+    #diplomaPanel > h2,
+    #diplomaPanel > p,
+    #diplomaPanel > input,
+    #diplomaPanel > button {
+        display: none !important;
+    }
+
+    #diploma {
+        display: flex !important;
+        position: relative !important;
+        width: 10.5in !important;
+        height: 7.8in !important;
+        min-height: 0 !important;
+        max-height: 7.8in !important;
+        margin: 0 auto !important;
+        padding: 20px !important;
+        box-sizing: border-box !important;
+        border: 10px double #b68b3b !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: white !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #diploma * {
+        visibility: visible !important;
+    }
+
+}
+
+
+
+
+ 
+
+
+
+    #diploma * {
+        visibility: visible !important;
+    }
+
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>CURSO AVANZADO DE MICROSOFT POWERPOINT</h1>
+        <p>Diseño, comunicación visual y presentaciones profesionales</p>
+    </div>
+    <a class="back" href="salir_curso.php?curso=powerpoint">← Regresar al Dashboard</a>
+</header>
+
+<div class="layout">
+
+<aside>
+    <h2>Contenido del curso</h2>
+
+    <strong>Progreso de capítulos</strong>
+    <span id="progressText">0 de 20</span>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="small" id="percentText">0 % completado</div>
+
+    <ul class="chapter-list" id="chapterList"></ul>
+
+    <button class="btn" style="width:100%" onclick="openExam()">
+        Presentar examen
+    </button>
+
+    <p class="small" id="examStatus">Examen pendiente</p>
+</aside>
+
+<main class="main">
+
+<section id="lesson">
+
+    <div class="eyebrow">Formación profesional · 20 capítulos</div>
+
+    <h2>Bienvenido al Curso Avanzado de Microsoft PowerPoint</h2>
+
+    <p>
+    Este curso está diseñado para desarrollar habilidades profesionales
+    en la creación de presentaciones ejecutivas, empresariales,
+    educativas y académicas.
+    </p>
+
+    <div class="tip">
+        <b>Objetivo general:</b>
+        dominar las herramientas de Microsoft PowerPoint para diseñar
+        presentaciones atractivas, interactivas, estructuradas y
+        visualmente profesionales.
+    </div>
+
+    <h3>Metodología de estudio</h3>
+
+    <ul>
+        <li>Estudiar los 20 capítulos.</li>
+        <li>Realizar las actividades prácticas.</li>
+        <li>Marcar cada capítulo como completado.</li>
+        <li>Presentar el examen final.</li>
+        <li>Obtener al menos 80 % para aprobar.</li>
+        <li>Generar el diploma automáticamente.</li>
+    </ul>
+
+    <h3>Competencias que desarrollarás</h3>
+
+    <ul>
+        <li>Diseño gráfico de diapositivas.</li>
+        <li>Presentaciones empresariales y ejecutivas.</li>
+        <li>Animaciones y transiciones avanzadas.</li>
+        <li>Integración de imágenes, audio y video.</li>
+        <li>Creación de presentaciones interactivas.</li>
+        <li>Exposición y comunicación profesional.</li>
+    </ul>
+
+    <button class="btn" onclick="showChapter(0)">Comenzar curso</button>
+
+</section>
+
+<section id="exam" class="panel hidden">
+
+    <div class="eyebrow">Evaluación final</div>
+
+    <h2>Examen final de Microsoft PowerPoint</h2>
+
+    <p>
+        El examen contiene 20 preguntas. Necesitas obtener al menos
+        80 % para aprobar.
+    </p>
+
+    <form id="examForm"></form>
+
+    <button class="btn" onclick="gradeExam()">Calificar examen</button>
+
+    <div id="examResult" class="result hidden"></div>
+
+</section>
+
+<section id="diplomaPanel" class="panel hidden">
+
+    <div class="eyebrow">Acreditación</div>
+
+    <h2>Generación de diploma</h2>
+
+    <p>Escribe el nombre completo del alumno.</p>
+
+    <input
+        type="text"
+        id="studentName"
+        placeholder="Nombre completo del alumno"
+    >
+
+    <button class="btn" style="margin-top:12px" onclick="generateDiploma()">
+        Generar diploma
+    </button>
+
+    <div id="diploma" class="hidden">
+
+        <div class="seal">✦</div>
+
+        <p>CONSTANCIA DE ACREDITACIÓN</p>
+
+        <h2>DIPLOMA</h2>
+
+        <p>Se otorga el presente reconocimiento a:</p>
+
+        <h1 id="diplomaName"></h1>
+
+        <p>Por haber concluido satisfactoriamente el</p>
+
+        <h2>CURSO AVANZADO DE MICROSOFT POWERPOINT</h2>
+
+        <p>
+            Por completar los 20 capítulos de formación y aprobar
+            satisfactoriamente la evaluación final.
+        </p>
+
+        <p><b>Calificación:</b> <span id="diplomaScore"></span></p>
+
+        <p id="diplomaDate"></p>
+
+        <p style="margin-top:55px">
+            _________________________________<br>
+            Coordinación Académica
+        </p>
+
+    </div>
+
+    <button
+        id="printBtn"
+        class="btn secondary hidden"
+        style="margin-top:12px"
+        onclick="window.print()"
+    >
+        Imprimir / Guardar como PDF
+    </button>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+    Curso Avanzado de Microsoft PowerPoint · Formación profesional
+</footer>
+
+<script>
+
+/* =========================================
+   CONTENIDO DE LOS 20 CAPÍTULOS
+========================================= */
+
+const chapters = [
+
+{
+title:"Introducción a Microsoft PowerPoint",
+sections:[
+["Concepto de PowerPoint",
+"Microsoft PowerPoint es una aplicación de presentación que permite organizar información mediante diapositivas. Se utiliza para comunicar ideas, presentar proyectos, impartir clases, exponer investigaciones y desarrollar propuestas empresariales."],
+["Importancia de las presentaciones",
+"Una presentación profesional permite transmitir información de manera visual, ordenada y comprensible. Su finalidad es apoyar al expositor y facilitar que el público comprenda los mensajes principales."],
+["Elementos de una presentación",
+"Una presentación puede integrar texto, fotografías, gráficos, diagramas, videos, audio, animaciones, transiciones, hipervínculos y notas del orador."]
+],
+tip:"Crea una presentación de cinco diapositivas sobre la importancia de PowerPoint. Incluye portada, introducción, desarrollo, conclusión y agradecimiento."
+},
+
+{
+title:"Entorno de trabajo y herramientas principales",
+sections:[
+["Interfaz de PowerPoint",
+"El entorno incluye la cinta de opciones, panel de miniaturas, área de trabajo, barra de estado, barra de herramientas de acceso rápido y paneles de formato."],
+["Cinta de opciones",
+"Las pestañas Inicio, Insertar, Diseño, Transiciones, Animaciones, Presentación con diapositivas, Revisar y Vista contienen herramientas especializadas."],
+["Personalización",
+"Puedes modificar la barra de acceso rápido, configurar vistas, cambiar la escala de visualización y personalizar las opciones de trabajo."]
+],
+tip:"Identifica las pestañas principales y localiza las herramientas para insertar imágenes, gráficos, transiciones y animaciones."
+},
+
+{
+title:"Planificación y estructura de presentaciones",
+sections:[
+["Definición del objetivo",
+"Antes de diseñar una presentación debes determinar qué quieres comunicar, a quién va dirigida y qué resultado esperas obtener."],
+["Organización del contenido",
+"Organiza la información en introducción, desarrollo y conclusión. Utiliza una secuencia lógica para facilitar la comprensión."],
+["Guion de presentación",
+"Prepara un esquema con los títulos de las diapositivas, mensajes principales, imágenes necesarias y conclusiones."]
+],
+tip:"Elabora un guion para una presentación empresarial de diez diapositivas."
+},
+
+{
+title:"Creación y administración de diapositivas",
+sections:[
+["Insertar diapositivas",
+"Desde la pestaña Inicio puedes insertar nuevas diapositivas, duplicarlas, eliminarlas y modificar sus diseños."],
+["Diseños de diapositiva",
+"Los diseños contienen espacios reservados para títulos, textos, imágenes, gráficos y otros elementos."],
+["Organización",
+"Puedes mover diapositivas, copiar contenido entre presentaciones y organizar secciones para administrar proyectos extensos."]
+],
+tip:"Crea una presentación de diez diapositivas utilizando al menos cuatro diseños diferentes."
+},
+
+{
+title:"Temas, plantillas y patrón de diapositivas",
+sections:[
+["Temas",
+"Los temas establecen una combinación de colores, tipografías y efectos que proporcionan uniformidad visual."],
+["Plantillas",
+"Una plantilla puede contener diseños, elementos gráficos, fondos, logotipos y configuraciones para reutilizar en otras presentaciones."],
+["Patrón de diapositivas",
+"El patrón permite modificar elementos comunes de múltiples diapositivas, como logotipos, encabezados, pies de página y estilos."]
+],
+tip:"Diseña un patrón de diapositivas para una empresa ficticia con logotipo, colores institucionales y tipografía uniforme."
+},
+
+{
+title:"Diseño visual, tipografía y teoría del color",
+sections:[
+["Composición visual",
+"Una buena composición utiliza jerarquía visual, alineación, equilibrio, contraste y espacios adecuados para dirigir la atención."],
+["Tipografía",
+"Selecciona fuentes legibles y limita la cantidad de familias tipográficas. Los títulos deben destacar frente al texto secundario."],
+["Teoría del color",
+"Los colores transmiten sensaciones y permiten establecer identidad visual. Utiliza combinaciones armónicas y contraste suficiente."]
+],
+tip:"Diseña una diapositiva con título, subtítulo, texto y una paleta de tres colores."
+},
+
+{
+title:"Inserción y edición profesional de imágenes",
+sections:[
+["Insertar imágenes",
+"PowerPoint permite incorporar imágenes desde archivos y fuentes disponibles en el equipo o en línea, según la versión."],
+["Edición de imágenes",
+"Puedes recortar, ajustar brillo, contraste, transparencia, quitar fondo y aplicar estilos."],
+["Optimización visual",
+"Utiliza imágenes de buena calidad y evita deformarlas. Mantén proporciones y utiliza fotografías relacionadas con el contenido."]
+],
+tip:"Inserta tres imágenes relacionadas con un tema y utiliza recorte, alineación y corrección visual."
+},
+
+{
+title:"Formas, iconos, SmartArt e infografías",
+sections:[
+["Formas",
+"Las formas permiten crear flechas, cuadros, líneas, círculos y diagramas personalizados."],
+["SmartArt",
+"SmartArt facilita representar procesos, ciclos, jerarquías, relaciones y estructuras organizacionales."],
+["Infografías",
+"Una infografía resume información mediante recursos visuales, cifras, iconos y textos breves."]
+],
+tip:"Diseña un organigrama empresarial mediante SmartArt y crea un proceso de cuatro etapas."
+},
+
+{
+title:"Tablas y gráficos estadísticos",
+sections:[
+["Tablas",
+"Las tablas permiten organizar datos en filas y columnas. Puedes modificar colores, bordes, alineación y dimensiones."],
+["Gráficos",
+"PowerPoint permite crear gráficos de columnas, barras, líneas, circulares y otros tipos."],
+["Interpretación de datos",
+"Un gráfico debe tener título, categorías, unidades y etiquetas claras. La información debe ser verificable."]
+],
+tip:"Crea una tabla comparativa y un gráfico de ventas mensuales."
+},
+
+{
+title:"Integración de audio y video",
+sections:[
+["Audio",
+"Puedes insertar archivos de sonido para acompañar una presentación, incorporar narraciones o utilizar música autorizada."],
+["Video",
+"Los videos permiten explicar procedimientos, presentar demostraciones y complementar información."],
+["Reproducción",
+"Configura inicio automático o al hacer clic, volumen, reproducción en pantalla completa y opciones de recorte cuando estén disponibles."]
+],
+tip:"Inserta un video educativo breve y configura sus opciones de reproducción."
+},
+
+{
+title:"Transiciones entre diapositivas",
+sections:[
+["Concepto de transición",
+"Una transición es el efecto visual que aparece cuando se cambia de una diapositiva a otra."],
+["Configuración",
+"Puedes seleccionar efectos, duración, sonido y forma de avance."],
+["Uso profesional",
+"Utiliza transiciones consistentes y moderadas. Los efectos excesivos distraen al público."]
+],
+tip:"Aplica transiciones uniformes a una presentación y utiliza un efecto distinto solamente en una sección importante."
+},
+
+{
+title:"Animaciones avanzadas",
+sections:[
+["Animaciones de entrada",
+"Permiten que un objeto aparezca progresivamente en la diapositiva."],
+["Animaciones de énfasis y salida",
+"Las animaciones de énfasis resaltan elementos; las de salida permiten retirarlos de la pantalla."],
+["Panel de animación",
+"Permite ordenar efectos, establecer intervalos, duración y desencadenadores."]
+],
+tip:"Crea una diapositiva donde un título y tres elementos aparezcan en una secuencia ordenada."
+},
+
+{
+title:"Hipervínculos y botones de acción",
+sections:[
+["Hipervínculos",
+"Permiten conectar una diapositiva con otra, una página web, un documento o una dirección de correo."],
+["Botones de acción",
+"Son elementos interactivos que permiten ejecutar acciones durante una presentación."],
+["Navegación",
+"Los enlaces pueden utilizarse para crear menús, índices interactivos y presentaciones no lineales."]
+],
+tip:"Diseña un menú interactivo con cuatro botones que conduzcan a diferentes secciones."
+},
+
+{
+title:"Presentaciones interactivas",
+sections:[
+["Diseño no lineal",
+"Una presentación interactiva permite que el usuario seleccione qué contenido consultar mediante botones, enlaces y menús."],
+["Navegación personalizada",
+"Puedes crear botones de inicio, regresar, avanzar y consultar apartados específicos."],
+["Aplicaciones",
+"Se utilizan en capacitación, catálogos, cursos digitales, exposiciones y materiales educativos."]
+],
+tip:"Construye una presentación interactiva con menú principal y al menos cuatro apartados navegables."
+},
+
+{
+title:"Narración y grabación de presentaciones",
+sections:[
+["Grabación",
+"PowerPoint ofrece funciones de grabación de narración y exposición, según la versión instalada."],
+["Temporización",
+"Puedes registrar los intervalos de exposición y configurar el avance automático."],
+["Presentaciones automáticas",
+"Permiten reproducir diapositivas con tiempos establecidos y narraciones previamente grabadas."]
+],
+tip:"Graba una explicación breve de tres diapositivas y configura sus tiempos de reproducción."
+},
+
+{
+title:"Notas del orador y herramientas de exposición",
+sections:[
+["Notas del orador",
+"Las notas permiten incorporar explicaciones que apoyan al expositor sin saturar las diapositivas."],
+["Vista del moderador",
+"En configuraciones compatibles, el presentador puede consultar notas, temporizador y diapositiva siguiente mientras el público ve la presentación."],
+["Comunicación oral",
+"Una exposición profesional requiere dominio del tema, claridad, ritmo, contacto visual y control del tiempo."]
+],
+tip:"Agrega notas del orador a cinco diapositivas y prepara una exposición de cinco minutos."
+},
+
+{
+title:"Presentaciones ejecutivas y empresariales",
+sections:[
+["Presentaciones ejecutivas",
+"Se enfocan en resultados, indicadores, decisiones, propuestas y recomendaciones. El contenido debe ser directo y relevante."],
+["Presentaciones comerciales",
+"Presentan productos, servicios, beneficios, ventajas competitivas, costos y propuestas de valor."],
+["Presentaciones institucionales",
+"Comunican objetivos, misión, visión, estructura, resultados y proyectos de una organización."]
+],
+tip:"Diseña una presentación ejecutiva de una empresa ficticia con propuesta comercial e indicadores."
+},
+
+{
+title:"Exportación, impresión y formatos",
+sections:[
+["Formatos de archivo",
+"PowerPoint utiliza principalmente PPTX para presentaciones editables. También permite exportar a PDF y otros formatos según la versión."],
+["Exportación",
+"Antes de exportar revisa imágenes, tipografías, videos, enlaces y disposición de los elementos."],
+["Impresión",
+"Puedes configurar orientación, tamaño de papel, diapositivas por página, notas y documentos para entregar al público."]
+],
+tip:"Guarda una presentación en PPTX y exporta una copia en PDF. Comprueba que ambas versiones se visualicen correctamente."
+},
+
+{
+title:"Colaboración, seguridad y accesibilidad",
+sections:[
+["Colaboración",
+"Las versiones compatibles permiten compartir presentaciones y colaborar mediante servicios en la nube."],
+["Seguridad",
+"Utiliza contraseñas cuando sea necesario, controla los permisos y evita distribuir archivos confidenciales sin autorización."],
+["Accesibilidad",
+"Agrega texto alternativo a imágenes, usa contraste adecuado, estructura títulos y evita depender exclusivamente del color."]
+],
+tip:"Revisa la accesibilidad de una presentación y corrige los elementos que dificulten su lectura."
+},
+
+{
+title:"Proyecto final integrador: presentación profesional completa",
+sections:[
+["Objetivo del proyecto",
+"El alumno desarrollará una presentación profesional de entre 15 y 20 diapositivas sobre una empresa, proyecto educativo, propuesta tecnológica, tema ambiental o problema jurídico."],
+["Estructura obligatoria",
+"Incluir portada, índice, introducción, antecedentes, planteamiento del problema, justificación, objetivos, desarrollo, análisis, gráficos, propuesta, resultados esperados, conclusiones y bibliografía."],
+["Herramientas obligatorias",
+"Se deberán utilizar patrón de diapositivas, tema personalizado, imágenes, SmartArt, al menos un gráfico, transiciones, animaciones, hipervínculos, notas del orador y un elemento multimedia."],
+["Entrega y exposición",
+"El alumno entregará el archivo PPTX y una versión PDF. Deberá exponer su proyecto durante 10 a 15 minutos."]
+],
+tip:"Proyecto final: elabora una presentación profesional de 15 a 20 diapositivas y expón tu propuesta ante el grupo."
+}
+
+];
+
+/* =========================================
+   EXAMEN FINAL: 20 PREGUNTAS
+========================================= */
+
+const questions = [
+
+["¿Cuál es la función principal de PowerPoint?",
+["Crear hojas de cálculo","Diseñar presentaciones","Administrar bases de datos","Editar audio exclusivamente"],1],
+
+["¿Qué es una diapositiva?",
+["Una página de presentación","Una fórmula","Un archivo comprimido","Una tabla de Excel"],0],
+
+["¿Qué pestaña permite insertar imágenes?",
+["Inicio","Insertar","Revisar","Vista"],1],
+
+["¿Para qué sirve el patrón de diapositivas?",
+["Cambiar todos los archivos del equipo","Establecer elementos comunes de diseño","Eliminar imágenes","Crear fórmulas"],1],
+
+["¿Qué es un tema de PowerPoint?",
+["Una combinación de colores, fuentes y efectos","Un video","Un documento PDF","Una contraseña"],0],
+
+["¿Qué permite SmartArt?",
+["Crear diagramas visuales","Reproducir audio","Eliminar diapositivas","Cambiar la extensión del archivo"],0],
+
+["¿Qué herramienta permite representar datos estadísticos?",
+["Gráficos","Transiciones","Notas","Hipervínculos"],0],
+
+["¿Qué es una transición?",
+["Un efecto entre diapositivas","Un tipo de fuente","Una tabla","Una fórmula"],0],
+
+["¿Qué es una animación?",
+["Un efecto aplicado a un objeto de la diapositiva","Una contraseña","Un tipo de archivo","Una impresión"],0],
+
+["¿Para qué sirve el panel de animación?",
+["Organizar los efectos y sus tiempos","Cambiar el idioma","Crear carpetas","Insertar una tabla"],0],
+
+["¿Qué permite un hipervínculo?",
+["Conectar con otra diapositiva o recurso","Cambiar el tamaño de papel","Eliminar una presentación","Grabar una contraseña"],0],
+
+["¿Qué es un botón de acción?",
+["Un elemento interactivo que ejecuta una acción","Una imagen de fondo","Una fuente tipográfica","Un tipo de gráfico"],0],
+
+["¿Qué es una presentación interactiva?",
+["Una presentación con navegación y elementos de interacción","Una presentación sin contenido","Un archivo de texto","Una hoja de cálculo"],0],
+
+["¿Para qué se utilizan las notas del orador?",
+["Apoyar la exposición con información adicional","Cambiar el fondo","Crear animaciones","Modificar el tamaño de imagen"],0],
+
+["¿Qué es la vista del moderador?",
+["Una vista con herramientas para apoyar al expositor","Un filtro de imagen","Una transición","Una plantilla"],0],
+
+["¿Cuál es el formato editable habitual de PowerPoint?",
+[".docx",".xlsx",".pptx",".jpg"],2],
+
+["¿Qué formato se utiliza para compartir una versión de lectura e impresión?",
+["PDF","EXE","MP3","ZIP"],0],
+
+["¿Qué medida mejora la accesibilidad?",
+["Utilizar texto alternativo en imágenes","Usar solamente colores","Eliminar los títulos","Reducir todo el texto"],0],
+
+["¿Qué debe contener una presentación ejecutiva?",
+["Información relevante, resultados y recomendaciones","Únicamente fotografías","Solo animaciones","Una lista sin organización"],0],
+
+["¿Cuál es una buena práctica profesional?",
+["Utilizar efectos excesivos","Mantener diseño claro y coherente","Saturar las diapositivas","Usar textos ilegibles"],1]
+
+];
+
+/* =========================================
+   CONTROL DE PROGRESO
+========================================= */
+
+const STORAGE_PROGRESS="curso_powerpoint_avanzado_progreso_v1";
+const STORAGE_EXAM="curso_powerpoint_avanzado_examen_v1";
+
+let completed=[];
+let examPassed=false;
+let examPercent=0;
+let currentChapter=-1;
+
+function loadState(){
+
+    try{
+        const saved=JSON.parse(
+            localStorage.getItem(STORAGE_PROGRESS)||"[]"
+        );
+
+        completed=[
+            ...new Set(
+                saved.filter(n=>
+                    Number.isInteger(n)&&
+                    n>=0&&
+                    n<chapters.length
+                )
+            )
+        ];
+
+    }catch(e){
+        completed=[];
+    }
+
+    examPassed=
+        localStorage.getItem(STORAGE_EXAM)==="true";
+}
+
+function saveState(){
+
+    localStorage.setItem(
+        STORAGE_PROGRESS,
+        JSON.stringify(completed)
+    );
+
+}
+
+function updateProgress(){
+
+    const count=completed.length;
+
+    const percent=Math.round(
+        count/chapters.length*100
+    );
+
+    document.getElementById("progressText").textContent=
+        count+" de 20";
+
+    document.getElementById("progressBar").style.width=
+        percent+"%";
+
+    document.getElementById("percentText").textContent=
+        percent+" % completado";
+
+    document.getElementById("examStatus").textContent=
+        examPassed?
+        "Examen aprobado ✓":
+        "Examen pendiente";
+
+}
+
+function renderMenu(){
+
+    const ul=document.getElementById("chapterList");
+
+    ul.innerHTML="";
+
+    chapters.forEach((chapter,index)=>{
+
+        const li=document.createElement("li");
+
+        const button=document.createElement("button");
+
+        button.textContent=
+            (index+1)+". "+chapter.title;
+
+        button.className=
+            (completed.includes(index)?"done ":"")+
+            (currentChapter===index?"active":"");
+
+        button.onclick=()=>showChapter(index);
+
+        li.appendChild(button);
+
+        ul.appendChild(li);
+
+    });
+
+    updateProgress();
+
+}
+
+/* =========================================
+   MOSTRAR CAPÍTULOS
+========================================= */
+
+function showChapter(index){
+
+    if(index<0||index>=chapters.length)return;
+
+    currentChapter=index;
+
+    const chapter=chapters[index];
+
+    let html=`
+
+        <div class="eyebrow">
+            Capítulo ${index+1} de 20
+        </div>
+
+        <h2>${chapter.title}</h2>
+
+        <div class="content">
+    `;
+
+    chapter.sections.forEach((section,i)=>{
+
+        html+=`
+
+            <h3>${i+1}. ${section[0]}</h3>
+
+            <p>${section[1]}</p>
+
+        `;
+
+    });
+
+    html+=`
+
+        <div class="tip">
+            <b>Actividad práctica:</b>
+            ${chapter.tip}
+        </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="btn secondary"
+                ${index===0?"disabled":""}
+                onclick="showChapter(${index-1})"
+            >
+                ← Anterior
+            </button>
+
+            <button
+                class="btn"
+                onclick="markCompleted(${index})"
+            >
+                ${
+                    completed.includes(index)?
+                    "Capítulo completado ✓":
+                    "Marcar capítulo como completado"
+                }
+            </button>
+
+            <button
+                class="btn secondary"
+                ${index===19?"disabled":""}
+                onclick="showChapter(${index+1})"
+            >
+                Siguiente →
+            </button>
+
+        </div>
+
+    `;
+
+    document.getElementById("lesson").innerHTML=html;
+
+    document.getElementById("lesson").classList.remove("hidden");
+
+    document.getElementById("exam").classList.add("hidden");
+
+    document.getElementById("diplomaPanel").classList.add("hidden");
+
+    renderMenu();
+
+}
+
+function markCompleted(index){
+
+    if(!Number.isInteger(index)||
+       index<0||
+       index>=chapters.length)return;
+
+    if(!completed.includes(index)){
+
+        completed.push(index);
+
+    }
+
+    completed.sort((a,b)=>a-b);
+
+    saveState();
+
+    showChapter(index);
+
+}
+
+/* =========================================
+   EXAMEN FINAL
+========================================= */
+
+function openExam(){
+
+    if(
+        completed.length!==20||
+        !chapters.every((_,i)=>completed.includes(i))
+    ){
+
+        alert(
+            "Debes completar los 20 capítulos antes de presentar el examen."
+        );
+
+        return;
+
+    }
+
+    document.getElementById("lesson").classList.add("hidden");
+
+    document.getElementById("diplomaPanel").classList.add("hidden");
+
+    document.getElementById("exam").classList.remove("hidden");
+
+    buildExam();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function buildExam(){
+
+    const form=document.getElementById("examForm");
+
+    form.innerHTML="";
+
+    questions.forEach((question,index)=>{
+
+        const div=document.createElement("div");
+
+        div.className="question";
+
+        let html=`
+
+            <b>
+                ${index+1}. ${question[0]}
+            </b>
+
+        `;
+
+        question[1].forEach((option,j)=>{
+
+            html+=`
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="q${index}"
+                        value="${j}"
+                    >
+
+                    ${String.fromCharCode(65+j)}.
+                    ${option}
+
+                </label>
+
+            `;
+
+        });
+
+        div.innerHTML=html;
+
+        form.appendChild(div);
+
+    });
+
+    document.getElementById("examResult").classList.add("hidden");
+
+}
+
+function gradeExam(){
+
+    let correct=0;
+
+    let unanswered=[];
+
+    questions.forEach((question,index)=>{
+
+        const answer=document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        if(!answer){
+
+            unanswered.push(index+1);
+
+        }else if(
+            Number(answer.value)===question[2]
+        ){
+
+            correct++;
+
+        }
+
+    });
+
+    if(unanswered.length){
+
+        alert(
+            "Contesta todas las preguntas. Faltan: "+
+            unanswered.join(", ")
+        );
+
+        return;
+
+    }
+
+    examPercent=Math.round(
+        correct/questions.length*100
+    );
+
+    examPassed=examPercent>=80;
+
+    if(examPassed){
+
+        localStorage.setItem(
+            STORAGE_EXAM,
+            "true"
+        );
+
+    }else{
+
+        localStorage.removeItem(STORAGE_EXAM);
+
+    }
+
+    const result=document.getElementById("examResult");
+
+    result.classList.remove("hidden");
+
+    result.innerHTML=`
+
+        <b>
+            ${
+                examPassed?
+                "¡Felicidades! Examen aprobado.":
+                "Examen no aprobado."
+            }
+        </b>
+
+        <br>
+
+        Respuestas correctas:
+        ${correct} de ${questions.length}.
+
+        <br>
+
+        Calificación:
+        ${examPercent} %.
+
+        <br>
+
+        ${
+            examPassed?
+            "Ya puedes generar tu diploma.":
+            "Necesitas al menos 80 %. Puedes volver a intentarlo."
+        }
+
+    `;
+
+    updateProgress();
+
+    if(examPassed){
+
+        document.getElementById(
+            "diplomaPanel"
+        ).classList.remove("hidden");
+
+    }
+
+}
+
+/* =========================================
+   DIPLOMA AUTOMÁTICO
+========================================= */
+
+function generateDiploma(){
+
+    if(
+        completed.length!==20||
+        !examPassed
+    ){
+
+        alert(
+            "Completa los 20 capítulos y aprueba el examen antes de generar el diploma."
+        );
+
+        return;
+
+    }
+
+    const name=document
+        .getElementById("studentName")
+        .value.trim();
+
+    if(!name){
+
+        alert(
+            "Escribe el nombre completo del alumno."
+        );
+
+        document.getElementById("studentName").focus();
+
+        return;
+
+    }
+
+    document.getElementById(
+        "diplomaName"
+    ).textContent=name;
+
+    document.getElementById(
+        "diplomaScore"
+    ).textContent=examPercent+" %";
+
+    document.getElementById(
+        "diplomaDate"
+    ).textContent=
+        "Expedido el "+
+        new Date().toLocaleDateString("es-MX");
+
+    document.getElementById(
+        "diploma"
+    ).classList.remove("hidden");
+
+    document.getElementById(
+        "printBtn"
+    ).classList.remove("hidden");
+
+    document.getElementById(
+        "diploma"
+    ).scrollIntoView({behavior:"smooth"});
+
+}
+
+/* =========================================
+   INICIALIZACIÓN
+========================================= */
+
+loadState();
+
+renderMenu();
+
+if(completed.length>0){
+
+    showChapter(0);
+
+}
+
+</script>
+
+</body>
+</html>

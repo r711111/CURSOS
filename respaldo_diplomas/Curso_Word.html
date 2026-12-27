@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Avanzado de Word | Academia Jurídica y de Computación</title>
+
+<style>
+:root{
+--azul:#102c50;
+--azul2:#1d4e89;
+--dorado:#d6ad55;
+--fondo:#f2f5f9;
+--texto:#263445;
+--verde:#16834b;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--fondo);
+color:var(--texto);
+}
+header{
+background:linear-gradient(120deg,#102c50,#24609b);
+color:white;
+padding:25px;
+text-align:center;
+border-bottom:5px solid var(--dorado);
+}
+header h1{margin:8px 0;font-size:28px}
+header p{margin:6px}
+.layout{display:flex;min-height:calc(100vh - 150px)}
+aside{
+width:300px;
+background:white;
+padding:20px;
+border-right:1px solid #ddd;
+overflow-y:auto;
+}
+aside h2{font-size:19px;color:var(--azul)}
+.progress{
+height:10px;
+background:#e1e6ec;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+}
+#progressBar{
+height:100%;
+width:0;
+background:var(--verde);
+}
+#progressText{font-size:13px}
+.chapter-list{padding:0;list-style:none}
+.chapter-list li{margin:6px 0}
+.chapter-list button{
+width:100%;
+text-align:left;
+border:0;
+background:#f1f4f8;
+padding:11px;
+border-radius:7px;
+cursor:pointer;
+color:#24374d;
+}
+.chapter-list button:hover,
+.chapter-list button.active{
+background:var(--azul2);
+color:white;
+}
+main{flex:1;padding:30px;min-width:0}
+.hero,.content-card{
+background:white;
+border-radius:12px;
+padding:25px;
+box-shadow:0 3px 12px #0000000d;
+margin-bottom:22px;
+}
+.hero{text-align:center}
+.hero img{
+width:100%;
+max-height:330px;
+object-fit:cover;
+border-radius:10px;
+margin-top:15px;
+}
+.content-card h2,.content-card h3{color:var(--azul)}
+.content-card p,.content-card li{line-height:1.7}
+.step{
+background:#f2f6fb;
+border-left:4px solid var(--azul2);
+padding:13px;
+margin:12px 0;
+border-radius:5px;
+}
+.practice{
+background:#fff8e8;
+border-left:5px solid var(--dorado);
+padding:18px;
+border-radius:7px;
+margin-top:20px;
+}
+.note{
+background:#eaf5ee;
+border-left:5px solid var(--verde);
+padding:14px;
+border-radius:6px;
+}
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+button.action{
+background:var(--azul2);
+color:white;
+border:0;
+padding:12px 18px;
+border-radius:7px;
+cursor:pointer;
+font-weight:bold;
+}
+button.action:hover{background:var(--azul)}
+footer{
+background:var(--azul);
+color:white;
+text-align:center;
+padding:22px;
+margin-top:20px;
+}
+input[type=text]{
+padding:12px;
+width:100%;
+max-width:450px;
+border:1px solid #aaa;
+border-radius:6px;
+}
+.question{
+padding:15px;
+background:#f5f7fa;
+border-radius:8px;
+margin:15px 0;
+}
+.question label{
+display:block;
+margin:10px 0;
+cursor:pointer;
+}
+.result{font-weight:bold;margin-top:15px}
+@media(max-width:800px){
+.layout{display:block}
+aside{
+width:100%;
+max-height:none;
+border-right:0;
+border-bottom:1px solid #ddd;
+}
+main{padding:15px}
+}
+
+/* IMPRESIÓN DEL DIPLOMA EN CARTA HORIZONTAL */
+@page{
+size:11in 8.5in;
+margin:0;
+}
+@media print{
+html,body{
+width:11in!important;
+height:8.5in!important;
+min-width:11in!important;
+max-width:11in!important;
+min-height:8.5in!important;
+max-height:8.5in!important;
+margin:0!important;
+padding:0!important;
+overflow:hidden!important;
+}
+body{
+position:relative!important;
+background:white!important;
+}
+body *{visibility:hidden!important}
+#diploma,#diploma *{visibility:visible!important}
+#diploma{
+position:fixed!important;
+display:flex!important;
+flex-direction:column!important;
+justify-content:center!important;
+align-items:center!important;
+left:0!important;
+top:0!important;
+width:11in!important;
+height:8.5in!important;
+min-height:8.5in!important;
+max-height:8.5in!important;
+margin:0!important;
+padding:.6in!important;
+box-sizing:border-box!important;
+overflow:hidden!important;
+text-align:center!important;
+border:8px double #b08d37!important;
+border-radius:0!important;
+box-shadow:none!important;
+background:white!important;
+break-after:avoid!important;
+page-break-after:avoid!important;
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
+#diploma .no-print{
+display:none!important;
+visibility:hidden!important;
+}
+#studentName{display:none!important}
+#studentNamePrint{
+display:block!important;
+font-size:28pt!important;
+margin:20px 0!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div style="text-align:left;margin-bottom:15px">
+<a href="salir_curso.php?curso=word"
+style="display:inline-block;background:#d6ad55;color:#102c50;
+padding:12px 22px;border-radius:8px;text-decoration:none;
+font-weight:bold;font-size:15px">
+← REGRESAR AL DASHBOARD
+</a>
+</div>
+<h1>ACADEMIA JURÍDICA Y DE COMPUTACIÓN</h1>
+<p>CURSO AVANZADO DE MICROSOFT WORD</p>
+<p>Formación · Tecnología · Conocimiento</p>
+</header>
+
+<div class="layout">
+<aside>
+<h2>Contenido del curso</h2>
+<p id="progressText">0 de 20 capítulos completados</p>
+<div class="progress"><div id="progressBar"></div></div>
+<ul class="chapter-list" id="chapterList"></ul>
+<button class="action" onclick="showExam()">Examen final</button>
+</aside>
+
+<main id="mainContent">
+<section class="hero">
+<h2>Curso avanzado de Microsoft Word</h2>
+<p>Aprende a crear, editar, diseñar y administrar documentos profesionales mediante herramientas de Microsoft Word.</p>
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85" alt="Escritura y documentos">
+<h3>Objetivo general</h3>
+<p>Desarrollar habilidades para elaborar documentos profesionales, académicos, administrativos y jurídicos utilizando las herramientas avanzadas de Word.</p>
+<button class="action" onclick="showChapter(0)">Comenzar el curso</button>
+</section>
+</main>
+</div>
+
+<footer>
+ACADEMIA JURÍDICA Y DE COMPUTACIÓN<br>
+© 2026 Todos los derechos reservados.
+</footer>
+
+<script>
+const chapters = [
+
+{
+title:"Introducción a Microsoft Word",
+image:"photo-1455390582262-044cdead277a",
+objective:"Comprender la función de Word y sus posibilidades para elaborar documentos.",
+sections:[
+["1. ¿Qué es Word?","Microsoft Word es un procesador de textos que permite crear, editar, guardar e imprimir documentos."],
+["2. Aplicaciones profesionales","Se utiliza para elaborar cartas, contratos, demandas, informes, manuales, proyectos y trabajos académicos."],
+["3. Versiones","Word está disponible en versiones de escritorio y en la web. Algunas herramientas pueden variar según la versión y la licencia."]
+],
+steps:[
+"Abre Microsoft Word desde el menú Inicio.",
+"Selecciona Documento en blanco.",
+"Identifica la cinta de opciones y la barra de herramientas.",
+"Escribe un párrafo de presentación.",
+"Guarda el documento con el nombre Mi primer documento."
+],
+practice:"Crea un documento con tu nombre, fecha, título y un párrafo de presentación. Guárdalo en una carpeta llamada CURSO WORD."
+},
+
+{
+title:"Interfaz y herramientas de Word",
+image:"photo-1516321318423-f06f85e504b3",
+objective:"Identificar las áreas de trabajo y las herramientas principales.",
+sections:[
+["1. Barra de título","Muestra el nombre del documento y la aplicación."],
+["2. Cinta de opciones","Contiene pestañas como Inicio, Insertar, Diseño, Disposición, Referencias, Revisar y Vista."],
+["3. Área de trabajo","Es el espacio donde se escribe y modifica el contenido del documento."]
+],
+steps:[
+"Abre un documento nuevo.",
+"Localiza la pestaña Inicio.",
+"Identifica las herramientas de fuente y párrafo.",
+"Abre la pestaña Insertar.",
+"Explora las pestañas Diseño, Disposición y Revisar."
+],
+practice:"Elabora una lista de diez herramientas de Word e indica para qué sirve cada una."
+},
+
+{
+title:"Creación, edición y guardado de documentos",
+image:"photo-1517842645767-c639042777db",
+objective:"Crear documentos y administrar sus versiones.",
+sections:[
+["1. Crear documentos","Puedes iniciar con un documento en blanco o utilizar una plantilla."],
+["2. Edición","Word permite insertar, eliminar, copiar, cortar y mover texto."],
+["3. Guardado","El formato DOCX es el formato habitual de Word. También permite exportar a PDF."]
+],
+steps:[
+"Abre un documento en blanco.",
+"Escribe un texto de dos párrafos.",
+"Selecciona una oración y cópiala.",
+"Utiliza Guardar como para asignar un nombre.",
+"Guarda una copia en formato PDF si tu versión lo permite."
+],
+practice:"Crea una carta de presentación, guárdala en DOCX y genera una copia en PDF."
+},
+
+{
+title:"Formato avanzado de texto y fuentes",
+image:"photo-1456324504439-367cee3b3c32",
+objective:"Aplicar formatos profesionales al contenido escrito.",
+sections:[
+["1. Tipo y tamaño de fuente","La fuente determina la apariencia de las letras y su tamaño."],
+["2. Negritas, cursivas y subrayado","Permiten destacar información relevante."],
+["3. Color y efectos","Se pueden utilizar colores y efectos con moderación para mejorar la lectura."]
+],
+steps:[
+"Escribe un título y tres párrafos.",
+"Selecciona el título y aplica negritas.",
+"Cambia el tamaño del título a 18 puntos.",
+"Aplica cursiva a una frase.",
+"Utiliza un tipo de letra uniforme en el documento."
+],
+practice:"Diseña una portada sencilla con título, subtítulo, autor y fecha. Utiliza una combinación de fuentes legible."
+},
+
+{
+title:"Párrafos, sangrías e interlineado",
+image:"photo-1455390582262-044cdead277a",
+objective:"Controlar la presentación y distribución de los párrafos.",
+sections:[
+["1. Alineación","Word permite alinear texto a la izquierda, al centro, a la derecha o justificarlo."],
+["2. Sangrías","Las sangrías desplazan el texto respecto de los márgenes."],
+["3. Interlineado","Controla la separación entre líneas. También se puede configurar el espacio anterior y posterior al párrafo."]
+],
+steps:[
+"Escribe cuatro párrafos.",
+"Selecciona el primero y alinéalo a la izquierda.",
+"Justifica el segundo.",
+"Aplica sangría de primera línea al tercero.",
+"Configura el interlineado del cuarto."
+],
+practice:"Elabora una página de texto con título, subtítulos, párrafos justificados y espaciado uniforme."
+},
+
+{
+title:"Diseño de página y configuración de márgenes",
+image:"photo-1456324504439-367cee3b3c32",
+objective:"Configurar el tamaño, orientación y márgenes de un documento.",
+sections:[
+["1. Márgenes","Determinan el espacio entre el texto y los bordes de la página."],
+["2. Orientación","Puede ser vertical u horizontal."],
+["3. Tamaño de papel","Word permite seleccionar tamaños como Carta, A4 y Oficio, según la configuración disponible."]
+],
+steps:[
+"Abre la pestaña Disposición.",
+"Selecciona Márgenes.",
+"Consulta las opciones disponibles.",
+"Configura el tamaño de papel Carta.",
+"Prueba la orientación horizontal y después regresa a vertical."
+],
+practice:"Configura un documento tamaño carta con márgenes uniformes y una segunda página horizontal mediante un salto de sección."
+},
+
+{
+title:"Encabezados, pies de página y numeración",
+image:"photo-1506784983877-45594efa4cbe",
+objective:"Agregar elementos repetitivos para dar identidad y orden al documento.",
+sections:[
+["1. Encabezados","Aparecen en la parte superior de las páginas."],
+["2. Pies de página","Pueden contener datos institucionales, referencias o información complementaria."],
+["3. Numeración","Permite identificar y ordenar las páginas automáticamente."]
+],
+steps:[
+"Abre Insertar.",
+"Selecciona Encabezado.",
+"Escribe el nombre de una institución ficticia.",
+"Agrega un pie de página.",
+"Inserta números de página y revisa su ubicación."
+],
+practice:"Crea un documento de cinco páginas con encabezado institucional, pie de página y numeración automática."
+},
+
+{
+title:"Tablas profesionales",
+image:"photo-1454165804606-c3d57bc86b40",
+objective:"Organizar datos mediante tablas y aplicar formatos.",
+sections:[
+["1. Insertar tablas","Las tablas permiten ordenar información en filas y columnas."],
+["2. Diseño de tabla","Se pueden aplicar estilos, bordes, sombreado y alineación."],
+["3. Modificación","Es posible insertar o eliminar filas y columnas y combinar celdas."]
+],
+steps:[
+"Abre Insertar y selecciona Tabla.",
+"Crea una tabla de cuatro columnas y cinco filas.",
+"Escribe encabezados y datos de ejemplo.",
+"Aplica un estilo de tabla.",
+"Modifica el ancho de las columnas."
+],
+practice:"Construye una tabla de control de expedientes con folio, asunto, responsable y fecha."
+},
+
+{
+title:"Imágenes, formas e ilustraciones",
+image:"photo-1498050108023-c5249f4df085",
+objective:"Incorporar recursos gráficos para mejorar los documentos.",
+sections:[
+["1. Imágenes","Word permite insertar fotografías desde el equipo y, según la versión, desde fuentes en línea."],
+["2. Ajuste de texto","El ajuste determina cómo se acomoda el texto alrededor de una imagen."],
+["3. Formas","Se pueden incorporar flechas, líneas, cuadros y otras figuras."]
+],
+steps:[
+"Abre Insertar.",
+"Selecciona Imágenes y agrega una fotografía disponible en tu equipo.",
+"Modifica su tamaño desde las esquinas.",
+"Explora las opciones de ajuste de texto.",
+"Inserta una forma y agrega texto dentro de ella."
+],
+practice:"Diseña un aviso informativo que contenga título, imagen, texto y una figura destacada."
+},
+
+{
+title:"Estilos y temas de documentos",
+image:"photo-1456324504439-367cee3b3c32",
+objective:"Utilizar estilos para mantener una presentación uniforme.",
+sections:[
+["1. Estilos","Los estilos permiten aplicar formatos predefinidos a títulos y párrafos."],
+["2. Títulos jerárquicos","Título 1, Título 2 y Título 3 organizan la estructura del documento."],
+["3. Temas","Los temas permiten coordinar fuentes y colores."]
+],
+steps:[
+"Escribe un documento con un título principal.",
+"Aplica el estilo Título 1.",
+"Agrega tres subtítulos con Título 2.",
+"Modifica el estilo de uno de los títulos.",
+"Consulta la galería de estilos."
+],
+practice:"Crea un documento de tres secciones utilizando estilos jerárquicos sin aplicar formatos manuales a cada título."
+},
+
+{
+title:"Índices y tablas de contenido automáticas",
+image:"photo-1454165804606-c3d57bc86b40",
+objective:"Generar índices automáticos a partir de los estilos de título.",
+sections:[
+["1. Tabla de contenido","Word puede crear un índice utilizando los niveles de encabezado."],
+["2. Actualización","Cuando cambia el contenido o la paginación, el índice puede actualizarse."],
+["3. Navegación","Los títulos estructurados permiten desplazarse por documentos extensos."]
+],
+steps:[
+"Abre un documento con varios títulos.",
+"Aplica Título 1 y Título 2 a los apartados.",
+"Coloca el cursor donde deseas el índice.",
+"Abre Referencias y selecciona Tabla de contenido.",
+"Actualiza la tabla después de modificar los títulos."
+],
+practice:"Elabora un documento de cinco apartados y genera una tabla de contenido automática."
+},
+
+{
+title:"Notas al pie y citas bibliográficas",
+image:"photo-1455390582262-044cdead277a",
+objective:"Incorporar referencias y notas para respaldar información.",
+sections:[
+["1. Notas al pie","Permiten agregar aclaraciones o referencias en la parte inferior de la página."],
+["2. Citas","Word puede registrar fuentes bibliográficas y asociarlas con citas."],
+["3. Bibliografía","Permite generar una lista de fuentes registradas, según el estilo seleccionado."]
+],
+steps:[
+"Abre la pestaña Referencias.",
+"Selecciona Insertar nota al pie.",
+"Escribe una aclaración.",
+"Abre Insertar cita y agrega una fuente de ejemplo.",
+"Explora la opción Bibliografía."
+],
+practice:"Crea un documento académico con dos notas al pie, dos citas y una bibliografía. Verifica los datos de las fuentes."
+},
+
+{
+title:"Numeración, listas y esquemas multinivel",
+image:"photo-1456324504439-367cee3b3c32",
+objective:"Organizar información mediante listas y numeraciones estructuradas.",
+sections:[
+["1. Viñetas","Se utilizan para presentar elementos sin un orden numérico obligatorio."],
+["2. Numeración","Permite ordenar procedimientos, etapas y actividades."],
+["3. Listas multinivel","Organizan títulos y apartados mediante niveles jerárquicos."]
+],
+steps:[
+"Escribe una lista de cinco elementos.",
+"Aplica viñetas.",
+"Convierte otra lista en numeración.",
+"Abre la opción Lista multinivel.",
+"Organiza tres niveles de apartados."
+],
+practice:"Elabora un temario con tres temas principales y tres subtemas por cada tema."
+},
+
+{
+title:"Combinar correspondencia",
+image:"photo-1516321318423-f06f85e504b3",
+objective:"Crear documentos personalizados para múltiples destinatarios.",
+sections:[
+["1. Concepto","Combinar correspondencia permite generar documentos individuales utilizando una fuente de datos."],
+["2. Documento principal","Puede ser una carta, etiqueta, sobre o mensaje."],
+["3. Campos combinados","Se utilizan para insertar nombres, domicilios y otros datos de cada registro."]
+],
+steps:[
+"Prepara una tabla de destinatarios en Excel.",
+"Abre la pestaña Correspondencia.",
+"Selecciona Iniciar combinación de correspondencia.",
+"Elige Seleccionar destinatarios y utiliza tu tabla.",
+"Inserta campos y utiliza Vista previa de resultados."
+],
+practice:"Prepara una carta dirigida a cinco destinatarios ficticios y genera una vista previa de cada registro."
+},
+
+{
+title:"Formularios y controles de contenido",
+image:"photo-1454165804606-c3d57bc86b40",
+objective:"Diseñar documentos que permitan capturar información de manera ordenada.",
+sections:[
+["1. Formularios","Son documentos preparados para recibir datos."],
+["2. Controles de contenido","Word puede incluir controles de texto, listas desplegables y selectores de fecha."],
+["3. Protección","Algunas opciones permiten restringir la edición y limitar la modificación del formulario."]
+],
+steps:[
+"Activa la pestaña Programador desde las opciones de Word si está disponible.",
+"Crea un título para un formulario.",
+"Inserta un control de texto.",
+"Agrega una lista desplegable si tu versión lo permite.",
+"Explora las opciones de restricción de edición."
+],
+practice:"Diseña un formulario de registro con nombre, domicilio, teléfono y fecha."
+},
+
+{
+title:"Revisión ortográfica y herramientas de edición",
+image:"photo-1455390582262-044cdead277a",
+objective:"Revisar la calidad lingüística y realizar correcciones.",
+sections:[
+["1. Ortografía","Word puede señalar posibles errores ortográficos y gramaticales."],
+["2. Sinónimos","El diccionario de sinónimos ayuda a encontrar alternativas de redacción."],
+["3. Buscar y reemplazar","Permite localizar palabras y sustituirlas en el documento."]
+],
+steps:[
+"Escribe un texto de práctica con errores intencionales.",
+"Abre la pestaña Revisar.",
+"Ejecuta la revisión ortográfica y gramatical.",
+"Utiliza Buscar para localizar una palabra.",
+"Prueba Reemplazar con una palabra de ejemplo."
+],
+practice:"Corrige un texto de dos párrafos y documenta cinco modificaciones realizadas."
+},
+
+{
+title:"Control de cambios y comentarios",
+image:"photo-1521737711867-e3b97375f902",
+objective:"Colaborar en la revisión de documentos y conservar un registro de modificaciones.",
+sections:[
+["1. Control de cambios","Registra modificaciones realizadas en el documento."],
+["2. Comentarios","Permiten agregar observaciones sin alterar directamente el contenido."],
+["3. Aceptar o rechazar","El autor puede revisar cada cambio y decidir si lo conserva."]
+],
+steps:[
+"Abre un documento de práctica.",
+"Entra en Revisar.",
+"Activa Control de cambios.",
+"Modifica una oración.",
+"Agrega un comentario y después revisa las opciones para aceptar o rechazar cambios."
+],
+practice:"Simula la revisión de un contrato ficticio y registra tres observaciones mediante comentarios."
+},
+
+{
+title:"Protección y seguridad de documentos",
+image:"photo-1563013544-824ae1b704d3",
+objective:"Conocer las opciones para proteger documentos y controlar su edición.",
+sections:[
+["1. Contraseñas","Algunas versiones permiten cifrar documentos mediante contraseña."],
+["2. Restricción de edición","Se pueden limitar determinadas modificaciones."],
+["3. Manejo seguro","Las contraseñas deben conservarse de forma segura. No compartas documentos confidenciales sin autorización."]
+],
+steps:[
+"Abre un documento de prueba sin información personal.",
+"Consulta Archivo y después Información.",
+"Identifica las opciones de proteger documento.",
+"Explora Restringir edición si está disponible.",
+"Utiliza una copia de prueba para comprobar las opciones."
+],
+practice:"Prepara un documento de prueba y describe dos medidas que utilizarías para protegerlo."
+},
+
+{
+title:"Documentos jurídicos y administrativos",
+image:"photo-1450101499163-c8848c66ca85",
+objective:"Aplicar Word en la elaboración de documentos jurídicos y administrativos.",
+sections:[
+["1. Documentos jurídicos","Word puede utilizarse para elaborar demandas, contratos, promociones, convenios y escritos."],
+["2. Estructura","Un documento debe identificar a las partes, autoridad o destinatario, objeto, hechos, fundamentos y peticiones, según corresponda."],
+["3. Presentación profesional","La numeración, los títulos, los márgenes y la uniformidad facilitan la lectura. El formato no sustituye la revisión jurídica."]
+],
+steps:[
+"Abre un documento nuevo.",
+"Escribe un encabezado dirigido a una autoridad ficticia.",
+"Agrega un apartado de antecedentes.",
+"Incorpora apartados numerados y peticiones.",
+"Aplica justificación, márgenes y numeración de páginas."
+],
+practice:"Elabora un escrito jurídico académico ficticio con encabezado, antecedentes, fundamentos, peticiones y firma. No lo presentes como documento real."
+},
+
+{
+title:"Automatización, macros y proyecto final",
+image:"photo-1498050108023-c5249f4df085",
+objective:"Conocer las funciones de automatización y aplicar los conocimientos del curso.",
+sections:[
+["1. Macros","Las macros permiten automatizar secuencias de acciones en Word. Su disponibilidad depende de la versión."],
+["2. Plantillas","Las plantillas permiten reutilizar estructuras y formatos de documentos."],
+["3. Proyecto final","Se integrarán las herramientas de formato, diseño, referencias, revisión y protección."]
+],
+steps:[
+"Abre Word y crea un documento nuevo.",
+"Configura márgenes y tamaño de página.",
+"Aplica estilos a los títulos.",
+"Inserta una tabla de contenido y una tabla de datos.",
+"Agrega encabezado, pie de página, numeración y referencias.",
+"Guarda el documento en DOCX y exporta una copia PDF."
+],
+practice:"Proyecto final: elabora un manual profesional de cinco páginas con portada, índice automático, capítulos, tabla, imágenes, referencias, encabezado y numeración."
+}
+
+];
+
+const storageKey="academia_word_avanzado_v1";
+let completed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+let currentChapter=0;
+
+function saveProgress(){
+localStorage.setItem(storageKey,JSON.stringify(completed));
+updateProgress();
+}
+
+function updateProgress(){
+const count=completed.length;
+document.getElementById("progressText").textContent=count+" de 20 capítulos completados";
+document.getElementById("progressBar").style.width=(count/20*100)+"%";
+}
+
+function buildMenu(){
+const list=document.getElementById("chapterList");
+list.innerHTML="";
+chapters.forEach((chapter,i)=>{
+const li=document.createElement("li");
+const btn=document.createElement("button");
+btn.textContent=(completed.includes(i)?"✓ ":"")+"Capítulo "+(i+1)+": "+chapter.title;
+btn.onclick=()=>showChapter(i);
+if(i===currentChapter)btn.classList.add("active");
+li.appendChild(btn);
+list.appendChild(li);
+});
+}
+
+function showChapter(index){
+currentChapter=index;
+const c=chapters[index];
+const main=document.getElementById("mainContent");
+
+main.innerHTML=`
+<section class="content-card">
+<p><strong>CAPÍTULO ${index+1} DE 20</strong></p>
+<h2>${c.title}</h2>
+<img style="width:100%;max-height:330px;object-fit:cover;border-radius:10px"
+src="https://images.unsplash.com/${c.image}?auto=format&fit=crop&w=1400&q=85"
+alt="${c.title}">
+<h3>Objetivo de aprendizaje</h3>
+<p>${c.objective}</p>
+${c.sections.map(s=>`<h3>${s[0]}</h3><p>${s[1]}</p>`).join("")}
+<h3>Procedimiento paso a paso</h3>
+${c.steps.map((s,i)=>`<div class="step"><strong>Paso ${i+1}.</strong> ${s}</div>`).join("")}
+<div class="practice">
+<h3>Práctica del capítulo</h3>
+<p>${c.practice}</p>
+<label><input type="checkbox" id="practiceDone"> He realizado esta práctica.</label>
+</div>
+<div class="actions">
+<button class="action" onclick="markCompleted(${index})">Marcar capítulo como completado</button>
+${index>0?`<button class="action" onclick="showChapter(${index-1})">Capítulo anterior</button>`:""}
+${index<19?`<button class="action" onclick="showChapter(${index+1})">Siguiente capítulo →</button>`:`<button class="action" onclick="showExam()">Ir al examen final</button>`}
+</div>
+</section>`;
+
+buildMenu();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function markCompleted(index){
+if(!completed.includes(index)){
+completed.push(index);
+saveProgress();
+}
+showChapter(index);
+}
+
+const questions=[
+{q:"¿Cuál es la función principal de Microsoft Word?",a:["Editar y procesar textos","Administrar redes","Diseñar circuitos"],c:0},
+{q:"¿Cuál es el formato habitual de Word?",a:["JPG","DOCX","MP3"],c:1},
+{q:"¿Qué pestaña contiene herramientas de fuente y párrafo?",a:["Inicio","Vista","Archivo"],c:0},
+{q:"¿Qué opción permite cambiar los márgenes?",a:["Disposición","Revisar","Ayuda"],c:0},
+{q:"¿Para qué sirve una tabla de contenido automática?",a:["Organizar apartados y páginas","Insertar sonidos","Cambiar contraseñas"],c:0},
+{q:"¿Qué herramienta permite insertar una nota al pie?",a:["Referencias","Correspondencia","Vista"],c:0},
+{q:"¿Qué función permite crear cartas personalizadas para varios destinatarios?",a:["Combinar correspondencia","Control de cambios","Zoom"],c:0},
+{q:"¿Qué permite Control de cambios?",a:["Registrar modificaciones","Eliminar todas las páginas","Cambiar el idioma del teclado"],c:0},
+{q:"¿Qué elemento aparece en la parte superior de las páginas?",a:["Encabezado","Papelera","Barra de tareas"],c:0},
+{q:"¿Para qué sirven los estilos?",a:["Mantener formatos uniformes","Conectar a Internet","Comprimir imágenes"],c:0},
+{q:"¿Qué opción ayuda a localizar y sustituir palabras?",a:["Buscar y reemplazar","Diseño de página","Imprimir"],c:0},
+{q:"¿Qué herramienta permite agregar observaciones a un documento?",a:["Comentarios","Márgenes","Columnas"],c:0},
+{q:"¿Qué formato es adecuado para compartir un documento sin facilitar su edición ordinaria?",a:["PDF","EXE","MP3"],c:0},
+{q:"¿Qué permite una plantilla?",a:["Reutilizar una estructura de documento","Actualizar controladores","Crear una red"],c:0},
+{q:"¿Qué es una macro?",a:["Una secuencia automatizada de acciones","Un tipo de papel","Una fuente tipográfica"],c:0}
+];
+
+function showExam(){
+const main=document.getElementById("mainContent");
+main.innerHTML=`
+<section class="content-card">
+<h2>Examen final: Microsoft Word avanzado</h2>
+<p>Contesta las 15 preguntas. Selecciona una respuesta por pregunta y pulsa Calificar.</p>
+<form id="examForm">
+${questions.map((q,i)=>`
+<div class="question">
+<strong>${i+1}. ${q.q}</strong>
+${q.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}
+</div>`).join("")}
+<button type="button" class="action" onclick="gradeExam()">Calificar examen</button>
+</form>
+<div id="examResult" class="result"></div>
+</section>`;
+buildMenu();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function gradeExam(){
+let score=0;
+let answered=0;
+
+questions.forEach((q,i)=>{
+const selected=document.querySelector(`input[name="q${i}"]:checked`);
+if(selected){
+answered++;
+if(Number(selected.value)===q.c)score++;
+}
+});
+
+const result=document.getElementById("examResult");
+
+if(answered!==questions.length){
+result.textContent="Debes contestar todas las preguntas. Respondidas: "+answered+" de "+questions.length+".";
+return;
+}
+
+const percent=Math.round(score/questions.length*100);
+
+result.innerHTML=`
+Resultado: ${score} de ${questions.length} respuestas correctas.<br>
+Calificación: ${percent}%.<br>
+${percent>=80?"¡Felicidades! Has aprobado el examen.":"No alcanzaste el 80%. Repasa los capítulos e inténtalo nuevamente."}
+${percent>=80?'<br><button type="button" class="action" onclick="showDiploma()">Generar diploma</button>':""}`;
+}
+
+function showDiploma(){
+if(completed.length<20){
+alert("Para generar el diploma debes marcar los 20 capítulos como completados.");
+return;
+}
+
+document.getElementById("mainContent").innerHTML=`
+<section id="diploma" class="content-card"
+style="text-align:center;border:8px double #c5a24b;padding:45px">
+<h2>ACADEMIA JURÍDICA Y DE COMPUTACIÓN</h2>
+<h1 style="color:#b18b37;font-size:36px">DIPLOMA DE RECONOCIMIENTO</h1>
+<p>Se otorga el presente reconocimiento a:</p>
+<input type="text" id="studentName" placeholder="Escribe el nombre completo del alumno">
+<h2 id="studentNamePrint" style="display:none"></h2>
+<h2>Por haber concluido satisfactoriamente el</h2>
+<h2>CURSO AVANZADO DE MICROSOFT WORD</h2>
+<p>20 capítulos de formación teórica y práctica.</p>
+<p>Fecha: ${new Date().toLocaleDateString("es-MX")}</p>
+<div class="actions no-print" style="justify-content:center">
+<button class="action" onclick="printDiploma()">Imprimir / Guardar PDF</button>
+</div>
+</section>`;
+}
+
+function printDiploma(){
+const input=document.getElementById("studentName");
+const name=input.value.trim();
+
+if(!name){
+alert("Escribe el nombre completo del alumno.");
+input.focus();
+return;
+}
+
+const student=document.getElementById("studentNamePrint");
+student.textContent=name;
+student.style.display="block";
+input.style.display="none";
+window.print();
+input.style.display="";
+}
+
+buildMenu();
+updateProgress();
+</script>
+
+</body>
+</html>
